@@ -142,7 +142,8 @@ class ExchangeFailure(RuntimeError):
         self.lengths = list(map(len, handshake))
 
 
-async def pair(reference_args, adapter_args, reference_name, name):
+async def exchange(reference_args, adapter_args):
+    """Keep both stderr streams separate, including when a peer rejects a handshake."""
     children = []
     sent, received = [], []
     try:
@@ -167,30 +168,39 @@ async def pair(reference_args, adapter_args, reference_name, name):
                 return_exceptions=True,
             )
             _, _, ref_log, adapter_log, _, _ = results
-            if ref.returncode or peer.returncode:
-                message = ref_log.decode(errors="replace").strip()
-                diagnostic = None
-                if (
-                    reference_name == "EthLib"
-                    and message.startswith("{")
-                    and "\n" in message
-                ):
-                    data, message = message.split("\n", 1)
-                    diagnostic = json.loads(data)
-                raise ExchangeFailure(
-                    f"{reference_name} ({ref.returncode}): {message} | "
-                    f"{name} ({peer.returncode}): {adapter_log.decode(errors='replace').strip()}",
-                    diagnostic,
-                    handshake_records(adapter_args[1], sent, received),
-                )
-            for result in results:
-                if isinstance(result, Exception):
-                    raise result
+            if not ref.returncode and not peer.returncode:
+                for result in results:
+                    if isinstance(result, Exception):
+                        raise result
+            return (
+                (ref.returncode, ref_log),
+                (peer.returncode, adapter_log),
+                sent,
+                received,
+            )
     finally:
         for child in children:
             if child.returncode is None:
                 child.kill()
                 await child.wait()
+
+
+async def pair(reference_args, adapter_args, reference_name, name):
+    left, right, sent, received = await exchange(reference_args, adapter_args)
+    ref_code, ref_log = left
+    peer_code, adapter_log = right
+    if ref_code or peer_code:
+        message = ref_log.decode(errors="replace").strip()
+        diagnostic = None
+        if reference_name == "EthLib" and message.startswith("{") and "\n" in message:
+            data, message = message.split("\n", 1)
+            diagnostic = json.loads(data)
+        raise ExchangeFailure(
+            f"{reference_name} ({ref_code}): {message} | "
+            f"{name} ({peer_code}): {adapter_log.decode(errors='replace').strip()}",
+            diagnostic,
+            handshake_records(adapter_args[1], sent, received),
+        )
     return json.loads(ref_log), json.loads(adapter_log), sent, received
 
 

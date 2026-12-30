@@ -1,6 +1,30 @@
 # EthLib Noise conformance
 
-Run [EthLib PR #1645](https://github.com/ethereum/EthLib/pull/1645) as one end of a Noise XX connection and a libp2p implementation as the other.
+This repository compares [EthLib PR #1645](https://github.com/ethereum/EthLib/pull/1645) with libp2p Noise XX libraries.
+It also connects two libp2p implementations directly to check whether a difference seen by EthLib affects real handshakes.
+
+## Direct interoperability without EthLib
+
+The .NET and Zig libraries sometimes produced secp256k1 identity signatures with `s` above half the curve order (high s).
+We repeated the handshakes with seven other libp2p implementations in place of EthLib.
+In the run that recorded the original signature range, **every low-s session passed**. The result for high s depended on the verifier.
+
+| Peers verifying the .NET or Zig signature | Low-s passes | High-s passes |
+| --- | ---: | ---: |
+| Go and JVM | 79/79 | 81/81 |
+| Rust, JavaScript, Nim, Python and Swift with crypto 0.3.0 | 209/209 | 0/191 |
+
+In all 191 failures the other peer reported a signature error. The .NET or Zig peer initiated 98 of these sessions and responded in 93.
+The [full comparison](direct/README.md#read-the-results) includes 405 sessions with unmodified adapters and 560 with signature logging.
+See the [965 session records](results/noise-direct.csv), [pinned versions](results/noise-direct.json) and [reproduction instructions](direct/README.md#reproduce-the-experiment).
+
+Emitting low-s DER signatures worked with all seven verifiers.
+The [specification analysis](direct/README.md#what-does-libp2p-require) explains why the rule for accepting high-s signatures is less clear.
+Go and JVM accepted them, so testing against either library alone could miss the incompatibility.
+
+Run `make direct-summary` to recompute the published comparison with Python 3.11 or later.
+For a fresh run, install the [adapter toolchains](#run-locally), then run `make build-direct` and `python3 direct.py`.
+The runner saves fresh results in `.cache/direct-report/` and returns a nonzero exit status for failed sessions.
 
 ## Swift, Python, .NET and Zig
 

@@ -1,0 +1,56 @@
+--- a/dotnet/Program.cs
++++ b/dotnet/Program.cs
+@@ -7,7 +7,7 @@
+ using Nethermind.Libp2p.Protocols;
+ using NSubstitute;
+
+-bool control = args is ["initiator", _, "--control"];
++bool control = args is ["initiator" or "responder", _, "--control"];
+ if (!control && args is not ["initiator" or "responder", _])
+ {
+     Console.Error.WriteLine("usage: dotnet-peer <initiator|responder> <expected-remote-peer-id> [--control]");
+--- a/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
++++ b/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
+@@ -283,7 +283,12 @@
+
+                     signer.Init(true, privateKeyParams);
+                     signer.BlockUpdate(message, 0, message.Length);
+-                    return signer.GenerateSignature();
++                    byte[] signature = signer.GenerateSignature();
++                    var pair = Org.BouncyCastle.Asn1.Asn1Sequence.GetInstance(signature);
++                    var scalar = Org.BouncyCastle.Asn1.DerInteger.GetInstance(pair[1]).Value;
++                    bool lowS = scalar.CompareTo(curve.N.ShiftRight(1)) <= 0;
++                    Console.Error.WriteLine(lowS ? "LOW_S=true" : "LOW_S=false");
++                    return signature;
+                 }
+             case KeyType.Pkix:
+                 return MLDsaKeys.Sign(PrivateKey.Data.Span, message);
+--- a/zig/peer.zig
++++ b/zig/peer.zig
+@@ -36,13 +36,13 @@
+     if (args.len != 3 and !control) return error.ExpectedRoleAndPeerId;
+     const handshake: *const @TypeOf(noise.handshakeInitiator) = if (std.mem.eql(u8, args[1], "initiator"))
+         noise.handshakeInitiator
+-    else if (!control and std.mem.eql(u8, args[1], "responder"))
++    else if (std.mem.eql(u8, args[1], "responder"))
+         noise.handshakeResponder
+     else
+         return error.InvalidRole;
+     const expected = try PeerId.fromBase58(allocator, args[2]);
+
+-    // Only the Zig-to-Zig control initiator takes EthLib’s public test identity.
++    // Only the control peer takes EthLib’s public test identity.
+     const Secp = std.crypto.sign.ecdsa.EcdsaSecp256k1Sha256;
+     var bytes = [_]u8{0} ** 32;
+     bytes[31] = if (control) 1 else 2;
+--- a/zig/upstream/src/security/noise/identity.zig
++++ b/zig/upstream/src/security/noise/identity.zig
+@@ -82,6 +82,8 @@
+             const sig = k.sign(&msg, null) catch |e| return mapSignError(e);
+             var der_buf: [Secp256k1.Signature.der_encoded_length_max]u8 = undefined;
+             const der = sig.toDer(&der_buf);
++            const low_s = std.mem.readInt(u256, &sig.s, .big) <= std.crypto.ecc.Secp256k1.scalar.field_order / 2;
++            std.debug.print("LOW_S={}\n", .{low_s});
+             break :blk try allocator.dupe(u8, der);
+         },
+     };

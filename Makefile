@@ -41,3 +41,13 @@ build-python build-zig build-dotnet:
 
 build-swift build-swift-legacy:
 	./swift/build.sh $(@:build-%=%)
+
+.PHONY: build-direct build-observers direct-summary
+
+build-observers: build-dotnet build-zig
+	$(PYTHON) direct/build.py
+
+build-direct: build-observers build-go build-rust build-nim build-jvm build-js build-python build-swift
+
+direct-summary:
+	$(PYTHON) direct.py --summarize results/noise-direct.csv
