@@ -116,9 +116,21 @@ class LiveHashTests(unittest.IsolatedAsyncioTestCase):
 
 class TranscriptReportTests(unittest.TestCase):
     def test_recorded_sessions(self):
-        report = json.loads((run.ROOT / "results/transcripts.json").read_text())
-        peers = ("cpp", "elixir", "needlefish", "leanp2p")
+        self.check_report(
+            "transcripts.json", ("cpp", "elixir", "needlefish", "leanp2p")
+        )
+
+    def test_kotlin_asm_sidewinder_rs(self):
+        self.check_report(
+            "kotlin-asm-sidewinder-rs.json",
+            ("kotlin", "asm-libp2p", "sidewinder", "libp2p-rs"),
+        )
+
+    def check_report(self, filename, peers):
+        report = json.loads((run.ROOT / "results" / filename).read_text())
         self.assertEqual(report["versions"], run.versions(peers))
+        self.assertEqual(report["suite"], run.SUITE.decode())
+        self.assertEqual(report["vectors"]["ethlib"]["status"], "pass")
         self.assertEqual(report["sessions_passed"], 800)
         self.assertEqual(report["sessions_expected"], 800)
         self.assertCountEqual(
@@ -126,8 +138,10 @@ class TranscriptReportTests(unittest.TestCase):
             [(p, role, i) for p in peers for role in run.ROLES for i in range(1, 101)],
         )
         for name in peers:
+            self.assertIn(name, run.HASH_PEERS)
             control = report[f"{name}_control"]
             self.assertEqual(control["status"], "pass")
+            self.assertRegex(control["initiator"]["handshake_hash"], r"^[0-9a-f]{64}$")
             self.assertEqual(
                 control["initiator"]["handshake_hash"],
                 control["responder"]["handshake_hash"],

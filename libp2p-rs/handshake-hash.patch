@@ -1,0 +1,44 @@
+--- a/protocols/noise/src/io.rs
++++ b/protocols/noise/src/io.rs
+@@ -40,6 +40,7 @@
+ /// `T` is the type of the underlying I/O resource.
+ pub struct NoiseOutput<T> {
+     io: NoiseFramed<T, snow::TransportState>,
++    handshake_hash: Vec<u8>,
+     recv_buffer: Bytes,
+     recv_offset: usize,
+     send_buffer: Vec<u8>,
+@@ -55,7 +56,13 @@
+ impl<T> NoiseOutput<T> {
+-    fn new(io: NoiseFramed<T, snow::TransportState>) -> Self {
++    /// The final handshake hash reported by Snow before transport mode.
++    pub fn handshake_hash(&self) -> &[u8] {
++        &self.handshake_hash
++    }
++
++    fn new(io: NoiseFramed<T, snow::TransportState>, handshake_hash: Vec<u8>) -> Self {
+         NoiseOutput {
+             io,
++            handshake_hash,
+             recv_buffer: Bytes::new(),
+             recv_offset: 0,
+             send_buffer: Vec::new(),
+--- a/protocols/noise/src/io/framed.rs
++++ b/protocols/noise/src/io/framed.rs
+@@ -101,6 +101,7 @@
+                 Ok(dh_pk) => Some(dh_pk),
+             },
+         };
++        let handshake_hash = self.session.get_handshake_hash().to_vec();
+         match self.session.into_transport_mode() {
+             Err(e) => Err(e.into()),
+             Ok(s) => {
+@@ -113,7 +114,7 @@
+                     write_buffer: self.write_buffer,
+                     decrypt_buffer: self.decrypt_buffer,
+                 };
+-                Ok((dh_remote_pubkey, NoiseOutput::new(io)))
++                Ok((dh_remote_pubkey, NoiseOutput::new(io, handshake_hash)))
+             }
+         }
+     }

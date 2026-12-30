@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ -x .jdk/bin/java ]; then export JAVA_HOME="$PWD/.jdk"; fi
+exec build/install/kotlin-peer/bin/kotlin-peer "$@"

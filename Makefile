@@ -3,8 +3,11 @@ GRADLE ?= gradle
 REPEAT ?= 1
 PEERS ?= go rust
 
-.PHONY: build-cpp build-elixir build-needlefish build-leanp2p
-.PHONY: test build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js build-python build-zig build-dotnet build-swift build-swift-legacy
+SCRIPT_PEERS := python zig dotnet cpp elixir needlefish leanp2p kotlin asm-libp2p sidewinder libp2p-rs
+SCRIPT_BUILDS := $(addprefix build-,$(SCRIPT_PEERS))
+
+.PHONY: $(SCRIPT_BUILDS)
+.PHONY: test build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js build-swift build-swift-legacy
 
 test: build check-proof
 	$(PYTHON) -m unittest -v
@@ -37,7 +40,7 @@ build-jvm:
 build-js:
 	cd js && npm ci --no-fund --no-audit --ignore-scripts
 
-build-python build-zig build-dotnet build-cpp build-elixir build-needlefish build-leanp2p:
+$(SCRIPT_BUILDS):
 	./$(@:build-%=%)/build.sh
 
 build-swift build-swift-legacy:

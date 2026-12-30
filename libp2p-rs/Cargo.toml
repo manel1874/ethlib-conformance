@@ -1,0 +1,10 @@
+[package]
+name = "libp2p-rs-peer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+futures = "0.3"
+libp2prs-core = { path = ".build/core" }
+libp2prs-noise = { path = ".build/protocols/noise" }

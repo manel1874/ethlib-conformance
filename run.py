@@ -20,6 +20,10 @@ PEERS = {
     "elixir": ROOT / "elixir/elixir-peer",
     "needlefish": ROOT / "needlefish/needlefish-peer",
     "leanp2p": ROOT / "leanp2p/leanp2p-peer",
+    "kotlin": ROOT / "kotlin/kotlin-peer",
+    "asm-libp2p": ROOT / "asm-libp2p/asm-libp2p-peer",
+    "sidewinder": ROOT / "sidewinder/sidewinder-peer",
+    "libp2p-rs": ROOT / "libp2p-rs/libp2p-rs-peer",
     "nim": ROOT / "nim/nim-peer",
     "jvm": ROOT / "jvm/jvm-peer",
     "js": ROOT / "js/js-peer",
@@ -29,7 +33,16 @@ PEERS = {
     "swift": ROOT / "swift/swift-peer",
     "swift-legacy": ROOT / "swift/swift-legacy-peer",
 }
-HASH_PEERS = {"cpp", "elixir", "needlefish", "leanp2p"}
+HASH_PEERS = {
+    "cpp",
+    "elixir",
+    "needlefish",
+    "leanp2p",
+    "kotlin",
+    "asm-libp2p",
+    "sidewinder",
+    "libp2p-rs",
+}
 CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"} | HASH_PEERS
 DEFAULT_PEERS = ("go", "rust")
 ROLES = ("initiator", "responder")
@@ -298,6 +311,15 @@ def versions(peers):
             if line.startswith(("io.libp2p:jvm-libp2p:", "tech.pegasys:noise-java:")):
                 _, artifact, version = line.split("=")[0].split(":")
                 pins[artifact] = version
+    if "kotlin" in peers:
+        for line in (ROOT / "kotlin/gradle.lockfile").read_text().splitlines():
+            if line.startswith("org.signal.forks:noise-java:"):
+                pins["org.signal.forks:noise-java"] = line.split("=")[0].split(":")[2]
+    if "libp2p-rs" in peers:
+        lock = tomllib.loads((ROOT / "libp2p-rs/Cargo.lock").read_text())
+        pins["snow (libp2p-rs)"] = next(
+            pkg["version"] for pkg in lock["package"] if pkg["name"] == "snow"
+        )
     if "js" in peers:
         pkg = json.loads((ROOT / "js/package.json").read_text())
         pins["@chainsafe/libp2p-noise"] = pkg["dependencies"]["@chainsafe/libp2p-noise"]
@@ -306,6 +328,10 @@ def versions(peers):
         ("elixir", "libp2p-elixir"),
         ("needlefish", "needlefish"),
         ("leanp2p", "leanp2p"),
+        ("kotlin", "kotlin-libp2p"),
+        ("asm-libp2p", "asm-libp2p"),
+        ("sidewinder", "sidewinder"),
+        ("libp2p-rs", "libp2p-rs"),
         ("python", "py-libp2p"),
         ("zig", "zig-libp2p"),
         ("dotnet", "dotnet-libp2p"),

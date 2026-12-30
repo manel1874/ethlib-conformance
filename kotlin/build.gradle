@@ -1,0 +1,58 @@
+plugins {
+    id 'application'
+    alias(libs.plugins.kotlin.jvm)
+    id 'com.google.protobuf' version '0.9.5'
+}
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    implementation libs.kotlin.logging
+    implementation libs.kerby.asn1
+    implementation libs.kotlinx.atomicfu
+    implementation libs.kotlinx.coroutines.core
+    implementation libs.ktor.network
+    implementation libs.multiformat
+    implementation libs.noise.java
+    implementation libs.result.monad
+    implementation 'com.google.protobuf:protobuf-kotlin:4.31.1'
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.17'
+}
+
+// Compile only the parts of libp2p-core used by the Noise transport.
+def sources = tasks.register('noiseSources', Sync) {
+    into layout.buildDirectory.dir('noiseSources')
+    from('upstream/libp2p-core/src/main/kotlin') {
+        include '**/base/AwaitableClosable.kt', '**/host/*Identity.kt', '**/host/PeerId.kt'
+        include '**/network/Connection.kt', '**/network/ConnectionBase.kt', '**/network/Direction.kt'
+        include '**/network/securitymuxer/ConnectionSecurity.kt', '**/network/securitymuxer/Secure*.kt'
+    }
+    from('upstream/libp2p-security-noise/src/main/kotlin') {
+        exclude '**/Noise.kt' // Host configuration DSL
+        // The public transport discards this hash. Observe it once after split.
+        filesMatching('**/NoiseHandshaker.kt') {
+            filter { line ->
+                line == '        val cipherStatePair = handshakeState.split()' ?
+                    line + '\n        Transcript.hash = handshakeState.handshakeHash.copyOf()' : line
+            }
+        }
+    }
+}
+
+sourceSets.main {
+    kotlin.srcDir sources
+    kotlin.srcDir 'upstream/libp2p-crypto/src/main/kotlin'
+    proto.srcDirs 'upstream/libp2p-crypto/src/main/proto', 'upstream/libp2p-security-noise/src/main/proto'
+}
+
+protobuf {
+    protoc { artifact = 'com.google.protobuf:protoc:4.31.1' }
+    generateProtoTasks {
+        all().configureEach { task ->
+            task.builtins { kotlin {} }
+        }
+    }
+}
+
+application { mainClass = 'org.erwinkok.libp2p.security.noise.PeerKt' }
+dependencyLocking { lockAllConfigurations() }

@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories { mavenCentral() }
+    versionCatalogs {
+        libs { from(files('upstream/gradle/libs.versions.toml')) }
+    }
+}
+
+rootProject.name = 'kotlin-peer'
