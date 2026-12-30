@@ -1,0 +1,9 @@
+/.lake/
+/.ethlib/
+/.cache/
+/go/go-peer
+/rust/target/
+__pycache__/
+*.pyc
+/report.json
+/.ruff_cache/

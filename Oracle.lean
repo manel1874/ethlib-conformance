@@ -1,0 +1,110 @@
+import EthLib.Networking.Proofs.Noise
+import Lean.Data.Json
+
+open EthLib.Base EthLib.Networking EthLib.Networking.Noise
+
+private def checkResult {ε α : Type} [Repr ε] (stage : String) : Except ε α → IO α
+  | .ok value => pure value
+  | .error e => throw (IO.userError s!"{stage}: {repr e}")
+
+private def readExactly (size : Nat) : IO ByteArray := do
+  let input ← IO.getStdin
+  let mut result := ByteArray.empty
+  while result.size < size do
+    let chunk ← input.read (size - result.size).toUSize
+    if chunk.isEmpty then throw (IO.userError "unexpected EOF in frame")
+    result := result ++ chunk
+  return result
+
+private def recv : IO ByteArray := do
+  let header ← readExactly 2
+  let body ← readExactly (bytesToNat header.data.toList)
+  checkResult "unframe" (unframe (header ++ body))
+
+private def send (bytes : ByteArray) : IO Unit := do
+  let output ← IO.getStdout
+  output.write (← checkResult "frame" (frame bytes))
+  output.flush
+
+-- Fixed secp256k1 identities are public test data. Noise keys are fresh in each session.
+private def identity (scalar : UInt8) : Key :=
+  Vector.ofFn fun i => if i.val == 31 then scalar else 0
+
+private def peer (scalar : UInt8) : IO ByteArray := do
+  return Libp2p.peerId (← checkResult "public key" (Libp2p.publicKey (identity scalar)))
+
+private def fresh : IO Key := do
+  checkResult "random key" (readKey (← IO.getRandomBytes 32))
+
+private def exchange (initiator : Bool) : IO Unit := do
+  let mut s := initializeLibp2p initiator (← fresh) (← fresh)
+  for n in [1:4] do
+    if initiator == (n != 2) then
+      let (next, msg) ← checkResult s!"write {n}" (writeLibp2p s (identity 1) none)
+      send msg
+      s := next
+    else
+      s ← checkResult s!"read {n}" (readLibp2p s (← recv))
+  let (_, _, remote, signature, extensions) ← checkResult "completion" (complete s)
+  unless remote == (← peer 2) do throw (IO.userError "unexpected authenticated peer")
+  let (tx, rx) ← checkResult "transport" (transport s.handshake)
+  let mut tx := tx
+  let mut rx := rx
+  let octets : ByteArray := ⟨(Array.range 256).map Nat.toUInt8⟩
+  let large := (String.join (List.replicate 512 "noise-xx")).toUTF8
+  for plain in ["ethlib".toUTF8, octets, large] do
+    let (next, msg) ← checkResult "encrypt" (encryptWithAd tx .empty plain)
+    tx := next
+    send msg
+    let mut echoed := ByteArray.empty
+    while echoed.size < plain.size do
+      let (next, part) ← checkResult "decrypt" (decryptWithAd rx .empty (← recv))
+      rx := next
+      echoed := echoed ++ part
+    unless echoed == plain do throw (IO.userError s!"echo differs for {plain.size} bytes")
+  let report := Lean.Json.mkObj [
+    ("remote_peer", Lean.toJson (remote.data.map UInt8.toNat)),
+    ("handshake_hash", Lean.toJson (s.handshake.symmetric.hash.toArray.map UInt8.toNat)),
+    ("signature_bytes", Lean.toJson signature.size),
+    ("extension_bytes", Lean.toJson (extensions.map ByteArray.size))]
+  IO.eprintln report.compress
+
+-- The runner passes the published test inputs in length-prefixed records.
+private def startVector (initiator : Bool) : IO HandshakeState := do
+  let localKey ← checkResult "static" (readKey (← recv))
+  let ephemeral ← checkResult "ephemeral" (readKey (← recv))
+  return initializeHandshake initiator localKey ephemeral (← recv)
+
+private def vector : IO Unit := do
+  let mut writer ← startVector true
+  let mut reader ← startVector false
+  for n in [1:4] do
+    let plain ← recv
+    let (written, msg) ← checkResult s!"write {n}" (writeMessage writer plain)
+    let (read, out) ← checkResult s!"read {n}" (readMessage reader msg)
+    unless plain == out do throw (IO.userError s!"handshake payload {n} differs")
+    send msg
+    writer := read
+    reader := written
+  -- After message three the responder sends the first transport record.
+  send (packBytes writer.symmetric.hash)
+  send (packBytes reader.symmetric.hash)
+  let (rTx, rRx) ← checkResult "responder" (transport writer)
+  let (iTx, iRx) ← checkResult "initiator" (transport reader)
+  let mut forward := (rTx, iRx)
+  let mut backward := (iTx, rRx)
+  for n in [1:4] do
+    let plain ← recv
+    let (tx, msg) ← checkResult "encrypt vector" (encryptWithAd forward.1 .empty plain)
+    let (rx, out) ← checkResult "decrypt vector" (decryptWithAd forward.2 .empty msg)
+    unless plain == out do throw (IO.userError s!"transport payload {n} differs")
+    send msg
+    forward := backward
+    backward := (tx, rx)
+
+def main : List String → IO Unit
+  | ["vector"] => vector
+  | ["ids"] => do send (← peer 1); send (← peer 2)
+  | ["initiator"] => exchange true
+  | ["responder"] => exchange false
+  | _ => throw (IO.userError "usage: oracle vector|ids|initiator|responder")

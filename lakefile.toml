@@ -1,0 +1,10 @@
+name = "conformance"
+defaultTargets = ["oracle"]
+
+[[lean_lib]]
+name = "EthLib"
+srcDir = ".ethlib"
+
+[[lean_exe]]
+name = "oracle"
+root = "Oracle"
