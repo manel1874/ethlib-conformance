@@ -1,8 +1,8 @@
 # Direct Noise XX sessions between libp2p implementations
 
-The [EthLib comparison](../README.md#why-some-net-and-zig-sessions-failed) left a practical question open.
-Would the same .NET and Zig signing behavior stop two libp2p implementations from connecting?
-We paired each with seven other libraries over local pipes. EthLib took no part in these handshakes.
+[EthLib's signature checks](../README.md#why-some-net-and-zig-sessions-failed) identify high-s signatures from .NET and Zig.
+These tests connect each sender directly to seven other libp2p implementations over local pipes.
+The receiving library decides whether to accept the signature.
 
 The peer's verification policy mattered in both directions. All 288 observed low-s sessions passed.
 Go and JVM accepted all 81 high-s signatures they received. Rust, JavaScript, Nim, Python and Swift reported a signature error in all 191 high-s sessions.
