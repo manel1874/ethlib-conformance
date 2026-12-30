@@ -4,7 +4,10 @@
 This repository tests **10 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
 
-The tested C version sends a compact signature. Swift crypto 0.2.7 uses a different hash and signature format. The .NET and Zig builds sometimes produce signatures that EthLib and five other libraries reject.
+With the proposed low-s signing fixes, [.NET](https://github.com/NethermindEth/dotnet-libp2p/pull/538) went from **95/200 to 200/200** successful sessions against EthLib and [Zig](https://github.com/blockblaz/zig-libp2p/pull/302) went from **90/200 to 200/200**.
+Both builds also passed every [direct peer test](#interoperability-between-libp2p-implementations).
+
+The tested C version sends a compact signature. Swift crypto 0.2.7 uses a different hash and signature format.
 
 [Tests](#tests) · [Results by implementation](#results-against-ethlib) · [Findings and submissions](#findings-and-submissions) · [Peer comparisons](#interoperability-between-libp2p-implementations) · [Run locally](#run-locally)
 
@@ -13,21 +16,23 @@ The tested C version sends a compact signature. Swift crypto 0.2.7 uses a differ
 | Test | What it checks | Recorded result |
 | --- | --- | --- |
 | [Lean proof](#proof-boundary) | What successful completion guarantees about the remote identity | Lean checked the authentication theorem |
-| Runner regression tests | [Transcript comparison and diagnostics](test_runner.py), [peer IDs, signature logging and archived results](test_direct.py) | 15/15 passed |
+| Runner regression tests | [Transcript comparison and diagnostics](test_runner.py), [peer IDs, signature logging and archived results](test_direct.py) | 17/17 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
-| [Handshake and transport](#results-against-ethlib) | Each library initiates and responds to EthLib, authenticates the peer and exchanges encrypted messages | 1,185/1,640 sessions passed, with 3,555 encrypted round trips |
-| [Same-library controls](#same-library-controls) | Two copies of one adapter authenticate different test identities | All 6 controls passed |
+| [Handshake and transport](#results-against-ethlib) | Each library initiates and responds to EthLib, authenticates the peer and exchanges encrypted messages | 1,585/2,040 sessions passed, with 4,755 encrypted round trips |
+| [Same-library controls](#same-library-controls) | Two copies of one adapter authenticate different test identities | All 8 controls passed |
 | [Optional extensions](#optional-extensions) | An empty extensions message versus an omitted field | EthLib accepted both forms |
 | [C regression test](#c-signature-encoding) | Parse the response signature as DER and test the patched sender in both roles | 0/40 sessions with the pinned C build, 40/40 with the fix |
 | [Swift dependency comparison](#swift-identity-signatures) | Hold the Noise handler fixed and select the identity library | 0/200 with crypto 0.2.7, 200/200 with 0.3.0 |
-| [Direct peer tests](#interoperability-between-libp2p-implementations) | Connect libp2p libraries to each other and record which signatures other peers accept | 314/405 sessions with stock adapters and 369/560 with signature logging |
+| [.NET and Zig](#why-some-net-and-zig-sessions-failed) | Compare secp256k1 signing before and after the low-s fixes | 185/400 against EthLib before, 400/400 after |
+| [Direct peer tests](#interoperability-between-libp2p-implementations) | Connect libp2p libraries to each other and record which signatures other peers accept | 683/965 before, 965/965 after |
 
-The 1,640 sessions include the Swift and optional extension comparisons. They exclude the patched C run, same-library controls and 965 direct sessions.
+The 2,040 EthLib sessions include both versions of Swift, .NET and Zig.
+The patched C run, same-library controls and direct peer tests are counted separately.
 
 ## Results against EthLib
 
 The table shows passes over attempts for each role of the external library.
-All four reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
+All five reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
 
 | Library and tested version | Initiator | Responder | Total |
 | --- | ---: | ---: | ---: |
@@ -40,11 +45,13 @@ All four reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/co
 | [Python](python/README.md) · `f920d7f` | 100/100 | 100/100 | 200/200 |
 | [Swift](swift/README.md) · crypto 0.2.7 | 0/100 | 0/100 | 0/200 |
 | [Swift](swift/README.md) · crypto 0.3.0 | 100/100 | 100/100 | 200/200 |
-| [.NET](dotnet/README.md) · `072d4a9` | 52/100 | 43/100 | 95/200 |
-| [Zig](zig/README.md) · `c19d0c5` | 45/100 | 45/100 | 90/200 |
+| [.NET](dotnet/README.md) before · [`072d4a9`](https://github.com/NethermindEth/dotnet-libp2p/commit/072d4a95a82596cf90135009120ec8f231077b45) | 52/100 | 43/100 | 95/200 |
+| .NET after · [`a695b9e`](https://github.com/manel1874/dotnet-libp2p/commit/a695b9e0840ece17244608c2a6808cafa6127cb7) | 100/100 | 100/100 | **200/200** |
+| [Zig](zig/README.md) before · [`c19d0c5`](https://github.com/blockblaz/zig-libp2p/commit/c19d0c5a2e4f6636e029fa988d46fb39da75d67d) | 45/100 | 45/100 | 90/200 |
+| Zig after · [`4a48f08`](https://github.com/manel1874/zig-libp2p/commit/4a48f08432590e53b1e9f08736482fd95c20fb9f) | 100/100 | 100/100 | **200/200** |
 
 Go and Rust each have 100 attempts per role in the [Go and Rust report](results/pilot.json) and 20 per role in the [six-library report](results/extended.json).
-The other reports cover [both Swift builds](results/swift.json) and [.NET, Zig and Python](results/dotnet-zig-python.json).
+The other reports cover [both Swift builds](results/swift.json), [the original .NET and Zig builds alongside Python](results/dotnet-zig-python.json) and [the patched .NET and Zig builds](results/low-s/ethlib.json).
 
 ### What counts as a pass
 
@@ -63,7 +70,8 @@ The secp256k1 identities use public fixture scalars 1 for EthLib and 2 for the a
 | EthLib | Reference handshake and authentication theorem | [#1645](https://github.com/ethereum/EthLib/pull/1645) contains the tested revision. [#1655](https://github.com/ethereum/EthLib/pull/1655) merged that work into EthLib. |
 | C | Encode outgoing secp256k1 signatures as DER and test the bytes on the wire | [Pier-Two/c-libp2p#35](https://github.com/Pier-Two/c-libp2p/pull/35) is open. [@manel1874](https://github.com/manel1874) submitted the fix and regression test. |
 | Swift | Use SHA-256 and DER for secp256k1 | [swift-libp2p-crypto#45](https://github.com/swift-libp2p/swift-libp2p-crypto/pull/45) was merged by the Swift project. We tested the released change. |
-| .NET and Zig | Consistently emit low-s DER signatures | Recommended for both libraries. No PR submitted from this project. |
+| .NET | Normalize `s` in the shared secp256k1 identity signer before DER encoding | [NethermindEth/dotnet-libp2p#538](https://github.com/NethermindEth/dotnet-libp2p/pull/538) |
+| Zig | Reuse the TLS low-s signer for secp256k1 Noise payloads | [blockblaz/zig-libp2p#302](https://github.com/blockblaz/zig-libp2p/pull/302) |
 | libp2p specification | State the signing and verification requirements for low s separately | [Recommended clarification](direct/README.md#what-does-libp2p-require). No proposal submitted. |
 
 ### C signature encoding
@@ -89,17 +97,21 @@ Version 0.3.0 uses SHA-256 and low-s DER signatures. All 200 sessions passed.
 A secp256k1 ECDSA signature contains two integers, `r` and `s`. DER specifies the byte encoding.
 Low s means that `s` is at most half the curve order. A signature can use canonical DER and still have high s.
 
-EthLib rejected 105 .NET signatures and 110 Zig signatures.
+Before the fixes, EthLib rejected 105 .NET signatures and 110 Zig signatures.
 All 215 used canonical DER. Each passed a [separate ECDSA check](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Cryptography/Secp256k1/Ecdsa.lean#L54-L75) with the expected identity key.
 Every one had high s. [EthLib's decoder](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Networking/Libp2p/PeerId.lean#L69-L85) requires low s.
 The [diagnostic report](results/dotnet-zig-python.json) records the encoding, range and verification checks separately as `canonical_der_scalars`, `low_s` and `ecdsa_verified`.
+
+Both fixes encode the smaller of `s` and `n - s`, where `n` is the secp256k1 group order. Neither changes verification.
+In the [patched run](results/low-s/ethlib.json), each library completed 100 sessions per role. Together they completed 1,200 encrypted round trips.
 
 ## Interoperability between libp2p implementations
 
 EthLib rejects high-s signatures. To check whether this affects connections between other peers, the [direct runner](direct.py) pairs .NET and Zig with seven libp2p libraries.
 Each library verifies the remote identity using its own code. A pass requires both expected peer IDs and all three encrypted round trips.
 
-The .NET and Zig columns show unmodified adapters. The low-s and high-s columns combine both senders and handshake roles in a separate run that records the signature range without changing the bytes.
+The table shows the **original builds**. The .NET and Zig columns show sessions without logging.
+The low-s and high-s columns combine both senders and handshake roles in a separate run that records the signature range without changing the bytes.
 
 | Peer verifying .NET or Zig | .NET initiator | Zig initiator | Low-s passes | High-s passes |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,8 +127,20 @@ The .NET and Zig columns show unmodified adapters. The low-s and high-s columns 
 The .NET or Zig peer initiated 98 of those failed sessions and responded in 93.
 Emitting low-s DER worked with all seven verifiers. The [libp2p signing rules](direct/README.md#what-does-libp2p-require) refer to BIP 62 but leave the receiver policy implicit. The results alone do not establish a violation by Go or JVM.
 
-The [965 session records](results/noise-direct.csv) include 280 stock sessions in the table, 80 .NET and Zig pairings, 45 Python controls and 560 sessions with logging.
-See the [method and per-role checks](direct/README.md) and [pinned versions](results/noise-direct.json).
+After the fixes, all 965 direct sessions passed. All 560 recorded signatures had low s.
+Each run used the same seven peer builds and the same schedule, with fresh Noise keys.
+
+| Direct sessions | [Before](results/noise-direct.csv) | [After](results/low-s/noise-direct.csv) |
+| --- | ---: | ---: |
+| .NET initiates against seven peers | 94/140 | 140/140 |
+| Zig initiates against seven peers | 99/140 | 140/140 |
+| .NET and Zig pairings, including self-tests | 80/80 | 80/80 |
+| Python initiates control sessions | 41/45 | 45/45 |
+| .NET with signature logging, both roles | 188/280 | 280/280 |
+| Zig with signature logging, both roles | 181/280 | 280/280 |
+| **Total** | **683/965** | **965/965** |
+
+See the [method](direct/README.md) and the pinned versions [before](results/noise-direct.json) and [after](results/low-s/noise-direct.json).
 Fresh keys change the distribution of signatures. These counts do not estimate a production failure rate.
 
 ## Additional checks
@@ -131,7 +155,7 @@ Each backend recovered all six plaintexts. The Rust fixture uses ring and x25519
 ### Same-library controls
 
 Two copies of the same adapter use distinct identities to check authentication and encrypted transport.
-C, .NET, Zig, Python and both Swift builds passed. These controls can miss an incompatibility when both copies accept the same nonstandard encoding.
+C, Python and both builds of .NET, Zig and Swift passed. These controls can miss an incompatibility when both copies accept the same signature.
 
 ### Optional extensions
 
@@ -193,7 +217,8 @@ make test PEERS="dotnet zig python" REPEAT=100
 
 The default output is `report.json`. To keep separate reports after building, use `python3 run.py --peers dotnet zig python --repeat 100 --report other-peers.json`.
 The runner records failures, continues with the remaining peers and returns a nonzero exit status if any vector, control or session fails.
-The pinned C and legacy Swift builds consistently fail against EthLib. The .NET and Zig builds have mixed results.
+The pinned C and legacy Swift builds consistently fail against EthLib. The default .NET and Zig revisions are the original builds and have mixed results.
+See [how to run the patched builds](#reproduce-the-low-s-fixes).
 
 ### Direct peer tests
 
@@ -206,3 +231,21 @@ python3 direct.py
 
 [The direct runner](direct.py) writes fresh results to `.cache/direct-report/` and returns a nonzero exit status for failed sessions.
 Use [the smaller Go and Rust comparison](direct/README.md#reproduce-the-experiment) to test both roles with fewer toolchains.
+
+### Reproduce the low-s fixes
+
+Use a separate checkout to keep the original builds available.
+The [comparison patch](results/low-s/conformance.patch) selects the tested .NET and Zig commits and adapts the signature logger to read the outgoing DER bytes.
+The EthLib revision and pass criteria stay the same.
+
+```sh
+git worktree add --detach ../ethlib-low-s HEAD
+cd ../ethlib-low-s
+git apply results/low-s/conformance.patch
+git clone https://github.com/manel1874/dotnet-libp2p.git dotnet/upstream
+git clone https://github.com/manel1874/zig-libp2p.git zig/upstream
+make test PEERS="dotnet zig" REPEAT=100
+```
+
+For the direct comparison, run `make build-direct` and `python3 direct.py` in the same checkout.
+Use `make direct-summary` in either checkout to compare the archived runs without rebuilding any peers.

@@ -50,4 +50,7 @@ build-observers: build-dotnet build-zig
 build-direct: build-observers build-go build-rust build-nim build-jvm build-js build-python build-swift
 
 direct-summary:
+	@echo "Before the .NET and Zig low-s fixes"
 	$(PYTHON) direct.py --summarize results/noise-direct.csv
+	@echo "After the .NET and Zig low-s fixes"
+	$(PYTHON) direct.py --summarize results/low-s/noise-direct.csv

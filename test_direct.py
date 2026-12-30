@@ -13,8 +13,10 @@ import run
 
 
 class PublishedSessions(unittest.TestCase):
-    def test_schedule_and_outcomes(self):
-        with (run.ROOT / "results/noise-direct.csv").open(newline="") as src:
+    results = run.ROOT / "results"
+
+    def read_sessions(self, folder):
+        with (folder / "noise-direct.csv").open(newline="") as src:
             rows = list(csv.DictReader(src))
         cases = [
             (r["run"], r["source"], r["source_role"], r["other"], int(r["iteration"]))
@@ -22,6 +24,10 @@ class PublishedSessions(unittest.TestCase):
         ]
         self.assertEqual(len(set(cases)), 965)
         self.assertEqual(cases, list(direct.schedule("both", 20)))
+        return rows
+
+    def test_schedule_and_outcomes(self):
+        rows = self.read_sessions(self.results)
         stock = [r for r in rows if r["run"] == "stock"]
         observed = [r for r in rows if r["run"] == "observed"]
         self.assertEqual((len(stock), len(observed)), (405, 560))
@@ -46,6 +52,44 @@ class PublishedSessions(unittest.TestCase):
             )
             expected = direct.SIGNATURE_ERRORS[row["other"]] if rejected else ""
             self.assertEqual(row["other_signature_error"], expected)
+
+    def test_low_s_direct_sessions(self):
+        rows = self.read_sessions(self.results / "low-s")
+        for row in rows:
+            self.assertEqual(row["status"], "pass")
+            self.assertEqual(row["completed_all_echoes"], "yes")
+            self.assertEqual(row["other_signature_error"], "")
+            expected = "low" if row["run"] == "observed" else "unobserved"
+            self.assertEqual(row["source_signature_s"], expected)
+
+    def test_low_s_comparison(self):
+        def versions(file):
+            return json.loads((self.results / file).read_text())["versions"]
+
+        before = versions("noise-direct.json")
+        after = versions("low-s/noise-direct.json")
+        changed = {
+            k for k in before.keys() | after.keys() if before.get(k) != after.get(k)
+        }
+        self.assertEqual(changed, {"dotnet-libp2p", "zig-libp2p"})
+
+        original = json.loads((self.results / "dotnet-zig-python.json").read_text())
+        patched = json.loads((self.results / "low-s/ethlib.json").read_text())
+        self.assertEqual(original["versions"]["ethlib"], patched["versions"]["ethlib"])
+        for peer, passed in (("dotnet", (52, 43)), ("zig", (45, 45))):
+            for report, pins, expected in (
+                (original, before, passed),
+                (patched, after, (100, 100)),
+            ):
+                key = f"{peer}-libp2p"
+                self.assertEqual(report["versions"][key], pins[key])
+                rows = [r for r in report["sessions"] if r["adapter"] == peer]
+                self.assertCountEqual(
+                    [(r["role"], r["iteration"]) for r in rows],
+                    [(role, i) for role in run.ROLES for i in range(1, 101)],
+                )
+                counts = Counter(r["role"] for r in rows if r["status"] == "pass")
+                self.assertEqual((counts["initiator"], counts["responder"]), expected)
 
     def test_small_observed_run(self):
         cases = list(direct.schedule("observed", 2, ["rust"]))

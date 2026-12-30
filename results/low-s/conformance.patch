@@ -1,0 +1,66 @@
+diff --git a/direct/observe.patch b/direct/observe.patch
+index 719a383..ea0a71c 100644
+--- a/direct/observe.patch
++++ b/direct/observe.patch
+@@ -11,20 +11,18 @@
+      Console.Error.WriteLine("usage: dotnet-peer <initiator|responder> <expected-remote-peer-id> [--control]");
+ --- a/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
+ +++ b/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
+-@@ -283,7 +283,12 @@
+-
+-                     signer.Init(true, privateKeyParams);
+-                     signer.BlockUpdate(message, 0, message.Length);
+--                    return signer.GenerateSignature();
+-+                    byte[] signature = signer.GenerateSignature();
+-+                    var pair = Org.BouncyCastle.Asn1.Asn1Sequence.GetInstance(signature);
++@@ -289,5 +289,10 @@
++                     // Some libp2p peers reject high-S signatures even when the DER encoding is valid.
++                     BigInteger lowS = s.Min(curve.N.Subtract(s));
++-                    return StandardDsaEncoding.Instance.Encode(curve.N, r, lowS);
+++                    byte[] der = StandardDsaEncoding.Instance.Encode(curve.N, r, lowS);
+++                    var pair = Org.BouncyCastle.Asn1.Asn1Sequence.GetInstance(der);
+ +                    var scalar = Org.BouncyCastle.Asn1.DerInteger.GetInstance(pair[1]).Value;
+-+                    bool lowS = scalar.CompareTo(curve.N.ShiftRight(1)) <= 0;
+-+                    Console.Error.WriteLine(lowS ? "LOW_S=true" : "LOW_S=false");
+-+                    return signature;
+++                    bool observedLowS = scalar.CompareTo(curve.N.ShiftRight(1)) <= 0;
+++                    Console.Error.WriteLine(observedLowS ? "LOW_S=true" : "LOW_S=false");
+++                    return der;
+                  }
+              case KeyType.Pkix:
+-                 return MLDsaKeys.Sign(PrivateKey.Data.Span, message);
+ --- a/zig/peer.zig
+ +++ b/zig/peer.zig
+ @@ -36,13 +36,13 @@
+@@ -45,12 +43,13 @@
+      bytes[31] = if (control) 1 else 2;
+ --- a/zig/upstream/src/security/noise/identity.zig
+ +++ b/zig/upstream/src/security/noise/identity.zig
+-@@ -82,6 +82,8 @@
+-             const sig = k.sign(&msg, null) catch |e| return mapSignError(e);
++@@ -82,6 +82,9 @@
++             // Peers using libsecp256k1 reject high-S signatures.
+              var der_buf: [Secp256k1.Signature.der_encoded_length_max]u8 = undefined;
+-             const der = sig.toDer(&der_buf);
++             const len = libp2p_tls_cert.signSecp256k1LowSDer(k, &msg, &der_buf) catch |e| return mapSignError(e);
+++            const sig = Secp256k1.Signature.fromDer(der_buf[0..len]) catch return error.BadSignature;
+ +            const low_s = std.mem.readInt(u256, &sig.s, .big) <= std.crypto.ecc.Secp256k1.scalar.field_order / 2;
+ +            std.debug.print("LOW_S={}\n", .{low_s});
+-             break :blk try allocator.dupe(u8, der);
++             break :blk try allocator.dupe(u8, der_buf[0..len]);
+          },
+      };
+diff --git a/dotnet/revision b/dotnet/revision
+index d6d475d..857a83b 100644
+--- a/dotnet/revision
++++ b/dotnet/revision
+@@ -1 +1 @@
+-072d4a95a82596cf90135009120ec8f231077b45
++a695b9e0840ece17244608c2a6808cafa6127cb7
+diff --git a/zig/revision b/zig/revision
+index 8e896db..50ebf9e 100644
+--- a/zig/revision
++++ b/zig/revision
+@@ -1 +1 @@
+-c19d0c5a2e4f6636e029fa988d46fb39da75d67d
++4a48f08432590e53b1e9f08736482fd95c20fb9f

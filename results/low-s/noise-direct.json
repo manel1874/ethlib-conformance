@@ -1,0 +1,30 @@
+{
+  "conformance": "55b1387390b12472ca80865ddc1ce414851a1dd4",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "go-libp2p": "v0.55.0",
+    "flynn/noise": "v1.1.0",
+    "libp2p-noise": "0.47.0",
+    "snow": "0.10.3",
+    "nim-libp2p": "e2789e930055897d5e891d5e9ee8bc09c7ee9c65",
+    "jvm-libp2p": "1.4.2-RELEASE",
+    "noise-java": "22.1.0",
+    "@chainsafe/libp2p-noise": "17.0.0",
+    "py-libp2p": "f920d7f48398136f3a89adc95350ed2696a26e12",
+    "zig-libp2p": "4a48f08432590e53b1e9f08736482fd95c20fb9f",
+    "dotnet-libp2p": "a695b9e0840ece17244608c2a6808cafa6127cb7",
+    "cryptography": "51.0.1",
+    "noiseprotocol": "0.3.1",
+    "Noise.NET": "1.0.0",
+    "BouncyCastle.Cryptography": "2.7.0",
+    "swift-libp2p-noise": "0d14e9605ae4a22abb1391b86c4e49489f9cce5e",
+    "swift-libp2p-core": "bc2e1ee1650f8f42faa91fcabfef819dd40ce0ec",
+    "swift-peer-id": "cf8b8c41a47ac59fb113c3482e0f7863d05e5e8f",
+    "swift-noise": "0.1.1",
+    "swift-libp2p-crypto (swift)": "0.3.0"
+  },
+  "started_utc": {
+    "stock": "2026-12-30T19:41:32.115899+00:00",
+    "observed": "2026-12-30T19:41:53.556921+00:00"
+  }
+}

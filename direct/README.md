@@ -1,18 +1,23 @@
 # Direct Noise XX sessions between libp2p implementations
 
-[EthLib's signature checks](../README.md#why-some-net-and-zig-sessions-failed) identify high-s signatures from .NET and Zig.
+[EthLib's signature checks](../README.md#why-some-net-and-zig-sessions-failed) identified high-s signatures from the original .NET and Zig signers.
 These tests connect each sender directly to seven other libp2p implementations over local pipes.
 The receiving library decides whether to accept the signature.
 
-The peer's verification policy mattered in both directions. All 288 observed low-s sessions passed.
+Before the fixes, the peer's verification policy mattered in both directions. All 288 observed low-s sessions passed.
 Go and JVM accepted all 81 high-s signatures they received. Rust, JavaScript, Nim, Python and Swift reported a signature error in all 191 high-s sessions.
 The .NET or Zig peer initiated 98 of those failed connections and responded in 93.
+With the [two signing fixes](../README.md#findings-and-submissions), all 965 direct sessions passed and all 560 recorded signatures had low s.
 
 ## Read the results
 
-[Session CSV](../results/noise-direct.csv) · [Run times and pinned versions](../results/noise-direct.json) · [Adapter sources at the time of the experiment](https://github.com/manel1874/ethlib-conformance/tree/3555353f4393d79c30745c9c54647e1b221199a5)
+| Builds | Without logging | With logging | Total | Evidence |
+| --- | ---: | ---: | ---: | --- |
+| Original | 314/405 | 369/560 | 683/965 | [Sessions](../results/noise-direct.csv) · [Versions](../results/noise-direct.json) |
+| Patched | 405/405 | 560/560 | 965/965 | [Sessions](../results/low-s/noise-direct.csv) · [Versions](../results/low-s/noise-direct.json) |
 
-Each cell counts completed sessions over attempts. The first two columns use unmodified binaries.
+Each cell counts completed sessions over attempts. The table below shows the original builds.
+The .NET and Zig columns use unmodified binaries.
 The last two come from a separate run that recorded the original signature range on the .NET or Zig side, combining both senders and roles.
 
 | Other peer | .NET initiator | Zig initiator | Observed low-s | Observed high-s |
@@ -30,11 +35,17 @@ In their second session .NET sent a low-s signature and both peers completed all
 Go accepted a high-s signature from .NET in its own second session.
 Each pairing generated fresh keys and signatures. These were separate connections.
 
-### Accounting for the 965 sessions
+### Accounting for the 965 sessions in each run
+
+The [original adapters](https://github.com/manel1874/ethlib-conformance/tree/3555353f4393d79c30745c9c54647e1b221199a5) produced the following results.
 
 - **Stock, 314/405 passed.** The first two columns cover 193/280. Four more pairings used .NET and Zig as both source and other peer, including self-tests. All 80 passed.
   Python initiated five controls against each of the nine adapters. All 35 controls against the seven peers in the table passed. Three of five passed against each of .NET and Zig. The stock run did not record signature ranges, so we cannot assign individual failures to high s from these rows.
 - **Observed, 369/560 passed.** Two sources × two handshake roles × seven other peers × 20 repetitions gave 560 attempts. Each of the 191 failures includes the other peer's signature error.
+
+The [patched run](../README.md#interoperability-between-libp2p-implementations) used the same schedule and seven peer builds.
+The [comparison patch](../results/low-s/conformance.patch) applies to [the runner at `55b1387`](https://github.com/manel1874/ethlib-conformance/tree/55b1387390b12472ca80865ddc1ce414851a1dd4).
+It selects the patched library commits and updates the logging code to read `s` from the DER bytes each signer returns.
 
 `source` identifies the peer using public test identity 1. It sends the application test messages even when it responds to the handshake.
 `other` uses public test identity 2. Both identities use secp256k1. Never use these keys outside tests.
@@ -54,7 +65,7 @@ The CSV omits local paths and stack traces. The JSON file records the Noise suit
 
 ## Reproduce the experiment
 
-From the repository root, recompute the table and check the archived sample with Python 3.11 or later. These steps require no peer builds.
+From the repository root, summarize and check both archived runs with Python 3.11 or later. These steps require no peer builds.
 
 ```sh
 make direct-summary
@@ -62,6 +73,8 @@ python3 -m unittest -v test_direct
 ```
 
 For a live comparison, install the [adapter toolchains](../README.md#run-locally). This experiment needs neither Lean nor the C adapter.
+The commands below use the original revisions by default.
+To test the fixes, first follow the [patched checkout instructions](../README.md#reproduce-the-low-s-fixes) through the two `git clone` commands.
 For a smaller comparison with Go and Rust, use Git, Make, Python, the .NET 10 SDK, Zig 0.16.0, Go and Cargo.
 
 ```sh
@@ -82,7 +95,7 @@ Python initiates up to five stock controls per other peer. Setting `--others` re
 Use `--phase stock` to run only the unmodified adapters or `--jobs 1` to run sequentially.
 New reports go to `.cache/direct-report/` unless you select another directory with `--output`.
 
-The live command writes its report before returning 1 if any connection failed. This is expected for these revisions.
+The live command writes its report before returning 1 if any connection failed. Failures are expected for the original revisions.
 It returns 2 for runner errors such as a timeout, a missing observation or unexpected peer IDs, and 0 if all sessions passed.
 To inspect the latest local results, run `python3 direct.py --summarize .cache/direct-report/noise-direct.csv`.
 Fresh keys change the distribution of low-s and high-s signatures. Compare the outcomes by signature range. The exact counts will vary.
@@ -98,7 +111,8 @@ A signature can use canonical DER and still have high s.
 3. [BIP 62](https://github.com/bitcoin/bips/blob/24e96e870fffaa257b465ce1f0370c14aac588e8/bip-0062.mediawiki#L49-L53) separates strict DER (rule 1) from low s (rule 5). It is a [closed Bitcoin proposal](https://github.com/bitcoin/bips/blob/24e96e870fffaa257b465ce1f0370c14aac588e8/bip-0062.mediawiki#L1-L13). The relevant question is which rules libp2p incorporates.
 
 **Sending.** The reference to BIP 62 in the signing instructions supports producing low-s DER signatures.
-That choice interoperated with all seven verifiers. The pinned [.NET](https://github.com/NethermindEth/dotnet-libp2p/blob/072d4a95a82596cf90135009120ec8f231077b45/libp2p/Libp2p.Core/Identity.cs#L273-L286) and [Zig](https://github.com/blockblaz/zig-libp2p/blob/c19d0c5a2e4f6636e029fa988d46fb39da75d67d/src/security/noise/identity.zig#L78-L87) signing paths emitted both ranges. Consistently emitting low-s DER would address the observed interoperability problem.
+The original [.NET](https://github.com/NethermindEth/dotnet-libp2p/blob/072d4a95a82596cf90135009120ec8f231077b45/libp2p/Libp2p.Core/Identity.cs#L273-L286) and [Zig](https://github.com/blockblaz/zig-libp2p/blob/c19d0c5a2e4f6636e029fa988d46fb39da75d67d/src/security/noise/identity.zig#L78-L87) signing paths emitted both ranges.
+The patched signers emitted low-s DER and interoperated with all seven verifiers in these tests.
 
 **Receiving.** The cited libp2p text does not explicitly say whether an otherwise valid high-s signature counts as invalid.
 A verifier that treats rule 5 as part of validity rejects it, as EthLib and five peers did.
