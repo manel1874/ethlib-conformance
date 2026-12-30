@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+
+import { noise } from '@chainsafe/libp2p-noise'
+import { privateKeyFromRaw } from '@libp2p/crypto/keys'
+import { defaultLogger, disable } from '@libp2p/logger'
+import { peerIdFromPublicKey, peerIdFromString } from '@libp2p/peer-id'
+import { AbstractMessageStream, byteStream } from '@libp2p/utils'
+
+// The Noise encrypter handles framing. The pipes only carry its wire bytes.
+class Pipes extends AbstractMessageStream {
+  constructor (init) {
+    super(init)
+    process.stdin.on('data', chunk => this.onData(chunk))
+    process.stdin.on('end', () => this.onTransportClosed())
+    process.stdin.on('error', err => this.abort(err))
+    process.stdout.on('drain', () => this.safeDispatchEvent('drain'))
+  }
+
+  sendData (data) {
+    const canSendMore = process.stdout.write(data.subarray())
+    return { sentBytes: data.byteLength, canSendMore }
+  }
+
+  sendPause () { process.stdin.pause() }
+  sendResume () { process.stdin.resume() }
+  sendReset () { process.stdin.destroy() }
+
+  async close () {
+    process.stdin.destroy()
+    this.onTransportClosed()
+  }
+}
+
+const [role, expected] = process.argv.slice(2)
+if (process.argv.length !== 4 || !['initiator', 'responder'].includes(role)) {
+  throw new Error('usage: js-peer <initiator|responder> <expected-remote-peer-id>')
+}
+
+// This public fixture fixes only the signing identity. Noise chooses fresh keys.
+const secret = new Uint8Array(32)
+secret[31] = 2
+const privateKey = privateKeyFromRaw(secret)
+const peerId = peerIdFromPublicKey(privateKey.publicKey)
+// Reserve stderr for the result even if the parent enabled libp2p logging.
+disable()
+const logger = defaultLogger()
+const channel = noise()({ privateKey, peerId, logger })
+const options = { remotePeer: peerIdFromString(expected), skipStreamMuxerNegotiation: true }
+const wire = new Pipes({
+  log: logger.forComponent('js-peer'),
+  direction: role === 'initiator' ? 'outbound' : 'inbound'
+})
+
+try {
+  const { connection, remotePeer } = role === 'initiator'
+    ? await channel.secureOutbound(wire, options)
+    : await channel.secureInbound(wire, options)
+  if (!remotePeer.equals(options.remotePeer)) {
+    throw new Error(`authenticated ${remotePeer}, expected ${expected}`)
+  }
+
+  const stream = byteStream(connection)
+  const rounds = [
+    Buffer.from('ethlib'),
+    Buffer.from(Array.from({ length: 256 }, (_, i) => i)),
+    Buffer.from('noise-xx'.repeat(512))
+  ]
+  for (const [i, want] of rounds.entries()) {
+    const got = await stream.read({ bytes: want.length })
+    if (!want.equals(got.subarray())) {
+      throw new Error(`round ${i + 1} plaintext mismatch`)
+    }
+    await stream.write(got)
+  }
+  console.error(JSON.stringify({ local_peer: peerId.toString(), remote_peer: remotePeer.toString() }))
+} finally {
+  await wire.close()
+}

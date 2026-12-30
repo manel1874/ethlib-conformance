@@ -36,6 +36,29 @@ private def peer (scalar : UInt8) : IO ByteArray := do
 private def fresh : IO Key := do
   checkResult "random key" (readKey (← IO.getRandomBytes 32))
 
+-- After identity rejection, inspect the public signature separately from the handshake.
+-- No state or re-encoded payload is returned to the protocol.
+private def explainIdentity (before : HandshakeState) (msg : ByteArray) (n : Nat) : IO Unit := do
+  let .ok (received, bytes) := readMessage before msg | return
+  let some key := received.remoteStatic | return
+  let .ok payload := decodePayload bytes | return
+  let sig := payload.signature
+  let strict := match Libp2p.decodeSignature sig with
+    | .ok _ => true
+    | .error _ => false
+  let compactCheck : Option Bool := if sig.size == 64 then
+      let r := bytesToNat (sig.extract 0 32).data.toList
+      let s := bytesToNat (sig.extract 32 64).data.toList
+      some (Libp2p.verify payload.publicKey (signedStatic key) (Libp2p.encodeSignature r s))
+    else none
+  let report := Lean.Json.mkObj [
+    ("message", Lean.toJson n),
+    ("signature_bytes", Lean.toJson sig.size),
+    ("expected_identity_key", Lean.toJson (Libp2p.peerId payload.publicKey == (← peer 2))),
+    ("strict_der_decoded", Lean.toJson strict),
+    ("compact_as_der_verified", Lean.toJson compactCheck)]
+  IO.eprintln report.compress
+
 private def exchange (initiator : Bool) : IO Unit := do
   let mut s := initializeLibp2p initiator (← fresh) (← fresh)
   for n in [1:4] do
@@ -44,7 +67,10 @@ private def exchange (initiator : Bool) : IO Unit := do
       send msg
       s := next
     else
-      s ← checkResult s!"read {n}" (readLibp2p s (← recv))
+      let msg ← recv
+      let result := readLibp2p s msg
+      if let .error .identity := result then explainIdentity s.handshake msg n
+      s ← checkResult s!"read {n}" result
   let (_, _, remote, signature, extensions) ← checkResult "completion" (complete s)
   unless remote == (← peer 2) do throw (IO.userError "unexpected authenticated peer")
   let (tx, rx) ← checkResult "transport" (transport s.handshake)

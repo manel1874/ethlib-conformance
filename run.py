@@ -12,7 +12,16 @@ from pathlib import Path
 from prepare import FIXTURE, REV, ROOT, VENDOR
 
 ORACLE = ROOT / ".lake/build/bin/oracle"
-PEERS = {"go": ROOT / "go/go-peer", "rust": ROOT / "rust/target/debug/rust-peer"}
+PEERS = {
+    "go": ROOT / "go/go-peer",
+    "rust": ROOT / "rust/target/debug/rust-peer",
+    "c": ROOT / "c/build/c-peer",
+    "nim": ROOT / "nim/nim-peer",
+    "jvm": ROOT / "jvm/jvm-peer",
+    "js": ROOT / "js/js-peer",
+}
+DEFAULT_PEERS = ("go", "rust")
+ROLES = ("initiator", "responder")
 SUITE = b"Noise_XX_25519_ChaChaPoly_SHA256"
 TIMEOUT = 30
 CASE_ERRORS = (
@@ -114,14 +123,18 @@ async def relay(src, dst, sent):
         dst.stdin.close()
 
 
-async def session(name, role, ids):
-    lean_id, peer_id = ids
-    other = "responder" if role == "initiator" else "initiator"
+class ExchangeFailure(RuntimeError):
+    def __init__(self, message, diagnostic=None):
+        super().__init__(message)
+        self.diagnostic = diagnostic
+
+
+async def pair(reference_args, adapter_args, reference_name, name):
     children = []
     sent, received = [], []
     try:
         async with asyncio.timeout(TIMEOUT):
-            for args in ([ORACLE, other], [PEERS[name], role, lean_id]):
+            for args in (reference_args, adapter_args):
                 children.append(
                     await asyncio.create_subprocess_exec(
                         *args,
@@ -130,21 +143,31 @@ async def session(name, role, ids):
                         stderr=asyncio.subprocess.PIPE,
                     )
                 )
-            lean, peer = children
+            ref, peer = children
             results = await asyncio.gather(
-                relay(lean, peer, sent),
-                relay(peer, lean, received),
-                lean.stderr.read(),
+                relay(ref, peer, sent),
+                relay(peer, ref, received),
+                ref.stderr.read(),
                 peer.stderr.read(),
-                lean.wait(),
+                ref.wait(),
                 peer.wait(),
                 return_exceptions=True,
             )
-            _, _, lean_log, adapter_log, _, _ = results
-            if lean.returncode or peer.returncode:
-                raise RuntimeError(
-                    f"EthLib ({lean.returncode}): {lean_log.decode().strip()} | "
-                    f"{name} ({peer.returncode}): {adapter_log.decode().strip()}"
+            _, _, ref_log, adapter_log, _, _ = results
+            if ref.returncode or peer.returncode:
+                message = ref_log.decode(errors="replace").strip()
+                diagnostic = None
+                if (
+                    reference_name == "EthLib"
+                    and message.startswith("{")
+                    and "\n" in message
+                ):
+                    data, message = message.split("\n", 1)
+                    diagnostic = json.loads(data)
+                raise ExchangeFailure(
+                    f"{reference_name} ({ref.returncode}): {message} | "
+                    f"{name} ({peer.returncode}): {adapter_log.decode(errors='replace').strip()}",
+                    diagnostic,
                 )
             for result in results:
                 if isinstance(result, Exception):
@@ -154,10 +177,36 @@ async def session(name, role, ids):
             if child.returncode is None:
                 child.kill()
                 await child.wait()
-    reference = json.loads(lean_log)
+    return json.loads(ref_log), json.loads(adapter_log), sent, received
+
+
+async def c_control(ids):
+    """Use the same C binary on both sides, with the two distinct test identities."""
+    one, two = ids
+    client, server, _, _ = await pair(
+        [PEERS["c"], "initiator", two, "--control"],
+        [PEERS["c"], "responder", one],
+        "C initiator",
+        "C responder",
+    )
+    match("control initiator", client, {"local_peer": one, "remote_peer": two})
+    match("control responder", server, {"local_peer": two, "remote_peer": one})
+    return {
+        "status": "pass",
+        "initiator": client,
+        "responder": server,
+        "echo_bytes": [6, 256, 4096],
+    }
+
+
+async def session(name, role, ids):
+    lean_id, peer_id = ids
+    other = "responder" if role == "initiator" else "initiator"
+    reference, adapter, sent, received = await pair(
+        [ORACLE, other], [PEERS[name], role, lean_id], "EthLib", name
+    )
     remote = reference["remote_peer"]
     digest = reference["handshake_hash"]
-    adapter = json.loads(adapter_log)
     match("EthLib authenticated ID", base58(bytes(remote)), peer_id)
     match("adapter local ID", adapter["local_peer"], peer_id)
     match("adapter authenticated ID", adapter["remote_peer"], lean_id)
@@ -177,30 +226,52 @@ async def session(name, role, ids):
     }
 
 
-def versions():
-    go = (ROOT / "go/go.mod").read_text()
-    rust = tomllib.loads((ROOT / "rust/Cargo.lock").read_text())["package"]
-    return {
-        "ethlib": REV,
-        "go-libp2p": go.split("github.com/libp2p/go-libp2p ")[1].split()[0],
-        "flynn/noise": go.split("github.com/flynn/noise ")[1].split()[0],
-        **{
-            p["name"]: p["version"]
-            for p in rust
-            if p["name"] in ("libp2p-noise", "snow")
-        },
-    }
+def versions(peers):
+    pins = {"ethlib": REV}
+    if "go" in peers:
+        go = (ROOT / "go/go.mod").read_text()
+        pins["go-libp2p"] = go.split("github.com/libp2p/go-libp2p ")[1].split()[0]
+        pins["flynn/noise"] = go.split("github.com/flynn/noise ")[1].split()[0]
+    if "rust" in peers:
+        rust = tomllib.loads((ROOT / "rust/Cargo.lock").read_text())["package"]
+        pins.update(
+            {
+                p["name"]: p["version"]
+                for p in rust
+                if p["name"] in ("libp2p-noise", "snow")
+            }
+        )
+    if "c" in peers:
+        pins["c-libp2p"] = (ROOT / "c/revision").read_text().strip()
+    if "nim" in peers:
+        deps = dict(
+            line.split() for line in (ROOT / "nim/deps.lock").read_text().splitlines()
+        )
+        pins["nim-libp2p"] = deps["iftech/nim-libp2p"]
+    if "jvm" in peers:
+        for line in (ROOT / "jvm/gradle.lockfile").read_text().splitlines():
+            if line.startswith(("io.libp2p:jvm-libp2p:", "tech.pegasys:noise-java:")):
+                _, artifact, version = line.split("=")[0].split(":")
+                pins[artifact] = version
+    if "js" in peers:
+        pkg = json.loads((ROOT / "js/package.json").read_text())
+        pins["@chainsafe/libp2p-noise"] = pkg["dependencies"]["@chainsafe/libp2p-noise"]
+    return pins
 
 
-async def run(repeat, report):
+async def run(repeat, report, peers=DEFAULT_PEERS):
     result = {
         "utc": datetime.now(UTC).isoformat(),
         "suite": SUITE.decode(),
-        "versions": versions(),
+        "versions": versions(peers),
         "vectors": {},
         "sessions": [],
     }
-    backends = {"ethlib": ORACLE, "flynn/noise": PEERS["go"], "snow": PEERS["rust"]}
+    backends = {"ethlib": ORACLE}
+    if "go" in peers:
+        backends["flynn/noise"] = PEERS["go"]
+    if "rust" in peers:
+        backends["snow"] = PEERS["rust"]
     for name, binary in backends.items():
         try:
             row = vector(binary)
@@ -220,9 +291,19 @@ async def run(repeat, report):
         result["oracle_error"] = str(exc)
         print(f"ERROR  reference peer IDs: {exc}")
     else:
+        if "c" in peers:
+            try:
+                result["c_control"] = await c_control(ids)
+            except CASE_ERRORS as exc:
+                result["c_control"] = {"status": "failed", "error": str(exc)}
+            control = result["c_control"]
+            print(
+                f"{control['status'].upper():6} C to C control {control.get('error', '')}",
+                flush=True,
+            )
         for i in range(repeat):
-            for name in PEERS:
-                for role in ("initiator", "responder"):
+            for name in peers:
+                for role in ROLES:
                     row = {"adapter": name, "role": role, "iteration": i + 1}
                     try:
                         row.update(await session(name, role, ids))
@@ -231,14 +312,24 @@ async def run(repeat, report):
                         row.update(
                             status="failed", error=f"{type(exc).__name__}: {exc}"
                         )
+                        if (
+                            isinstance(exc, ExchangeFailure)
+                            and exc.diagnostic is not None
+                        ):
+                            row["identity_diagnostic"] = exc.diagnostic
                     result["sessions"].append(row)
+                    if "identity_diagnostic" in row:
+                        print(
+                            "       Identity check",
+                            json.dumps(row["identity_diagnostic"]),
+                        )
                     print(
                         f"{row['status'].upper():6} {name} {role} #{i + 1} {row.get('error', '')}",
                         flush=True,
                     )
     passed = sum(s["status"] == "pass" for s in result["sessions"])
     result["sessions_passed"] = passed
-    result["sessions_expected"] = 2 * len(PEERS) * repeat
+    result["sessions_expected"] = len(ROLES) * len(peers) * repeat
     result["vectors_passed"] = sum(
         s["status"] == "pass" for s in result["vectors"].values()
     )
@@ -249,14 +340,24 @@ async def run(repeat, report):
     return int(
         passed != result["sessions_expected"]
         or result["vectors_passed"] != len(backends)
+        or result.get("c_control", {}).get("status") == "failed"
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--peers",
+        nargs="+",
+        choices=PEERS,
+        default=DEFAULT_PEERS,
+        help="space-separated adapters to run (default: go rust)",
+    )
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--report", type=Path, default=Path("report.json"))
     args = parser.parse_args()
     if args.repeat < 1:
         parser.error("--repeat must be positive")
-    raise SystemExit(asyncio.run(run(args.repeat, args.report)))
+    raise SystemExit(
+        asyncio.run(run(args.repeat, args.report, tuple(dict.fromkeys(args.peers))))
+    )

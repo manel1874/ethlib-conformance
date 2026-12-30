@@ -1,21 +1,31 @@
 # EthLib Noise conformance
 
-Run [EthLib PR #1645](https://github.com/ethereum/EthLib/pull/1645) as one end of a Noise XX connection and go-libp2p or rust-libp2p as the other.
-The pilot also replays one published Noise vector with all three backends.
+Run [EthLib PR #1645](https://github.com/ethereum/EthLib/pull/1645) as one end of a Noise XX connection and a libp2p implementation as the other.
+In the [six-library run](results/extended.json), EthLib completed all 200 sessions with Go, Rust, Nim, JVM and JavaScript.
+It rejected the C peer's signature in all 40 sessions.
 
-**Pilot result** — [400 of 400 sessions passed](results/pilot.json), with 100 sessions per cell.
-The roles in the table are the roles of the external library.
-
-| Library | Initiator | Responder |
+| External peer | Initiator passes | Responder passes |
 | --- | ---: | ---: |
-| go-libp2p v0.55.0 | 100/100 | 100/100 |
-| rust-libp2p (libp2p-noise 0.47.0) | 100/100 | 100/100 |
+| [c-libp2p](c/README.md) at `c1584dc` | 0/20 | 0/20 |
+| [nim-libp2p](nim/README.md) at `e2789e9` | 20/20 | 20/20 |
+| [jvm-libp2p](jvm/README.md) 1.4.2-RELEASE | 20/20 | 20/20 |
+| [@chainsafe/libp2p-noise](js/package.json) 17.0.0 | 20/20 | 20/20 |
+| [go-libp2p](go/go.mod) v0.55.0 | 20/20 | 20/20 |
+| [rust-libp2p](rust/Cargo.toml) (libp2p-noise 0.47.0) | 20/20 | 20/20 |
 
-All 1,200 encrypted round trips returned the expected plaintext.
-Both endpoints identified the expected peer in every session.
+The 200 successful sessions checked both peer IDs and completed 600 encrypted round trips.
 
-## A difference in the encoding
+## C signature encoding
 
+The C peer sent a 64-byte compact secp256k1 signature in message 3 as initiator and message 2 as responder.
+EthLib decrypted the payload and recognized the expected identity key, but its strict DER decoder rejected the signature.
+In every case, a separate diagnostic verified the same signature values encoded as DER against the received Noise static key.
+The runner kept the original failure.
+The [C-to-C control and source analysis](c/README.md) explain why the C peers could authenticate each other.
+
+## Optional extensions in the original pilot
+
+The [original Go and Rust run](results/pilot.json) passed all 400 sessions and 1,200 encrypted round trips.
 With no multiplexers configured, Go sent an empty extensions message in all 200 sessions.
 Rust omitted the field in all 200 sessions.
 EthLib distinguishes these cases as `some empty` and `none`.
@@ -29,14 +39,31 @@ The signature lengths also varied across sessions, so comparing whole message le
 
 ## Run locally
 
-Use Git, tar, Make, Python 3.11 or newer, [elan](https://github.com/leanprover/elan), Go 1.26 or newer and a recent stable Rust toolchain with Cargo.
-The recorded run used macOS arm64, Lean 4.35.0, Python 3.15.3, Go 1.27.5 and Rust 1.99.0.
+Use Git, tar, Make, Python 3.11 or newer and [elan](https://github.com/leanprover/elan).
+Install the tools for the peers you select.
+The default pair uses Go 1.26 or newer and a recent stable Rust toolchain with Cargo.
+The recorded runs used macOS arm64, Lean 4.35.0, Python 3.15.3, Go 1.27.5 and Rust 1.99.0.
 
 ```sh
 git clone https://github.com/manel1874/ethlib-conformance.git
 cd ethlib-conformance
 make test
 ```
+
+Select peers with `PEERS` to build only those adapters.
+The additional builds used CMake 3.31 with Apple Clang for C, Nim 2.4.4 with a C++ linker, Gradle 8.13 with JDK 17, and Node 24 with npm.
+The JavaScript adapter pins ChainSafe 17.0.0 to match [Lodestar's dependency range](https://github.com/ChainSafe/lodestar/blob/a18314a0b5a248c763bd0d9ad9f1ec5efa7aa88c/packages/beacon-node/package.json#L104).
+npm marks this package as superseded by `@libp2p/noise`.
+
+```sh
+make test PEERS="nim jvm js"
+make test PEERS=c
+make test PEERS="go rust c nim jvm js" REPEAT=20
+```
+
+Commands that include the pinned C peer return a nonzero status because of the signature mismatch.
+The runner continues with the remaining peers and writes `report.json`.
+For a single repeat without rebuilding, run `python3 run.py --peers c nim jvm js`.
 
 The first build downloads dependencies.
 [prepare.py](prepare.py) fetches [the exact PR commit](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782) and extracts its Lean sources, fixture and license notices into `.ethlib/`.
@@ -67,7 +94,7 @@ Only the vector code supplies fixed Noise keys.
 ### Live libp2p sessions
 
 [Oracle.lean](Oracle.lean) calls the PR's libp2p state machine with an empty prologue.
-The [Go](go/main.go) and [Rust](rust/src/main.rs) adapters use the libraries' public Noise upgrades.
+The [Go](go/main.go), [Rust](rust/src/main.rs), [C](c/peer.c), [Nim](nim/peer.nim), [JVM](jvm/src/main/java/JvmPeer.java) and [JavaScript](js/js-peer) adapters use their libraries' Noise APIs.
 The secp256k1 test identities use public fixture scalars 1 for EthLib and 2 for the adapter.
 Never use these identities outside tests.
 

@@ -1,0 +1,15 @@
+{
+  "name": "ethlib-conformance-js",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@chainsafe/libp2p-noise": "17.0.0",
+    "@libp2p/crypto": "5.2.2",
+    "@libp2p/logger": "6.2.18",
+    "@libp2p/peer-id": "6.0.20",
+    "@libp2p/utils": "7.4.9"
+  }
+}

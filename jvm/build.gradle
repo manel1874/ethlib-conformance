@@ -1,0 +1,35 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://dl.cloudsmith.io/public/libp2p/jvm-libp2p/maven/'
+        content { includeGroup 'io.libp2p' }
+    }
+    maven {
+        url = 'https://artifacts.consensys.net/public/maven/maven/'
+        content { includeGroup 'tech.pegasys' }
+    }
+    maven {
+        url = 'https://jitpack.io'
+        content { includeGroup 'com.github.multiformats' }
+    }
+}
+
+dependencies {
+    implementation('io.libp2p:jvm-libp2p:1.4.2-RELEASE') {
+        exclude group: 'io.netty', module: 'netty-codec-native-quic'
+        exclude group: 'io.netty', module: 'netty-tcnative-boringssl-static'
+    }
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.9'
+}
+
+application {
+    mainClass = 'JvmPeer'
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}

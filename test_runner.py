@@ -52,3 +52,50 @@ class ReportingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result["sessions_passed"], 3)
             self.assertIn("TimeoutError", result["sessions"][0]["error"])
             self.assertEqual(result["sessions"][3]["status"], "pass")
+
+    async def test_c_control_and_identity_rejection_are_separate(self):
+        diagnostic = {
+            "message": 3,
+            "signature_bytes": 64,
+            "expected_identity_key": True,
+            "strict_der_decoded": False,
+            "compact_as_der_verified": True,
+        }
+        with tempfile.TemporaryDirectory() as d:
+            report = Path(d) / "result.json"
+            with (
+                patch.object(run, "vector", return_value={}),
+                patch.object(run, "records", return_value=[b"one", b"two"]),
+                patch.object(run, "c_control", return_value={"status": "pass"}),
+                patch.object(
+                    run,
+                    "session",
+                    side_effect=[run.ExchangeFailure("identity", diagnostic), {}],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(await run.run(1, report, ["c"]), 1)
+            result = json.loads(report.read_text())
+            self.assertEqual(result["c_control"]["status"], "pass")
+            self.assertEqual(result["sessions_expected"], 2)
+            self.assertEqual(result["sessions_passed"], 1)
+            failure, success = result["sessions"]
+            self.assertEqual(failure["status"], "failed")
+            self.assertEqual(failure["identity_diagnostic"], diagnostic)
+            self.assertNotIn("identity_diagnostic", success)
+            self.assertEqual(list(result["vectors"]), ["ethlib"])
+
+    async def test_control_error_fails_run_even_when_sessions_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            report = Path(d) / "result.json"
+            with (
+                patch.object(run, "vector", return_value={}),
+                patch.object(run, "records", return_value=[b"one", b"two"]),
+                patch.object(run, "c_control", side_effect=RuntimeError("control")),
+                patch.object(run, "session", return_value={}),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(await run.run(1, report, ["c"]), 1)
+            result = json.loads(report.read_text())
+            self.assertEqual(result["c_control"]["status"], "failed")
+            self.assertEqual(result["sessions_passed"], 2)

@@ -1,17 +1,37 @@
 PYTHON ?= python3
+GRADLE ?= gradle
 REPEAT ?= 1
+PEERS ?= go rust
 
-.PHONY: test build check-proof
+.PHONY: test build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js
 
 test: build check-proof
 	$(PYTHON) -m unittest -v
-	$(PYTHON) run.py --repeat $(REPEAT)
+	$(PYTHON) run.py --peers $(PEERS) --repeat $(REPEAT)
 
-build:
+build: oracle $(addprefix build-,$(PEERS))
+
+oracle:
 	$(PYTHON) prepare.py
 	lake build --wfail
+
+check-proof: oracle
+	lake env lean Check.lean
+
+build-go:
 	cd go && go build -mod=readonly -o go-peer .
+
+build-rust:
 	cargo build --locked --manifest-path rust/Cargo.toml
 
-check-proof: build
-	lake env lean Check.lean
+build-c:
+	./c/build.sh
+
+build-nim:
+	$(PYTHON) nim/build.py
+
+build-jvm:
+	$(GRADLE) -p jvm installDist
+
+build-js:
+	cd js && npm ci --no-fund --no-audit --ignore-scripts
