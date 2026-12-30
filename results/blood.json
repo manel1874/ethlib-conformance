@@ -1,0 +1,4440 @@
+{
+  "utc": "2026-12-30T23:10:15.027510+00:00",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "eth-cl-blood": "c0f3a42a1b82f51702302faf39c2d62ca20dd75e"
+  },
+  "vectors": {
+    "ethlib": {
+      "source": "rweather/noise-c",
+      "commit": "cfe25410979a87391bb9ac8d4d4bef64e9f268c6",
+      "handshake_hash": "852a28d2146785c54bd8334f4e460c80d7fe4fd0cc5bc0abef2a24a3c4d44d5f",
+      "messages": 6,
+      "status": "pass"
+    }
+  },
+  "sessions": [
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 1,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "36de2e22d19f8a7fb21f0b82ca27a4a68597fa5e2c74ab122de9347578f77e01",
+      "adapter_handshake_hash": "36de2e22d19f8a7fb21f0b82ca27a4a68597fa5e2c74ab122de9347578f77e01",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 1,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "8de068daca00c948f6ef088f7d9865f0dfdcce29879e6a012fca4eb920d367ba",
+      "adapter_handshake_hash": "8de068daca00c948f6ef088f7d9865f0dfdcce29879e6a012fca4eb920d367ba",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 2,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "bdedd31260ce6b0beced85cbaf187cfd6035f25d7e685bde89fcec3035aa2250",
+      "adapter_handshake_hash": "bdedd31260ce6b0beced85cbaf187cfd6035f25d7e685bde89fcec3035aa2250",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 2,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "24bba7e4afa412586d1d90ee8f2320f688c0787dfe83d577b4b60a2dbfa9e23d",
+      "adapter_handshake_hash": "24bba7e4afa412586d1d90ee8f2320f688c0787dfe83d577b4b60a2dbfa9e23d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 3,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "6a66f55d83e56decdfa17396d3db9b5f7a571aeb0e89e17d11409d03545a2709",
+      "adapter_handshake_hash": "6a66f55d83e56decdfa17396d3db9b5f7a571aeb0e89e17d11409d03545a2709",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 3,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "33e4b7370e518a649b67fdc4a509a7a7763b195a62225f0237624f4f67bf91cb",
+      "adapter_handshake_hash": "33e4b7370e518a649b67fdc4a509a7a7763b195a62225f0237624f4f67bf91cb",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 4,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b5b8e57adf82b4bf1eb2f5a85a4868f01b8b3b1f3098c12fc0dc838bdc9cf3fe",
+      "adapter_handshake_hash": "b5b8e57adf82b4bf1eb2f5a85a4868f01b8b3b1f3098c12fc0dc838bdc9cf3fe",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 4,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "2b1c297fd5da55ef3f299afd9f80025ec384e7e29d431f2496321be79ed8a6c3",
+      "adapter_handshake_hash": "2b1c297fd5da55ef3f299afd9f80025ec384e7e29d431f2496321be79ed8a6c3",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 5,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "ecc13d9d09307bcc289f6431dd06fabf6d5614817d9ead417d1f560b54c9f1b9",
+      "adapter_handshake_hash": "ecc13d9d09307bcc289f6431dd06fabf6d5614817d9ead417d1f560b54c9f1b9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 5,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "4fdc2bd0d788cc96c0ab909bcda8cef183b7c5fd9745b8a338d5abff929ef8c0",
+      "adapter_handshake_hash": "4fdc2bd0d788cc96c0ab909bcda8cef183b7c5fd9745b8a338d5abff929ef8c0",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 6,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "3a78bd1b774744c021954b094f18f4c3c31231920a358942612c2a6322ade1d8",
+      "adapter_handshake_hash": "3a78bd1b774744c021954b094f18f4c3c31231920a358942612c2a6322ade1d8",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 6,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "2ed1dfad8997492f24b7e4733e80327e9af96ae1f75dadf1e9e2b6316ad53d7f",
+      "adapter_handshake_hash": "2ed1dfad8997492f24b7e4733e80327e9af96ae1f75dadf1e9e2b6316ad53d7f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 7,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "be61e52aea1a4c7967cb68ba94f2ab379feb6aa1f59802c10030b57df3dc7550",
+      "adapter_handshake_hash": "be61e52aea1a4c7967cb68ba94f2ab379feb6aa1f59802c10030b57df3dc7550",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 7,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "2f953fa5ef0c40a8ec22a9c0875274d9249437c4d7309d84cfed124f09848ffb",
+      "adapter_handshake_hash": "2f953fa5ef0c40a8ec22a9c0875274d9249437c4d7309d84cfed124f09848ffb",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 8,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "3248f5106f2c78e4426e16eaeba6366f5944990054d515424b53010fd4703d8b",
+      "adapter_handshake_hash": "3248f5106f2c78e4426e16eaeba6366f5944990054d515424b53010fd4703d8b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 8,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "5ac964ebc8de6e366b7a0d77cb5add240599accffdfcc61599897be45107721f",
+      "adapter_handshake_hash": "5ac964ebc8de6e366b7a0d77cb5add240599accffdfcc61599897be45107721f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 9,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "59b198eb8bdbe3d34fb8dedb720687308f2e75ee55aaa49d1ab9924eec8676aa",
+      "adapter_handshake_hash": "59b198eb8bdbe3d34fb8dedb720687308f2e75ee55aaa49d1ab9924eec8676aa",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 9,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "65aa117e098a6f2b0fe448c34628328b742a1de6d77d555e71104339224dfd6e",
+      "adapter_handshake_hash": "65aa117e098a6f2b0fe448c34628328b742a1de6d77d555e71104339224dfd6e",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 10,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "f1bee4116d26d2c075461537912a5976c4e0198d51b5a421365d3371cb31242c",
+      "adapter_handshake_hash": "f1bee4116d26d2c075461537912a5976c4e0198d51b5a421365d3371cb31242c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 10,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "eeae4c387621ff02fb326825c9eeb2a65ae9f178a00afd3c3c07bcc17bd99721",
+      "adapter_handshake_hash": "eeae4c387621ff02fb326825c9eeb2a65ae9f178a00afd3c3c07bcc17bd99721",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 11,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "ee20b36d3389f7f9dd198a37fa45bd3e40d3091a5eda2c71f1193b0fbf4b3737",
+      "adapter_handshake_hash": "ee20b36d3389f7f9dd198a37fa45bd3e40d3091a5eda2c71f1193b0fbf4b3737",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 11,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "588fe89b6a41f10de6107b5fbb398a709bbbb7bc69fb0b1f40d79ddf0d994d46",
+      "adapter_handshake_hash": "588fe89b6a41f10de6107b5fbb398a709bbbb7bc69fb0b1f40d79ddf0d994d46",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 12,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "e3879306a531112f78764da50b092a44e042c60226c55d0499b6437ad3505289",
+      "adapter_handshake_hash": "e3879306a531112f78764da50b092a44e042c60226c55d0499b6437ad3505289",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 12,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b6b6ecceb9ce43952636b9fd1dd9f074782e6a68b3cbaca3802682662399dda1",
+      "adapter_handshake_hash": "b6b6ecceb9ce43952636b9fd1dd9f074782e6a68b3cbaca3802682662399dda1",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 13,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "4856fdbc4360564f16dd35cf68d30705600a891732a29c0720a4f985ef384fea",
+      "adapter_handshake_hash": "4856fdbc4360564f16dd35cf68d30705600a891732a29c0720a4f985ef384fea",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 13,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "eea62111108a0d5d7eeacb7f95428674e41a8090548765ee45b7c91ec3d85400",
+      "adapter_handshake_hash": "eea62111108a0d5d7eeacb7f95428674e41a8090548765ee45b7c91ec3d85400",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 14,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "a4d90618561b441cc680da5ded4104b2ccd5d01e7c0e87897bb78579c110511d",
+      "adapter_handshake_hash": "a4d90618561b441cc680da5ded4104b2ccd5d01e7c0e87897bb78579c110511d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 14,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "929a7e60d8ad4edb9e83939d6de15d44dab1fa6da7ec91b60a62c8e6c14128af",
+      "adapter_handshake_hash": "929a7e60d8ad4edb9e83939d6de15d44dab1fa6da7ec91b60a62c8e6c14128af",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 15,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "39507c02489bf2c2de622066b78d7a85cf5d781a7f30ce74e82c405c197b2b72",
+      "adapter_handshake_hash": "39507c02489bf2c2de622066b78d7a85cf5d781a7f30ce74e82c405c197b2b72",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 15,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "d2bde88fd380a0d24b80d79a8a7bf5d35b702c9be8816e5c71ded77d55955620",
+      "adapter_handshake_hash": "d2bde88fd380a0d24b80d79a8a7bf5d35b702c9be8816e5c71ded77d55955620",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 16,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "64e7db9f9886b59da8a3fcf3482eaca8eea2c956570791687cdeec819d61c52a",
+      "adapter_handshake_hash": "64e7db9f9886b59da8a3fcf3482eaca8eea2c956570791687cdeec819d61c52a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 16,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "58c15297d51dd2b72ab5a0f5ffd338d9ae24d3e991a40695cefd6788c8c80fde",
+      "adapter_handshake_hash": "58c15297d51dd2b72ab5a0f5ffd338d9ae24d3e991a40695cefd6788c8c80fde",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 17,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "0cbb9c8bcf0c56b84e2a0ee98adda8c653198d167e24a7181e81b18cbf1e7fca",
+      "adapter_handshake_hash": "0cbb9c8bcf0c56b84e2a0ee98adda8c653198d167e24a7181e81b18cbf1e7fca",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 17,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "a29f42d37b3edeaf70a126fb797632b17d58efda8c7f3eb970bfb4d5957b2af9",
+      "adapter_handshake_hash": "a29f42d37b3edeaf70a126fb797632b17d58efda8c7f3eb970bfb4d5957b2af9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 18,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "6dfd08770b06a6d9d1d677a62b45a12d2a702e4bc131cb22f206b81de1534442",
+      "adapter_handshake_hash": "6dfd08770b06a6d9d1d677a62b45a12d2a702e4bc131cb22f206b81de1534442",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 18,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "8cf2165d7f4bb2a5aa0c827d880a06aee4e36ad2b196a889cd82431754ddaf11",
+      "adapter_handshake_hash": "8cf2165d7f4bb2a5aa0c827d880a06aee4e36ad2b196a889cd82431754ddaf11",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 19,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "e4ac2841d4ef0e0de92420898353f513b278a1455e0e14dfe29db97f93339bce",
+      "adapter_handshake_hash": "e4ac2841d4ef0e0de92420898353f513b278a1455e0e14dfe29db97f93339bce",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 19,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "2549f6290c9a25efb678d0e98fa988cbec0112c99446f41222f3e20f0bb142b2",
+      "adapter_handshake_hash": "2549f6290c9a25efb678d0e98fa988cbec0112c99446f41222f3e20f0bb142b2",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 20,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "ee994dca50b4f5dac0dff7ba983e5ee60f69d774079455f4f4caf4090f11d3ef",
+      "adapter_handshake_hash": "ee994dca50b4f5dac0dff7ba983e5ee60f69d774079455f4f4caf4090f11d3ef",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 20,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "a9fcf900723229eb3a45bc71d98e59b17988ba81dc10d77882bbf78aa45c3d69",
+      "adapter_handshake_hash": "a9fcf900723229eb3a45bc71d98e59b17988ba81dc10d77882bbf78aa45c3d69",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 21,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "fd8579a110822edf1fda4d50fc3c9204d60f5afe96abdef6138714c34cd587a1",
+      "adapter_handshake_hash": "fd8579a110822edf1fda4d50fc3c9204d60f5afe96abdef6138714c34cd587a1",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 21,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "1e5d62553e83282ef294f9c4e30331ea1ea49915a41b450ba12fa1f06a77ec65",
+      "adapter_handshake_hash": "1e5d62553e83282ef294f9c4e30331ea1ea49915a41b450ba12fa1f06a77ec65",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 22,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "87119cb6b85f9dbdb3e50a341831f579f77bda4a310a1392e2e2f0c0677dc0f6",
+      "adapter_handshake_hash": "87119cb6b85f9dbdb3e50a341831f579f77bda4a310a1392e2e2f0c0677dc0f6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 22,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "dd7b21234a8ada0db781e52bfaffff1cf61bc5267a18c8245fa2478cbc9f1e0b",
+      "adapter_handshake_hash": "dd7b21234a8ada0db781e52bfaffff1cf61bc5267a18c8245fa2478cbc9f1e0b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 23,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "06dbabfff3d6c96eac38e8b48411dd4e80b17930b543ff361b4ecd700ac42bc1",
+      "adapter_handshake_hash": "06dbabfff3d6c96eac38e8b48411dd4e80b17930b543ff361b4ecd700ac42bc1",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 23,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "d7db84a4e2a5a70f9bb286e72a338ab866b066db24ee67df77a24a4584e2a155",
+      "adapter_handshake_hash": "d7db84a4e2a5a70f9bb286e72a338ab866b066db24ee67df77a24a4584e2a155",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 24,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b95cfd27ceff15466249c3ddb5f2ef12ff6dec50e6306f3992470e05b325875a",
+      "adapter_handshake_hash": "b95cfd27ceff15466249c3ddb5f2ef12ff6dec50e6306f3992470e05b325875a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 24,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "e4a551a5606a818b3c9ff716b281cffa7237e7070d4fdfa0b66b99386cb28f6c",
+      "adapter_handshake_hash": "e4a551a5606a818b3c9ff716b281cffa7237e7070d4fdfa0b66b99386cb28f6c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 25,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "010d5e30c68ce962f44d26ba9f0026df23d9e4fb99050815f35f07c499ecfc0a",
+      "adapter_handshake_hash": "010d5e30c68ce962f44d26ba9f0026df23d9e4fb99050815f35f07c499ecfc0a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 25,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "3fe94087868f112e4d00b4b51993323565360610fe313cffbab6142cec52732f",
+      "adapter_handshake_hash": "3fe94087868f112e4d00b4b51993323565360610fe313cffbab6142cec52732f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 26,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "808c546395f3d72327f46e6de23dc34d1cc90aa0bf40ac0808c07a6042ad5030",
+      "adapter_handshake_hash": "808c546395f3d72327f46e6de23dc34d1cc90aa0bf40ac0808c07a6042ad5030",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 26,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "00d09b38cf564fb0834028fc7a0d5d0f166b01ea689600e58dc46a355d1b6f95",
+      "adapter_handshake_hash": "00d09b38cf564fb0834028fc7a0d5d0f166b01ea689600e58dc46a355d1b6f95",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 27,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "a9808ac4334dda0bea12e60798d033d7b41fa47612135c252a16b185b676b6fb",
+      "adapter_handshake_hash": "a9808ac4334dda0bea12e60798d033d7b41fa47612135c252a16b185b676b6fb",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 27,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "866635f1b352435fc1e4ba33cc36c49c3e74ccfabb46ced74e617fdace170ecc",
+      "adapter_handshake_hash": "866635f1b352435fc1e4ba33cc36c49c3e74ccfabb46ced74e617fdace170ecc",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 28,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "2e6e4a32f2f4654523fa9a49da40bc01989898ea1cd83e6f3bbe11ce8b46d326",
+      "adapter_handshake_hash": "2e6e4a32f2f4654523fa9a49da40bc01989898ea1cd83e6f3bbe11ce8b46d326",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 28,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "bc10a155e9acffd63d2f42c0f16489e91850655c3cb888b96835f523f1b6b5db",
+      "adapter_handshake_hash": "bc10a155e9acffd63d2f42c0f16489e91850655c3cb888b96835f523f1b6b5db",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 29,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "1f780025cd8a24e418ee09077cdd3619d62f16fe93f2579f5f4f9eac717c8001",
+      "adapter_handshake_hash": "1f780025cd8a24e418ee09077cdd3619d62f16fe93f2579f5f4f9eac717c8001",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 29,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "9d515bff576349732f9685fd9266e799d298b46b9ea5a2941260b5563ee95644",
+      "adapter_handshake_hash": "9d515bff576349732f9685fd9266e799d298b46b9ea5a2941260b5563ee95644",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 30,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "cd809c75018a0c559f039eaaca57ea342ec328ed14489a07ad48da20d91d48fc",
+      "adapter_handshake_hash": "cd809c75018a0c559f039eaaca57ea342ec328ed14489a07ad48da20d91d48fc",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 30,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ad304d740d500f19231d8bfd9081c5e9887c60a36d2ef5d50e7bee41c740c1e6",
+      "adapter_handshake_hash": "ad304d740d500f19231d8bfd9081c5e9887c60a36d2ef5d50e7bee41c740c1e6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 31,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "21b629a6e1f69750ad540d86f73b639b511fba7c1fb14320e809acfa375012a8",
+      "adapter_handshake_hash": "21b629a6e1f69750ad540d86f73b639b511fba7c1fb14320e809acfa375012a8",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 31,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ee8bad6c4ecbe2b080ed8612b9d41f08df38fd23025f3ddd1a58ead82f77b424",
+      "adapter_handshake_hash": "ee8bad6c4ecbe2b080ed8612b9d41f08df38fd23025f3ddd1a58ead82f77b424",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 32,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "a09ea2ff6c5cf86ea3b767930f66d89e8746e33161dc87d8a940679b905ea2bc",
+      "adapter_handshake_hash": "a09ea2ff6c5cf86ea3b767930f66d89e8746e33161dc87d8a940679b905ea2bc",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 32,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "3e6b94b3b8328d8275ac486d38c2c9f4592abc9dfa9fda87de75e1520d00250d",
+      "adapter_handshake_hash": "3e6b94b3b8328d8275ac486d38c2c9f4592abc9dfa9fda87de75e1520d00250d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 33,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "093b38bb08e62b23d6cbd9b8c6951cea12e06b14cfdde7b37f8bea3f6be81b31",
+      "adapter_handshake_hash": "093b38bb08e62b23d6cbd9b8c6951cea12e06b14cfdde7b37f8bea3f6be81b31",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 33,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "94af9ef55b73d948ba59cca7877ada15ac318f9e36dcd0e47e11ca1e0ec24c6d",
+      "adapter_handshake_hash": "94af9ef55b73d948ba59cca7877ada15ac318f9e36dcd0e47e11ca1e0ec24c6d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 34,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "0f7ee26a56d3094cc2bd4c51e6f3be87edbe20efce5049a53d99637d6f7cfc85",
+      "adapter_handshake_hash": "0f7ee26a56d3094cc2bd4c51e6f3be87edbe20efce5049a53d99637d6f7cfc85",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 34,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "977826e370390d486c076cc154a02e4974cd2796e1af2758ab8f6ce233e54ef2",
+      "adapter_handshake_hash": "977826e370390d486c076cc154a02e4974cd2796e1af2758ab8f6ce233e54ef2",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 35,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "13dd1b0e91ad2d674e5bfa3c9d5b9b0a5dd5e354a8792df8bd448a546cf01850",
+      "adapter_handshake_hash": "13dd1b0e91ad2d674e5bfa3c9d5b9b0a5dd5e354a8792df8bd448a546cf01850",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 35,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b96e0a9f25621e3bd13aee2b4e9cc9654b3bb9bb62b501b82b04dc24ab6d46fc",
+      "adapter_handshake_hash": "b96e0a9f25621e3bd13aee2b4e9cc9654b3bb9bb62b501b82b04dc24ab6d46fc",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 36,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ae235d89f5963217987341f2e025bec794fc0cef4034e1862099b4806255d441",
+      "adapter_handshake_hash": "ae235d89f5963217987341f2e025bec794fc0cef4034e1862099b4806255d441",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 36,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "f42624901ae71fd1c199dadcffb23c396d3c7e07010eda890734980d77419f11",
+      "adapter_handshake_hash": "f42624901ae71fd1c199dadcffb23c396d3c7e07010eda890734980d77419f11",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 37,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "395d91bf239350ccb57808dfa698bb5c36f28f63e076c875a688550eba6b3739",
+      "adapter_handshake_hash": "395d91bf239350ccb57808dfa698bb5c36f28f63e076c875a688550eba6b3739",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 37,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "d07f7b280ce07703580f9595e46bb602cf731ac5b3a3819c150e8ddf340d9b36",
+      "adapter_handshake_hash": "d07f7b280ce07703580f9595e46bb602cf731ac5b3a3819c150e8ddf340d9b36",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 38,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "2ac389d057cf6823d705fe96b106c0227496c3e40239517235593e329c6af2f1",
+      "adapter_handshake_hash": "2ac389d057cf6823d705fe96b106c0227496c3e40239517235593e329c6af2f1",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 38,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "aeb68781e0571983f6719cd03eb050ff2a45f5260f42c7129feb29e416784f04",
+      "adapter_handshake_hash": "aeb68781e0571983f6719cd03eb050ff2a45f5260f42c7129feb29e416784f04",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 39,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "1b25455483c802fd7dfa52fdabe2f0f03d5cf7e60d048728c9985ad72c0f16b0",
+      "adapter_handshake_hash": "1b25455483c802fd7dfa52fdabe2f0f03d5cf7e60d048728c9985ad72c0f16b0",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 39,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ed76d4861ac735366bee096672bb1c335ac933ec7d6fdebd53b029681a8cd0e5",
+      "adapter_handshake_hash": "ed76d4861ac735366bee096672bb1c335ac933ec7d6fdebd53b029681a8cd0e5",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 40,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "10f46676ce6f8ab20ce54010e45860d8424917a2689badde92ca0aa4aa4c2e4b",
+      "adapter_handshake_hash": "10f46676ce6f8ab20ce54010e45860d8424917a2689badde92ca0aa4aa4c2e4b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 40,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "ade69efa7ac40c3b61a439ad9ce41152c1d2a1302b1d6fb382b33651dc39280e",
+      "adapter_handshake_hash": "ade69efa7ac40c3b61a439ad9ce41152c1d2a1302b1d6fb382b33651dc39280e",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 41,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "3467aa7616dcd5659f72daacf576a067de2803053586e4d56dc6653181b41977",
+      "adapter_handshake_hash": "3467aa7616dcd5659f72daacf576a067de2803053586e4d56dc6653181b41977",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 41,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "d7182e215471adbf087035c424b0985a3535044828a05992ae09672fdd7ef7d3",
+      "adapter_handshake_hash": "d7182e215471adbf087035c424b0985a3535044828a05992ae09672fdd7ef7d3",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 42,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "78aa1efc613746eef7da88004e6fc6cc36682c85cff6a8149ccccf929c6a7d45",
+      "adapter_handshake_hash": "78aa1efc613746eef7da88004e6fc6cc36682c85cff6a8149ccccf929c6a7d45",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 42,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "29026482d0b4fe0e9483a625ee9847afb88848b5a61a97d08630e2a82d683311",
+      "adapter_handshake_hash": "29026482d0b4fe0e9483a625ee9847afb88848b5a61a97d08630e2a82d683311",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 43,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "bc7e6c02bbde2e53c2ab5a8dca8d85331d8bbf625a64e248a3ebda81b4a48e34",
+      "adapter_handshake_hash": "bc7e6c02bbde2e53c2ab5a8dca8d85331d8bbf625a64e248a3ebda81b4a48e34",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 43,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "ffda70f8fc723a21a940e99e08fcd62216a3d6891885becacb379a99c6496202",
+      "adapter_handshake_hash": "ffda70f8fc723a21a940e99e08fcd62216a3d6891885becacb379a99c6496202",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 44,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "341a6f74e6ce3d0cfcb9e0f7a2036b710fe7ca1121221d768a388478b411741f",
+      "adapter_handshake_hash": "341a6f74e6ce3d0cfcb9e0f7a2036b710fe7ca1121221d768a388478b411741f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 44,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "4b779100890e3d9246cd7513ebcaeb39143c5e0cf16ab3c12c99102fb69b5009",
+      "adapter_handshake_hash": "4b779100890e3d9246cd7513ebcaeb39143c5e0cf16ab3c12c99102fb69b5009",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 45,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "0dc392c58d7117bdae5354eb1f0f1eeb300b31640c93d3a9ff5426b49aa5050d",
+      "adapter_handshake_hash": "0dc392c58d7117bdae5354eb1f0f1eeb300b31640c93d3a9ff5426b49aa5050d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 45,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "07175ae9c2b0747d2600bf0353ec1c4d2c3be2528338bc4f2a1bd1cb0179ef0c",
+      "adapter_handshake_hash": "07175ae9c2b0747d2600bf0353ec1c4d2c3be2528338bc4f2a1bd1cb0179ef0c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 46,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "d968d45bffce220ca089b1f197111010b7a680f906c8aff06a201be68f687603",
+      "adapter_handshake_hash": "d968d45bffce220ca089b1f197111010b7a680f906c8aff06a201be68f687603",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 46,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "4c5e7a9e20d9397595af385ad847512a5a1afb34edc5a331d7dcbfd29bef709a",
+      "adapter_handshake_hash": "4c5e7a9e20d9397595af385ad847512a5a1afb34edc5a331d7dcbfd29bef709a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 47,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "4a2c49d33f7fb4977676797d822cc3a7f0735af40b41b9c0b814bc1b81cfda0b",
+      "adapter_handshake_hash": "4a2c49d33f7fb4977676797d822cc3a7f0735af40b41b9c0b814bc1b81cfda0b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 47,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "7c3cf0a4d15e9d3ccb7c67bb9bcbf296cadff7e92ac4e38d79f2991586a072f9",
+      "adapter_handshake_hash": "7c3cf0a4d15e9d3ccb7c67bb9bcbf296cadff7e92ac4e38d79f2991586a072f9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 48,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "9b71e7ec63de51236eab9c9f57a309e9a2badce4dcd9a4d359c9ebebf00315e1",
+      "adapter_handshake_hash": "9b71e7ec63de51236eab9c9f57a309e9a2badce4dcd9a4d359c9ebebf00315e1",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 48,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "1afc2efb3402404f4f2b2ccd14957278782213a94233085c9de68fc071056809",
+      "adapter_handshake_hash": "1afc2efb3402404f4f2b2ccd14957278782213a94233085c9de68fc071056809",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 49,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "81de75c94354d3768f40cd41313071bf8e717c124196d6c4bb31fc159b5bae76",
+      "adapter_handshake_hash": "81de75c94354d3768f40cd41313071bf8e717c124196d6c4bb31fc159b5bae76",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 49,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "0952d611cd26101fe3d280bb8a426e3ee02f94ce499a00805a71fbad28bc76ac",
+      "adapter_handshake_hash": "0952d611cd26101fe3d280bb8a426e3ee02f94ce499a00805a71fbad28bc76ac",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 50,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "225f59e6dca7f01390727790e9f598530883698908e12134145a621dd5d314c3",
+      "adapter_handshake_hash": "225f59e6dca7f01390727790e9f598530883698908e12134145a621dd5d314c3",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 50,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "c9ac255081b633f8dad746fb6d08340d135fe58c40354cb8519fcad324948559",
+      "adapter_handshake_hash": "c9ac255081b633f8dad746fb6d08340d135fe58c40354cb8519fcad324948559",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 51,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "c906cfcded9002383c7a01275896187421798e5627488eeaed39ce9986848a99",
+      "adapter_handshake_hash": "c906cfcded9002383c7a01275896187421798e5627488eeaed39ce9986848a99",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 51,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "d3f925ae49b6cf6197ddbdccdf6daf9e0bbf066b9d2a42eb064a905ca1d43c1e",
+      "adapter_handshake_hash": "d3f925ae49b6cf6197ddbdccdf6daf9e0bbf066b9d2a42eb064a905ca1d43c1e",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 52,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "307ec0a93039548c00f361317143c5fda27ddbeeb8fc79425b3626ed139e1b1f",
+      "adapter_handshake_hash": "307ec0a93039548c00f361317143c5fda27ddbeeb8fc79425b3626ed139e1b1f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 52,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "4cae71b8c60634e40df562c41c2f37e65a944013c53f511eab284052c4c5c84a",
+      "adapter_handshake_hash": "4cae71b8c60634e40df562c41c2f37e65a944013c53f511eab284052c4c5c84a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 53,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "847559fd312ab6209af788a0b2f2b5dadb15f17f622df296f2d85a08cb574978",
+      "adapter_handshake_hash": "847559fd312ab6209af788a0b2f2b5dadb15f17f622df296f2d85a08cb574978",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 53,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "9047d97da0bb762c0e17a5941dab4fdf27331e1a3ee38240722688033d0a5bd6",
+      "adapter_handshake_hash": "9047d97da0bb762c0e17a5941dab4fdf27331e1a3ee38240722688033d0a5bd6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 54,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "ed29ec093ab95891dff5fd51bd9db0361f58816130fe42bfcfdfc1de760041b4",
+      "adapter_handshake_hash": "ed29ec093ab95891dff5fd51bd9db0361f58816130fe42bfcfdfc1de760041b4",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 54,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ee71c9a4a331ce01fdf24ccb1ae28736f618fc243d69b9eaa9717c66a5217eb0",
+      "adapter_handshake_hash": "ee71c9a4a331ce01fdf24ccb1ae28736f618fc243d69b9eaa9717c66a5217eb0",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 55,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "94a6737310389af4e54b806f388a5bd83a52e8b0cc154bf96b3f36c9d071985a",
+      "adapter_handshake_hash": "94a6737310389af4e54b806f388a5bd83a52e8b0cc154bf96b3f36c9d071985a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 55,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "6cb68299c5e84459c9798d3472d7cf09e33657bd2729391b9bf131d58e5687b9",
+      "adapter_handshake_hash": "6cb68299c5e84459c9798d3472d7cf09e33657bd2729391b9bf131d58e5687b9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 56,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "f41aa9e3318b404b8d64f0f72e4ef08d63961a7918c271d629cbb7e7297a39b3",
+      "adapter_handshake_hash": "f41aa9e3318b404b8d64f0f72e4ef08d63961a7918c271d629cbb7e7297a39b3",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 56,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "794c58af0fa94035b8b6f8f828f3ca5f1634a3da33cce51e32a1d29666bd611a",
+      "adapter_handshake_hash": "794c58af0fa94035b8b6f8f828f3ca5f1634a3da33cce51e32a1d29666bd611a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 57,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "18a69809e6df630540135cf75d756e95994eea77a6adeb8baf55b23ebe6b4329",
+      "adapter_handshake_hash": "18a69809e6df630540135cf75d756e95994eea77a6adeb8baf55b23ebe6b4329",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 57,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "44823824e2d66846403dfd25ec4f2c6b651ac90573dee649cfdaf51d0aad6bb7",
+      "adapter_handshake_hash": "44823824e2d66846403dfd25ec4f2c6b651ac90573dee649cfdaf51d0aad6bb7",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 58,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "c22c3b3b9b5ec4fc2d98e3af78ee4e5cb1c708c3cc4153452dafb12fe311050b",
+      "adapter_handshake_hash": "c22c3b3b9b5ec4fc2d98e3af78ee4e5cb1c708c3cc4153452dafb12fe311050b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 58,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "87cebdc3b90208799233c85990828f3d6e16eef911d905f963c17e31a034a570",
+      "adapter_handshake_hash": "87cebdc3b90208799233c85990828f3d6e16eef911d905f963c17e31a034a570",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 59,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "a22edf7bd0901135a292251988705a0351697d3186d2019d9953cc7d68c33ec6",
+      "adapter_handshake_hash": "a22edf7bd0901135a292251988705a0351697d3186d2019d9953cc7d68c33ec6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 59,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "4b71b0535ec1533661ae1d97a1eb494c2b9d5e67571edf689a51c3d13178aa71",
+      "adapter_handshake_hash": "4b71b0535ec1533661ae1d97a1eb494c2b9d5e67571edf689a51c3d13178aa71",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 60,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "913ec5b1a39d7a3dd4a8ae1bf5899f8d8bbc9a8e27f8a01774ef17d270351c57",
+      "adapter_handshake_hash": "913ec5b1a39d7a3dd4a8ae1bf5899f8d8bbc9a8e27f8a01774ef17d270351c57",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 60,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "595adede25b6f9a03343d85cf93650cb5f831ea35b0953e266dfe2f2201424c2",
+      "adapter_handshake_hash": "595adede25b6f9a03343d85cf93650cb5f831ea35b0953e266dfe2f2201424c2",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 61,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "150ab963e31c474b7d6a4da774c5bceb6552677dbe43bd7397cc808d69b849e8",
+      "adapter_handshake_hash": "150ab963e31c474b7d6a4da774c5bceb6552677dbe43bd7397cc808d69b849e8",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 61,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "c8183499c2ed3cca90de1884e322fe6f17dd9de7fc84945f40d8ffa46fa667d9",
+      "adapter_handshake_hash": "c8183499c2ed3cca90de1884e322fe6f17dd9de7fc84945f40d8ffa46fa667d9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 62,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "25cf81f9187d06819098bc567df2fe2226ec54de1b9d134fe67a2fe5ad9817fc",
+      "adapter_handshake_hash": "25cf81f9187d06819098bc567df2fe2226ec54de1b9d134fe67a2fe5ad9817fc",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 62,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "eb7219912db129fe0d58f8ff117405aeb84bd5983d57261286844980994be3cf",
+      "adapter_handshake_hash": "eb7219912db129fe0d58f8ff117405aeb84bd5983d57261286844980994be3cf",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 63,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "e3729a75defb0a36bd1f9e8adaf49f21fa82306ca3e4e3eee2ef3d1a43a1b4f2",
+      "adapter_handshake_hash": "e3729a75defb0a36bd1f9e8adaf49f21fa82306ca3e4e3eee2ef3d1a43a1b4f2",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 63,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "9b7ab0785cc5cf28e11e7872e35a444811b46a4bbd5d7ae7230d1fa37927ff83",
+      "adapter_handshake_hash": "9b7ab0785cc5cf28e11e7872e35a444811b46a4bbd5d7ae7230d1fa37927ff83",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 64,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "d6490970d9941f59bab32d2bdbb768a09233523104209601bd8d049d9366d523",
+      "adapter_handshake_hash": "d6490970d9941f59bab32d2bdbb768a09233523104209601bd8d049d9366d523",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 64,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "91094cec63486aab0289841d0a46d166f193d6f43a0339a40fb03e9bc3397fec",
+      "adapter_handshake_hash": "91094cec63486aab0289841d0a46d166f193d6f43a0339a40fb03e9bc3397fec",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 65,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "e0554d2b856194c68b7615602b30d1ce58575ef161c5cc95fee700330edb3c5d",
+      "adapter_handshake_hash": "e0554d2b856194c68b7615602b30d1ce58575ef161c5cc95fee700330edb3c5d",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 65,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "9f73fd33e7360836ecfa5f3fabdf4cbef6c1cc6a176376c13b014a84cd4ee6d0",
+      "adapter_handshake_hash": "9f73fd33e7360836ecfa5f3fabdf4cbef6c1cc6a176376c13b014a84cd4ee6d0",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 66,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "1c5ce3683f82b2521dc45cf9f20e5e29cab3ef32bc511230cbe2bdc318a9ac12",
+      "adapter_handshake_hash": "1c5ce3683f82b2521dc45cf9f20e5e29cab3ef32bc511230cbe2bdc318a9ac12",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 66,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b704a7c6576190c59b44db53134710e9bb512572d8fdcaa1291b58955fdcf8d4",
+      "adapter_handshake_hash": "b704a7c6576190c59b44db53134710e9bb512572d8fdcaa1291b58955fdcf8d4",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 67,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "c80e46b7c9642c237860c1b1fed1a003ee15395f2d917cf553682017f5369192",
+      "adapter_handshake_hash": "c80e46b7c9642c237860c1b1fed1a003ee15395f2d917cf553682017f5369192",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 67,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "31cb1251e9734c0e2a552f1772c71a0e4633031764307438a9733c11dab20043",
+      "adapter_handshake_hash": "31cb1251e9734c0e2a552f1772c71a0e4633031764307438a9733c11dab20043",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 68,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "9a2e3445eed2e9beb5f95f37d36d58f7af1752417f0d5f0d87fcffe927f700bd",
+      "adapter_handshake_hash": "9a2e3445eed2e9beb5f95f37d36d58f7af1752417f0d5f0d87fcffe927f700bd",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 68,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "840be9a238a50c5492a70229c03da842f998182265ac7a528cb4be8683718d00",
+      "adapter_handshake_hash": "840be9a238a50c5492a70229c03da842f998182265ac7a528cb4be8683718d00",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 69,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "31e003c605f027cc9e1f8dbc78af783c4ca43ec96f33aead59dcc4355dbe762c",
+      "adapter_handshake_hash": "31e003c605f027cc9e1f8dbc78af783c4ca43ec96f33aead59dcc4355dbe762c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 69,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "b70b1eead1657770e54274c4301a18173e5dfab5b896a55845c9dd72ed981608",
+      "adapter_handshake_hash": "b70b1eead1657770e54274c4301a18173e5dfab5b896a55845c9dd72ed981608",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 70,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "f800577a263a0529e351189abf6da4b84ded17a34126234b5247b5b5d65e5b9b",
+      "adapter_handshake_hash": "f800577a263a0529e351189abf6da4b84ded17a34126234b5247b5b5d65e5b9b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 70,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "20b83269553fc980bdb1b826d60a2c4d4bd805b136ca838fca39732599bb478c",
+      "adapter_handshake_hash": "20b83269553fc980bdb1b826d60a2c4d4bd805b136ca838fca39732599bb478c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 71,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "e262c9acb9cbe22ad804103f7f4607bf04bac1eb04e220b0945daed3dc130f8c",
+      "adapter_handshake_hash": "e262c9acb9cbe22ad804103f7f4607bf04bac1eb04e220b0945daed3dc130f8c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 71,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "02afe2ecc14f9969150f6ce57244f2982077ad88535b391e8deac2f0f0db9c89",
+      "adapter_handshake_hash": "02afe2ecc14f9969150f6ce57244f2982077ad88535b391e8deac2f0f0db9c89",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 72,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "26a8e27ab84f2bc4de3175d928429555c56d4455714717d3fb0e76b3c911984a",
+      "adapter_handshake_hash": "26a8e27ab84f2bc4de3175d928429555c56d4455714717d3fb0e76b3c911984a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 72,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "c0d36f61de7b1bc4dcfaebca38589024981a2cf3e3dde14358b0e77cdea34f47",
+      "adapter_handshake_hash": "c0d36f61de7b1bc4dcfaebca38589024981a2cf3e3dde14358b0e77cdea34f47",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 73,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "7b41c4a790704cba277b4389a0e2e9765d0655fc4c7d6e039283f9687e89ffe2",
+      "adapter_handshake_hash": "7b41c4a790704cba277b4389a0e2e9765d0655fc4c7d6e039283f9687e89ffe2",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 73,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "6a3f03f2eaf79cd577c44cd46c4a0d2504747941918594a246ee00bcdb7b4212",
+      "adapter_handshake_hash": "6a3f03f2eaf79cd577c44cd46c4a0d2504747941918594a246ee00bcdb7b4212",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 74,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "91ad76c43c9e3996c60e1b0ca4fbca76f0b38008dfaf163048ac4eb477be24f5",
+      "adapter_handshake_hash": "91ad76c43c9e3996c60e1b0ca4fbca76f0b38008dfaf163048ac4eb477be24f5",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 74,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "abfefc2bf5237d1b3646ead47172bab86ef33e4e3d31c79a53fc2e72fd5c41a6",
+      "adapter_handshake_hash": "abfefc2bf5237d1b3646ead47172bab86ef33e4e3d31c79a53fc2e72fd5c41a6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 75,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "1f4f04d72e0ebef6b37fc23f2aa541601181720232bc00835df7c9305b8c6fb9",
+      "adapter_handshake_hash": "1f4f04d72e0ebef6b37fc23f2aa541601181720232bc00835df7c9305b8c6fb9",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 75,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "ede885653b9737dc165f224ad660baac9571e9dc9733fe3fb3b1a7b61526b2fe",
+      "adapter_handshake_hash": "ede885653b9737dc165f224ad660baac9571e9dc9733fe3fb3b1a7b61526b2fe",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 76,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "9aa4fec8fa75ba6cf1aba9b0fe7e66b4dbb2d9a0b02c76272990c6bf1222e376",
+      "adapter_handshake_hash": "9aa4fec8fa75ba6cf1aba9b0fe7e66b4dbb2d9a0b02c76272990c6bf1222e376",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 76,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "c11d99cb15bdbf99ab8a447457ec9becc59eece80952382df627c21be217e098",
+      "adapter_handshake_hash": "c11d99cb15bdbf99ab8a447457ec9becc59eece80952382df627c21be217e098",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 77,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "b75fbb708781f64aba030bcb296014dc26373d7577921587c325093a19d84434",
+      "adapter_handshake_hash": "b75fbb708781f64aba030bcb296014dc26373d7577921587c325093a19d84434",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 77,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "9d6b9dc31a468788bc648b810c925a5b1582b590b9726119ffca772085ef63ac",
+      "adapter_handshake_hash": "9d6b9dc31a468788bc648b810c925a5b1582b590b9726119ffca772085ef63ac",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 78,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "f6c162cde553d09aa1f874bc64b5e909003d8a6075f7d8080201c20126be36fe",
+      "adapter_handshake_hash": "f6c162cde553d09aa1f874bc64b5e909003d8a6075f7d8080201c20126be36fe",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 78,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "baa1ea3127f60584cd141434710d3de7008f7e2f23a652b825a499895c97a606",
+      "adapter_handshake_hash": "baa1ea3127f60584cd141434710d3de7008f7e2f23a652b825a499895c97a606",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 79,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "8a081dee0fb91c9fa206add40fbbf619e62f576c2450dc20f58c2be32175d121",
+      "adapter_handshake_hash": "8a081dee0fb91c9fa206add40fbbf619e62f576c2450dc20f58c2be32175d121",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 79,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "4c7c0e20469d1050e900cb0cc61ff8996fb3eab2710d5042b21c3dbeed711c56",
+      "adapter_handshake_hash": "4c7c0e20469d1050e900cb0cc61ff8996fb3eab2710d5042b21c3dbeed711c56",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 80,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "512c07166f7681280d768f6e668ec185a4d6a6b6272a3260fab60e0a6bac939f",
+      "adapter_handshake_hash": "512c07166f7681280d768f6e668ec185a4d6a6b6272a3260fab60e0a6bac939f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 80,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "9919ab89386f4e6f9ccbe330b8efb9d44eb47a409a3f77c5d15a76684a7f5a6c",
+      "adapter_handshake_hash": "9919ab89386f4e6f9ccbe330b8efb9d44eb47a409a3f77c5d15a76684a7f5a6c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 81,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "b5176535f312084d384709fd5b9fa45d301ea297ad6af66370c547a9ba63e337",
+      "adapter_handshake_hash": "b5176535f312084d384709fd5b9fa45d301ea297ad6af66370c547a9ba63e337",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 81,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "7dc097c627e0ef143c0406024170c3f28bc6aaad72077f70288522977cdbb715",
+      "adapter_handshake_hash": "7dc097c627e0ef143c0406024170c3f28bc6aaad72077f70288522977cdbb715",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 82,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "534f76cb41671bbf1766ace586729f26b321862c3d41c4c4daeeb7e78f3f8b49",
+      "adapter_handshake_hash": "534f76cb41671bbf1766ace586729f26b321862c3d41c4c4daeeb7e78f3f8b49",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 82,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "1b887983ba1785c6fd6be49286b92667e427375394f41511ddb37b1d11a4567c",
+      "adapter_handshake_hash": "1b887983ba1785c6fd6be49286b92667e427375394f41511ddb37b1d11a4567c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 83,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "1ca20fcf4d0a51659242f5ce386de854e8d730a8a9e615c2b31881ec99461c4c",
+      "adapter_handshake_hash": "1ca20fcf4d0a51659242f5ce386de854e8d730a8a9e615c2b31881ec99461c4c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 83,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "00673974e538f0c6c0128148b6910d8297ed0acfed08487a434d578b900041f7",
+      "adapter_handshake_hash": "00673974e538f0c6c0128148b6910d8297ed0acfed08487a434d578b900041f7",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 84,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "c41a3aa4bca60002cec3d069323cabc50f271a8d0e5dad18761bfacdead08f6e",
+      "adapter_handshake_hash": "c41a3aa4bca60002cec3d069323cabc50f271a8d0e5dad18761bfacdead08f6e",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 84,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "d4635bd1f41d42956bab14bacba654c18de49eeb7ca1d602f5e380fd0fa6ff31",
+      "adapter_handshake_hash": "d4635bd1f41d42956bab14bacba654c18de49eeb7ca1d602f5e380fd0fa6ff31",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 85,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "0550d258fd648eb24f3dd04cc51018793d3aae13ad4428940d9f57f06f98eefa",
+      "adapter_handshake_hash": "0550d258fd648eb24f3dd04cc51018793d3aae13ad4428940d9f57f06f98eefa",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 85,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        174
+      ],
+      "ethlib_and_wire_hash": "20c2bc353462be494af8df5c7410a77c6d470ca6271f59c847955f19fe88006b",
+      "adapter_handshake_hash": "20c2bc353462be494af8df5c7410a77c6d470ca6271f59c847955f19fe88006b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 86,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "5c57b654116a9fcc8eb7bcbd8cc9a7684108f7e2a60f4d0058c1c6054fe48283",
+      "adapter_handshake_hash": "5c57b654116a9fcc8eb7bcbd8cc9a7684108f7e2a60f4d0058c1c6054fe48283",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 86,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "132467d9189bc787bf643768a728b098fabf8a5e72947eb4ea7a1c782f86c104",
+      "adapter_handshake_hash": "132467d9189bc787bf643768a728b098fabf8a5e72947eb4ea7a1c782f86c104",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 87,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "047435d04dd2b2753f10eee236699873749ed35faf9c32a9f1f4fb4df5bdb447",
+      "adapter_handshake_hash": "047435d04dd2b2753f10eee236699873749ed35faf9c32a9f1f4fb4df5bdb447",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 87,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "68eb601e0cbc8d42a58c8f324d81544d2e1a5bb4cea26ef7e00de92269be7255",
+      "adapter_handshake_hash": "68eb601e0cbc8d42a58c8f324d81544d2e1a5bb4cea26ef7e00de92269be7255",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 88,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "2fcb132d30c10da2422b4492ef76a63d4aab43842a24c9506603030b4796c8fe",
+      "adapter_handshake_hash": "2fcb132d30c10da2422b4492ef76a63d4aab43842a24c9506603030b4796c8fe",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 88,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "3bb91bf26fa88b90ce89abff9a454280778fa51492b9e7ed35e3eb7d25d8debf",
+      "adapter_handshake_hash": "3bb91bf26fa88b90ce89abff9a454280778fa51492b9e7ed35e3eb7d25d8debf",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 89,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "91ace33b0ffa15c813dd7c1205242ea30049defdc009a73b97d4a6bdf8386330",
+      "adapter_handshake_hash": "91ace33b0ffa15c813dd7c1205242ea30049defdc009a73b97d4a6bdf8386330",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 89,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "bba93a8b5db5d8cc57081f5c4191a2e8e85c59106dde422e0662462ecede9b69",
+      "adapter_handshake_hash": "bba93a8b5db5d8cc57081f5c4191a2e8e85c59106dde422e0662462ecede9b69",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 90,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "fc62344b2141e289e180f7803f5aa574df33ca5d5e84b9715ae4f583532955b5",
+      "adapter_handshake_hash": "fc62344b2141e289e180f7803f5aa574df33ca5d5e84b9715ae4f583532955b5",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 90,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "3e85e91c5657236d1beb07f635c07c8ed64674e128434ddb4262c3e3169ac0b5",
+      "adapter_handshake_hash": "3e85e91c5657236d1beb07f635c07c8ed64674e128434ddb4262c3e3169ac0b5",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 91,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "725b627745b1446353c5dac8617ad6f0dc011d80ff6402c8f232296c7e6c2483",
+      "adapter_handshake_hash": "725b627745b1446353c5dac8617ad6f0dc011d80ff6402c8f232296c7e6c2483",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 91,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "b7622ed0db33997aedefeb5d3273f333f7a32050a277501c5e85a2cd0c4a400c",
+      "adapter_handshake_hash": "b7622ed0db33997aedefeb5d3273f333f7a32050a277501c5e85a2cd0c4a400c",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 92,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "25ab4d2b736c63f6d878408593184c33545a2dceea487d779179250a8f02a981",
+      "adapter_handshake_hash": "25ab4d2b736c63f6d878408593184c33545a2dceea487d779179250a8f02a981",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 92,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "94ae52f67167b9a8affbd377b5cff9331cea598c60ae5dcb94ecdbecea261dca",
+      "adapter_handshake_hash": "94ae52f67167b9a8affbd377b5cff9331cea598c60ae5dcb94ecdbecea261dca",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 93,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "bc7d25796f11a0ba483184b5154cc1e30832410e3159e34f32565f8f99a98fb7",
+      "adapter_handshake_hash": "bc7d25796f11a0ba483184b5154cc1e30832410e3159e34f32565f8f99a98fb7",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 93,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "5f8f7ee72f5d4244a1eb2623bb342c0ec7c7b07cd60219f9152436f4e88491fb",
+      "adapter_handshake_hash": "5f8f7ee72f5d4244a1eb2623bb342c0ec7c7b07cd60219f9152436f4e88491fb",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 94,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "b09c6fef27b22afb390987d744b006288670619ddca3517521d8418cd7765c15",
+      "adapter_handshake_hash": "b09c6fef27b22afb390987d744b006288670619ddca3517521d8418cd7765c15",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 94,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "76d3038acc0e12adbe29363f49161a4593f04f7b291a9de86fea5b7173777138",
+      "adapter_handshake_hash": "76d3038acc0e12adbe29363f49161a4593f04f7b291a9de86fea5b7173777138",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 95,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "e73a98ea703ef5a0e175ee716a8f80a18bc91e491ad025a09aaca1b38a30b41a",
+      "adapter_handshake_hash": "e73a98ea703ef5a0e175ee716a8f80a18bc91e491ad025a09aaca1b38a30b41a",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 95,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "267a621f89a08787e2a2c8ab87f6fea95978e6bc86a19f0b786c77a0f409c03b",
+      "adapter_handshake_hash": "267a621f89a08787e2a2c8ab87f6fea95978e6bc86a19f0b786c77a0f409c03b",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 96,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "d6d261f5b3040bdd8c58b5ba63b0ed785774faa544884a470884d4e21b854f62",
+      "adapter_handshake_hash": "d6d261f5b3040bdd8c58b5ba63b0ed785774faa544884a470884d4e21b854f62",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 96,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "1ed694fb10e9f8770b116a676708cf003626f5f82a3ec1cf939c18e219c108f4",
+      "adapter_handshake_hash": "1ed694fb10e9f8770b116a676708cf003626f5f82a3ec1cf939c18e219c108f4",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 97,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "78e4daf6e485327782ae094806dabdc0d98d82c642db41ba3ada32651cf46c00",
+      "adapter_handshake_hash": "78e4daf6e485327782ae094806dabdc0d98d82c642db41ba3ada32651cf46c00",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 97,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "717728aa6b3752f35cfaa02e4f8f2542b35f5a7cd2c85fcb18a79f5d7b9c0f87",
+      "adapter_handshake_hash": "717728aa6b3752f35cfaa02e4f8f2542b35f5a7cd2c85fcb18a79f5d7b9c0f87",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 98,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        176
+      ],
+      "ethlib_and_wire_hash": "7f530d2bb6c46977398fb27af4d14f881e530f91c2a1c00ff03b2168fdd84c27",
+      "adapter_handshake_hash": "7f530d2bb6c46977398fb27af4d14f881e530f91c2a1c00ff03b2168fdd84c27",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 98,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "2b404708695cea431b57747786d88f525b06776ac3404e2b91da119dc0c3798f",
+      "adapter_handshake_hash": "2b404708695cea431b57747786d88f525b06776ac3404e2b91da119dc0c3798f",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 99,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        175
+      ],
+      "ethlib_and_wire_hash": "320ac6c0505174042c1adf7a34480621e983e2c38d20e76f795bf705ee944557",
+      "adapter_handshake_hash": "320ac6c0505174042c1adf7a34480621e983e2c38d20e76f795bf705ee944557",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 99,
+      "adapter_signature_bytes": 70,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        207,
+        175
+      ],
+      "ethlib_and_wire_hash": "5c621018fe1ca013a70d4f5df7acc75a6e3fb73a76412351fda21ef741700bf6",
+      "adapter_handshake_hash": "5c621018fe1ca013a70d4f5df7acc75a6e3fb73a76412351fda21ef741700bf6",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "initiator",
+      "iteration": 100,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "7548134d5eda4a8a4f749af07e3b546640b93b2a19a3e823e4db4aeea1156e85",
+      "adapter_handshake_hash": "7548134d5eda4a8a4f749af07e3b546640b93b2a19a3e823e4db4aeea1156e85",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    },
+    {
+      "adapter": "blood",
+      "role": "responder",
+      "iteration": 100,
+      "adapter_signature_bytes": 71,
+      "adapter_extension_bytes": null,
+      "handshake_message_bytes": [
+        32,
+        208,
+        176
+      ],
+      "ethlib_and_wire_hash": "ea046369af33a93ce8af028e06689ba1f7d3e8325861ae6ae626ea3f847526fa",
+      "adapter_handshake_hash": "ea046369af33a93ce8af028e06689ba1f7d3e8325861ae6ae626ea3f847526fa",
+      "ethlib_authenticated": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "adapter_authenticated": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "echo_bytes": [
+        6,
+        256,
+        4096
+      ],
+      "status": "pass"
+    }
+  ],
+  "blood_control": {
+    "status": "pass",
+    "initiator": {
+      "local_peer": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "remote_peer": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "handshake_hash": "aa3cd080aa32ce89fc0b0316b7c5b584f7f9891d512eb7b3547a4355beff228d"
+    },
+    "responder": {
+      "local_peer": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+      "remote_peer": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+      "handshake_hash": "aa3cd080aa32ce89fc0b0316b7c5b584f7f9891d512eb7b3547a4355beff228d"
+    },
+    "echo_bytes": [
+      6,
+      256,
+      4096
+    ]
+  },
+  "sessions_passed": 200,
+  "sessions_expected": 200,
+  "vectors_passed": 1
+}

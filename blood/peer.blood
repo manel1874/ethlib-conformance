@@ -1,0 +1,106 @@
+/// One libp2p Noise XX connection over stdin and stdout.
+namespace conformance
+
+priv fn problem(message: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(message)
+    1
+}
+
+priv fn random_key() -> [u8; 32] needs { std.sys.Random } fails { std.os.Errno } {
+    let key: [u8; 32] = [0; 32]
+    let _ = std.slice.copy_bytes(mut key, std.sys.Random.bytes(32)?)
+    key
+}
+
+priv fn message(round: u64) -> Vec<u8> {
+    let text: Vec<u8> = []
+    if round == 0 {
+        text.push_bytes(b"ethlib")
+    } else if round == 1 {
+        for i in 0..256 { text.push(i.to_u8()) }
+    } else {
+        for _ in 0..512 { text.push_bytes(b"noise-xx") }
+    }
+    text
+}
+
+priv fn send(mut session: libp2p.Session, text: [u8]) -> bool needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let wire = std.bytes.Bytes.new()
+    if !session.seal(text, mut wire) { return false }
+    std.sys.Stdio.write_out(wire.view_of())?
+    true
+}
+
+/// Keep the same input buffer and cursor in case a read also fetched the next frame.
+priv fn exchange(
+    mut session: libp2p.Session, mut input: std.bytes.Bytes, mut at: u64, control: bool,
+) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for round in 0..3 {
+        let expected = message(round)
+        if control && !send(mut session, expected)? { return problem("could not encrypt request") }
+        let text = std.bytes.Bytes.new()
+        while text.len() < expected.len() {
+            match session.open(input, mut at, mut text) {
+                .One => {},
+                .Part => {
+                    if std.sys.Stdio.read_in(mut input)? == 0 { return problem("EOF in transport") }
+                }
+                .Bad => return problem("could not decrypt transport frame"),
+            }
+        }
+        if !text.view_of().eq(expected) { return problem("plaintext differs in round ${round + 1}") }
+        if !control && !send(mut session, text)? { return problem("could not encrypt echo") }
+    }
+    0
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, std.os.Errno, libp2p.NoiseError } {
+    provide { std.sys.Host, secp256k1.Native } {
+        let args = std.os.args()
+        if args.len() < 2 { return problem("expected a role and a remote peer ID") }
+        let dial = args[0] == "initiator"
+        if !dial && args[0] != "responder" { return problem("expected initiator or responder") }
+        let control = dial && args.len() == 3 && args[2] == "--control"
+        if args.len() != 2 && !control { return problem("only the control initiator takes --control") }
+        let .Some(expected) = libp2p.PeerId.parse(args[1]) else { return problem("invalid peer ID") }
+
+        // Only the two public secp256k1 fixture identities are fixed.
+        let scalar: [u8; 32] = [0; 32]
+        scalar[31] = if control { 1 } else { 2 }
+        let .Some(secret) = move secp256k1.SecretKey.read(scalar) else { return problem("invalid fixture") }
+        defer secret.wipe()
+        let keys = libp2p.NoiseKeys.new(secret, random_key()?)
+        defer keys.wipe()
+        let ephemeral = random_key()?
+        defer std.mem.volatile_zero(mut ephemeral)
+        let output = std.bytes.Bytes.new()
+        let opening = if dial {
+            libp2p.Opening.dial(keys, ephemeral, .Some(expected), mut output)
+        } else {
+            libp2p.Opening.listen(keys, ephemeral)
+        }
+        defer opening.wipe()
+        let input = std.bytes.Bytes.new()
+        let at: u64 = 0
+        let secured: Option<libp2p.Secured> = .None
+        loop {
+            if output.len() != 0 {
+                std.sys.Stdio.write_out(output.view_of())?
+                output.clear()
+            }
+            if secured.is_some() { break }
+            if std.sys.Stdio.read_in(mut input)? == 0 { return problem("EOF in handshake") }
+            secured = opening.receive(keys, input, mut at, mut output)?
+        }
+        let .Some(channel) = secured else { return problem("incomplete handshake") }
+        defer channel.session.wipe()
+        let remote = channel.peer.peer_id()
+        if remote != expected { return problem("unexpected authenticated peer") }
+        let hash = std.enc.hex_str(opening.conformance_hash())
+        let status = exchange(mut channel.session, mut input, mut at, control)?
+        if status != 0 { return status }
+        let local = keys.peer.peer_id().text()
+        std.sys.Stdio.eprintln("{\"local_peer\":\"$local\",\"remote_peer\":\"${remote.text()}\",\"handshake_hash\":\"$hash\"}")
+        0
+    }
+}

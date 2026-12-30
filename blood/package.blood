@@ -1,0 +1,9 @@
+Package {
+    name: "conformance"
+    entry: "conformance.main"
+    caps: [.Env, .Random, .Stdio]
+    deps: [
+        Dep { name: "libp2p", allow_ffi: true }
+        Dep { name: "secp256k1", allow_ffi: true }
+    ]
+}

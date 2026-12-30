@@ -126,13 +126,17 @@ class TranscriptReportTests(unittest.TestCase):
             ("kotlin", "asm-libp2p", "sidewinder", "libp2p-rs"),
         )
 
+    def test_blood(self):
+        self.check_report("blood.json", ("blood",))
+
     def check_report(self, filename, peers):
+        expected = 100 * len(run.ROLES) * len(peers)
         report = json.loads((run.ROOT / "results" / filename).read_text())
         self.assertEqual(report["versions"], run.versions(peers))
         self.assertEqual(report["suite"], run.SUITE.decode())
         self.assertEqual(report["vectors"]["ethlib"]["status"], "pass")
-        self.assertEqual(report["sessions_passed"], 800)
-        self.assertEqual(report["sessions_expected"], 800)
+        self.assertEqual(report["sessions_passed"], expected)
+        self.assertEqual(report["sessions_expected"], expected)
         self.assertCountEqual(
             [(r["adapter"], r["role"], r["iteration"]) for r in report["sessions"]],
             [(p, role, i) for p in peers for role in run.ROLES for i in range(1, 101)],
@@ -154,7 +158,7 @@ class TranscriptReportTests(unittest.TestCase):
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
             self.assertEqual(digest, row["ethlib_and_wire_hash"])
             hashes.add(digest)
-        self.assertEqual(len(hashes), 800)
+        self.assertEqual(len(hashes), expected)
 
 
 class ReportingTests(unittest.IsolatedAsyncioTestCase):

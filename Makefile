@@ -3,7 +3,7 @@ GRADLE ?= gradle
 REPEAT ?= 1
 PEERS ?= go rust
 
-SCRIPT_PEERS := python zig dotnet cpp elixir needlefish leanp2p kotlin asm-libp2p sidewinder libp2p-rs
+SCRIPT_PEERS := python zig dotnet cpp elixir needlefish leanp2p kotlin asm-libp2p sidewinder libp2p-rs blood
 SCRIPT_BUILDS := $(addprefix build-,$(SCRIPT_PEERS))
 
 .PHONY: $(SCRIPT_BUILDS)

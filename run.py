@@ -23,6 +23,7 @@ PEERS = {
     "kotlin": ROOT / "kotlin/kotlin-peer",
     "asm-libp2p": ROOT / "asm-libp2p/asm-libp2p-peer",
     "sidewinder": ROOT / "sidewinder/sidewinder-peer",
+    "blood": ROOT / "blood/blood-peer",
     "libp2p-rs": ROOT / "libp2p-rs/libp2p-rs-peer",
     "nim": ROOT / "nim/nim-peer",
     "jvm": ROOT / "jvm/jvm-peer",
@@ -42,6 +43,7 @@ HASH_PEERS = {
     "asm-libp2p",
     "sidewinder",
     "libp2p-rs",
+    "blood",
 }
 CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"} | HASH_PEERS
 DEFAULT_PEERS = ("go", "rust")
@@ -332,6 +334,7 @@ def versions(peers):
         ("asm-libp2p", "asm-libp2p"),
         ("sidewinder", "sidewinder"),
         ("libp2p-rs", "libp2p-rs"),
+        ("blood", "eth-cl-blood"),
         ("python", "py-libp2p"),
         ("zig", "zig-libp2p"),
         ("dotnet", "dotnet-libp2p"),
