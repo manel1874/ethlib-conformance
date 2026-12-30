@@ -19,7 +19,13 @@ PEERS = {
     "nim": ROOT / "nim/nim-peer",
     "jvm": ROOT / "jvm/jvm-peer",
     "js": ROOT / "js/js-peer",
+    "python": ROOT / "python/python-peer",
+    "zig": ROOT / "zig/zig-peer",
+    "dotnet": ROOT / "dotnet/dotnet-peer",
+    "swift": ROOT / "swift/swift-peer",
+    "swift-legacy": ROOT / "swift/swift-legacy-peer",
 }
+CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"}
 DEFAULT_PEERS = ("go", "rust")
 ROLES = ("initiator", "responder")
 SUITE = b"Noise_XX_25519_ChaChaPoly_SHA256"
@@ -123,10 +129,17 @@ async def relay(src, dst, sent):
         dst.stdin.close()
 
 
+def handshake_records(role, sent, received):
+    """Order the available XX messages, excluding any transport frames."""
+    first, second = (received, sent) if role == "initiator" else (sent, received)
+    return first[:1] + second[:1] + first[1:2]
+
+
 class ExchangeFailure(RuntimeError):
-    def __init__(self, message, diagnostic=None):
+    def __init__(self, message, diagnostic=None, handshake=()):
         super().__init__(message)
         self.diagnostic = diagnostic
+        self.lengths = list(map(len, handshake))
 
 
 async def pair(reference_args, adapter_args, reference_name, name):
@@ -168,6 +181,7 @@ async def pair(reference_args, adapter_args, reference_name, name):
                     f"{reference_name} ({ref.returncode}): {message} | "
                     f"{name} ({peer.returncode}): {adapter_log.decode(errors='replace').strip()}",
                     diagnostic,
+                    handshake_records(adapter_args[1], sent, received),
                 )
             for result in results:
                 if isinstance(result, Exception):
@@ -180,14 +194,14 @@ async def pair(reference_args, adapter_args, reference_name, name):
     return json.loads(ref_log), json.loads(adapter_log), sent, received
 
 
-async def c_control(ids):
-    """Use the same C binary on both sides, with the two distinct test identities."""
+async def control_session(name, ids):
+    """Use the same binary on both sides, with the two distinct test identities."""
     one, two = ids
     client, server, _, _ = await pair(
-        [PEERS["c"], "initiator", two, "--control"],
-        [PEERS["c"], "responder", one],
-        "C initiator",
-        "C responder",
+        [PEERS[name], "initiator", two, "--control"],
+        [PEERS[name], "responder", one],
+        f"{name} initiator",
+        f"{name} responder",
     )
     match("control initiator", client, {"local_peer": one, "remote_peer": two})
     match("control responder", server, {"local_peer": two, "remote_peer": one})
@@ -210,8 +224,7 @@ async def session(name, role, ids):
     match("EthLib authenticated ID", base58(bytes(remote)), peer_id)
     match("adapter local ID", adapter["local_peer"], peer_id)
     match("adapter authenticated ID", adapter["remote_peer"], lean_id)
-    first, second = (received, sent) if role == "initiator" else (sent, received)
-    handshake = [first[0], second[0], first[1]]
+    handshake = handshake_records(role, sent, received)
     wire = transcript(handshake).hex()
     match("EthLib vs wire hash", bytes(digest).hex(), wire)
     return {
@@ -223,6 +236,14 @@ async def session(name, role, ids):
         "ethlib_authenticated": base58(bytes(remote)),
         "adapter_authenticated": adapter["remote_peer"],
         "echo_bytes": [6, 256, 4096],
+    }
+
+
+def swift_pins(variant):
+    lock = ROOT / "swift" / variant / "Package.resolved"
+    return {
+        entry["identity"]: entry["state"]
+        for entry in json.loads(lock.read_text())["pins"]
     }
 
 
@@ -256,6 +277,31 @@ def versions(peers):
     if "js" in peers:
         pkg = json.loads((ROOT / "js/package.json").read_text())
         pins["@chainsafe/libp2p-noise"] = pkg["dependencies"]["@chainsafe/libp2p-noise"]
+    for peer, library in (
+        ("python", "py-libp2p"),
+        ("zig", "zig-libp2p"),
+        ("dotnet", "dotnet-libp2p"),
+    ):
+        if peer in peers:
+            pins[library] = (ROOT / peer / "revision").read_text().strip()
+    if "python" in peers:
+        for dep in (ROOT / "python/requirements.lock").read_text().splitlines():
+            if dep.startswith(("noiseprotocol==", "cryptography==")):
+                name, version = dep.split("==")
+                pins[name] = version
+    if "dotnet" in peers:
+        lock = json.loads((ROOT / "dotnet/packages.lock.json").read_text())
+        for library in ("Noise.NET", "BouncyCastle.Cryptography"):
+            pins[library] = lock["dependencies"]["net10.0"][library]["resolved"]
+    if "swift" in peers or "swift-legacy" in peers:
+        pins.update(json.loads((ROOT / "swift/revisions.json").read_text()))
+        for name, variant in (("swift", "current"), ("swift-legacy", "legacy")):
+            if name in peers:
+                lock = swift_pins(variant)
+                pins["swift-noise"] = lock["swift-noise"]["version"]
+                pins[f"swift-libp2p-crypto ({name})"] = lock["swift-libp2p-crypto"][
+                    "version"
+                ]
     return pins
 
 
@@ -291,14 +337,16 @@ async def run(repeat, report, peers=DEFAULT_PEERS):
         result["oracle_error"] = str(exc)
         print(f"ERROR  reference peer IDs: {exc}")
     else:
-        if "c" in peers:
+        for name in peers:
+            if name not in CONTROL_PEERS:
+                continue
             try:
-                result["c_control"] = await c_control(ids)
+                control = await control_session(name, ids)
             except CASE_ERRORS as exc:
-                result["c_control"] = {"status": "failed", "error": str(exc)}
-            control = result["c_control"]
+                control = {"status": "failed", "error": str(exc)}
+            result[f"{name}_control"] = control
             print(
-                f"{control['status'].upper():6} C to C control {control.get('error', '')}",
+                f"{control['status'].upper():6} {name} to {name} control {control.get('error', '')}",
                 flush=True,
             )
         for i in range(repeat):
@@ -312,11 +360,12 @@ async def run(repeat, report, peers=DEFAULT_PEERS):
                         row.update(
                             status="failed", error=f"{type(exc).__name__}: {exc}"
                         )
-                        if (
-                            isinstance(exc, ExchangeFailure)
-                            and exc.diagnostic is not None
-                        ):
-                            row["identity_diagnostic"] = exc.diagnostic
+                        if isinstance(exc, ExchangeFailure):
+                            if exc.diagnostic is not None:
+                                row["identity_diagnostic"] = exc.diagnostic
+                            elif exc.lengths:
+                                # The other peer can stop before sending an identity.
+                                row["handshake_message_bytes"] = exc.lengths
                     result["sessions"].append(row)
                     if "identity_diagnostic" in row:
                         print(
@@ -340,7 +389,10 @@ async def run(repeat, report, peers=DEFAULT_PEERS):
     return int(
         passed != result["sessions_expected"]
         or result["vectors_passed"] != len(backends)
-        or result.get("c_control", {}).get("status") == "failed"
+        or any(
+            result.get(f"{name}_control", {}).get("status") == "failed"
+            for name in peers
+        )
     )
 
 

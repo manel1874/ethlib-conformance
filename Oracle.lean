@@ -2,6 +2,7 @@ import EthLib.Networking.Proofs.Noise
 import Lean.Data.Json
 
 open EthLib.Base EthLib.Networking EthLib.Networking.Noise
+open EthLib.Cryptography.Secp256k1
 
 private def checkResult {ε α : Type} [Repr ε] (stage : String) : Except ε α → IO α
   | .ok value => pure value
@@ -36,6 +37,23 @@ private def peer (scalar : UInt8) : IO ByteArray := do
 private def fresh : IO Key := do
   checkResult "random key" (readKey (← IO.getRandomBytes 32))
 
+-- EthLib's identity decoder checks the DER bytes and the low-s rule together.
+-- For reporting only, recognize the canonical encoding of two secp256k1 scalars.
+private def derScalars (sig : ByteArray) : Option (Nat × Nat) := do
+  let 0x30 :: _ :: 0x02 :: len :: rest := sig.data.toList | none
+  let 0x02 :: _ :: ss := rest.drop len.toNat | none
+  let r := bytesToNat (rest.take len.toNat)
+  let s := bytesToNat ss
+  guard (0 < r ∧ r < Fn.modulus ∧ 0 < s ∧ s < Fn.modulus)
+  guard (Libp2p.encodeSignature r s == sig)
+  return (r, s)
+
+-- The diagnostic recognizes both scalar ranges, while the profile requires low s.
+#guard derScalars (Libp2p.encodeSignature 1 1) == some (1, 1)
+#guard derScalars (Libp2p.encodeSignature 1 (Fn.modulus - 1)) == some (1, Fn.modulus - 1)
+#guard derScalars (Libp2p.encodeSignature 1 Fn.modulus) == none
+#guard derScalars (Libp2p.encodeSignature 1 1 ++ ⟨#[0]⟩) == none
+
 -- After identity rejection, inspect the public signature separately from the handshake.
 -- No state or re-encoded payload is returned to the protocol.
 private def explainIdentity (before : HandshakeState) (msg : ByteArray) (n : Nat) : IO Unit := do
@@ -46,7 +64,12 @@ private def explainIdentity (before : HandshakeState) (msg : ByteArray) (n : Nat
   let strict := match Libp2p.decodeSignature sig with
     | .ok _ => true
     | .error _ => false
-  let compactCheck : Option Bool := if sig.size == 64 then
+  let der := derScalars sig
+  let verifies := do
+    let (r, s) ← der
+    let point ← (Libp2p.decodePublicKey payload.publicKey).toOption
+    return Ecdsa.verify point (EthLib.Cryptography.Hash.Sha256.hash32 (signedStatic key)) r s
+  let compactCheck : Option Bool := if sig.size == 64 && der.isNone then
       let r := bytesToNat (sig.extract 0 32).data.toList
       let s := bytesToNat (sig.extract 32 64).data.toList
       some (Libp2p.verify payload.publicKey (signedStatic key) (Libp2p.encodeSignature r s))
@@ -56,6 +79,9 @@ private def explainIdentity (before : HandshakeState) (msg : ByteArray) (n : Nat
     ("signature_bytes", Lean.toJson sig.size),
     ("expected_identity_key", Lean.toJson (Libp2p.peerId payload.publicKey == (← peer 2))),
     ("strict_der_decoded", Lean.toJson strict),
+    ("canonical_der_scalars", Lean.toJson der.isSome),
+    ("low_s", Lean.toJson (der.map fun rs => Ecdsa.isLowS rs.2)),
+    ("ecdsa_verified", Lean.toJson verifies),
     ("compact_as_der_verified", Lean.toJson compactCheck)]
   IO.eprintln report.compress
 

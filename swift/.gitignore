@@ -1,0 +1,7 @@
+.build/
+.cache/
+.swiftpm/
+deps/
+Sources/
+/*/Package.swift
+/*-peer

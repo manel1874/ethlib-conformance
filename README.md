@@ -1,6 +1,42 @@
 # EthLib Noise conformance
 
 Run [EthLib PR #1645](https://github.com/ethereum/EthLib/pull/1645) as one end of a Noise XX connection and a libp2p implementation as the other.
+
+## Swift, Python, .NET and Zig
+
+We ran 100 sessions in each role for each build against [EthLib at 5217a8d](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
+Each build also passed a separate control with two peers using the same library.
+
+| External peer | Initiator passes | Responder passes | Total |
+| --- | ---: | ---: | ---: |
+| [Swift](swift/README.md) with crypto 0.2.7 | 0/100 | 0/100 | 0/200 |
+| [Swift](swift/README.md) with crypto 0.3.0 | 100/100 | 100/100 | 200/200 |
+| [py-libp2p](python/README.md) at `f920d7f` | 100/100 | 100/100 | 200/200 |
+| [dotnet-libp2p](dotnet/README.md) at `072d4a9` | 52/100 | 43/100 | 95/200 |
+| [zig-libp2p](zig/README.md) at `c19d0c5` | 45/100 | 45/100 | 90/200 |
+
+The [Swift comparison](results/swift.json) uses the same Noise XX handlers with two versions of `swift-libp2p-crypto`.
+Version 0.2.7 used Keccak-256 and a 65-byte recoverable signature.
+Version 0.3.0 uses SHA-256 and DER. [The Swift notes](swift/README.md) explain the dependency override and where each older handshake stopped.
+
+### Why some .NET and Zig sessions failed
+
+In the [.NET, Zig and Python report](results/dotnet-zig-python.json), EthLib rejected 105 .NET signatures and 110 Zig signatures.
+All 215 used the expected public key and canonical DER.
+Each signature passed a separate ECDSA check over the original signed data.
+In every case, the second signature integer `s` exceeded half the secp256k1 group order.
+[EthLib's identity decoder](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Networking/Libp2p/PeerId.lean#L69-L85) requires `s` in the lower half, known as low-s.
+
+[Oracle.lean](Oracle.lean) inspects the received signature only after an identity rejection.
+The existing `strict_der_decoded` field includes EthLib's low-s requirement.
+The new fields separate the checks.
+`canonical_der_scalars` records whether the original bytes match the DER encoding of two in-range scalars.
+For those signatures, `low_s` records the range check and `ecdsa_verified` records the result of [ECDSA verification](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Cryptography/Secp256k1/Ecdsa.lean#L54-L75) on the received integers.
+The diagnostic leaves the original failure in place.
+Fresh Noise keys change the signed data, so counts can vary on a rerun.
+
+## Earlier six-library comparison
+
 In the [six-library run](results/extended.json), EthLib completed all 200 sessions with Go, Rust, Nim, JVM and JavaScript.
 It rejected the C peer's signature in all 40 sessions.
 
@@ -61,8 +97,19 @@ make test PEERS=c
 make test PEERS="go rust c nim jvm js" REPEAT=20
 ```
 
-Commands that include the pinned C peer return a nonzero status because of the signature mismatch.
-The runner continues with the remaining peers and writes `report.json`.
+For the additional adapters, install the .NET 10 SDK, Zig 0.16.0, uv for Python 3.12 and Swift 6.3.3 as needed.
+See the linked adapter notes above for individual requirements.
+To repeat the two reports, run each comparison separately.
+
+```sh
+make build PEERS="dotnet zig python swift-legacy swift"
+python3 run.py --peers swift-legacy swift --repeat 100 --report swift-comparison.json
+python3 run.py --peers dotnet zig python --repeat 100 --report other-peers.json
+```
+
+Any failed session, vector or control gives a nonzero exit status.
+The pinned C and legacy Swift builds consistently failed against EthLib. The .NET and Zig builds had mixed results.
+The runner continues with the remaining peers and writes the selected report file, which defaults to `report.json`.
 For a single repeat without rebuilding, run `python3 run.py --peers c nim jvm js`.
 
 The first build downloads dependencies.
@@ -95,6 +142,9 @@ Only the vector code supplies fixed Noise keys.
 
 [Oracle.lean](Oracle.lean) calls the PR's libp2p state machine with an empty prologue.
 The [Go](go/main.go), [Rust](rust/src/main.rs), [C](c/peer.c), [Nim](nim/peer.nim), [JVM](jvm/src/main/java/JvmPeer.java) and [JavaScript](js/js-peer) adapters use their libraries' Noise APIs.
+The [Swift](swift/main.swift), [Python](python/peer.py), [.NET](dotnet/Program.cs) and [Zig](zig/peer.zig) adapters use the same pipe interface.
+The C, .NET, Zig, Python and Swift adapters first run a control with two copies of the same binary.
+The reports count those controls separately from the EthLib sessions.
 The secp256k1 test identities use public fixture scalars 1 for EthLib and 2 for the adapter.
 Never use these identities outside tests.
 
