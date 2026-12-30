@@ -3,6 +3,7 @@ GRADLE ?= gradle
 REPEAT ?= 1
 PEERS ?= go rust
 
+.PHONY: build-cpp build-elixir build-needlefish build-leanp2p
 .PHONY: test build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js build-python build-zig build-dotnet build-swift build-swift-legacy
 
 test: build check-proof
@@ -36,7 +37,7 @@ build-jvm:
 build-js:
 	cd js && npm ci --no-fund --no-audit --ignore-scripts
 
-build-python build-zig build-dotnet:
+build-python build-zig build-dotnet build-cpp build-elixir build-needlefish build-leanp2p:
 	./$(@:build-%=%)/build.sh
 
 build-swift build-swift-legacy:

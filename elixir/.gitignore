@@ -1,0 +1,4 @@
+/.toolchain/
+/upstream/
+/_build/
+/erl_crash.dump

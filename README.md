@@ -1,8 +1,11 @@
 # EthLib Noise conformance
 
 [EthLib](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Networking/Noise/Identity.lean) provides an executable Lean reference for the libp2p Noise XX handshake.
-This repository tests **10 libp2p implementations** with secp256k1 identities.
+This repository tests **14 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
+
+C++, Elixir, Needlefish and leanp2p passed **800/800 sessions** against EthLib.
+In every session the library's [final transcript hash](#live-transcript-hashes) matched both EthLib and an independent calculation from the three handshake messages.
 
 With the proposed low-s signing fixes, [.NET](https://github.com/NethermindEth/dotnet-libp2p/pull/538) went from **95/200 to 200/200** successful sessions against EthLib and [Zig](https://github.com/blockblaz/zig-libp2p/pull/302) went from **90/200 to 200/200**.
 Both builds also passed every [direct peer test](#interoperability-between-libp2p-implementations).
@@ -16,23 +19,24 @@ The tested C version sends a compact signature. Swift crypto 0.2.7 uses a differ
 | Test | What it checks | Recorded result |
 | --- | --- | --- |
 | [Lean proof](#proof-boundary) | What successful completion guarantees about the remote identity | Lean checked the authentication theorem |
-| Runner regression tests | [Transcript comparison and diagnostics](test_runner.py), [peer IDs, signature logging and archived results](test_direct.py) | 17/17 passed |
+| Runner regression tests | [Transcript comparison and diagnostics](test_runner.py), [peer IDs, signature logging and archived results](test_direct.py) | 21/21 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
-| [Handshake and transport](#results-against-ethlib) | Each library initiates and responds to EthLib, authenticates the peer and exchanges encrypted messages | 1,585/2,040 sessions passed, with 4,755 encrypted round trips |
-| [Same-library controls](#same-library-controls) | Two copies of one adapter authenticate different test identities | All 8 controls passed |
-| [Optional extensions](#optional-extensions) | An empty extensions message versus an omitted field | EthLib accepted both forms |
+| [Handshake and transport](#results-against-ethlib) | Each library initiates and responds to EthLib, authenticates the peer and exchanges encrypted messages | 2,385/2,840 sessions passed, with 7,155 encrypted round trips |
+| [Live transcript hashes](#live-transcript-hashes) | Compare each library's final hash with EthLib and the recorded messages | 800/800 matched across four adapters |
+| [Same-library controls](#same-library-controls) | Two copies of one adapter authenticate different test identities | All 12 controls passed |
+| [Optional extensions](#optional-extensions) | Omitted, empty and nonempty extensions | EthLib accepted all three forms |
 | [C regression test](#c-signature-encoding) | Parse the response signature as DER and test the patched sender in both roles | 0/40 sessions with the pinned C build, 40/40 with the fix |
 | [Swift dependency comparison](#swift-identity-signatures) | Hold the Noise handler fixed and select the identity library | 0/200 with crypto 0.2.7, 200/200 with 0.3.0 |
 | [.NET and Zig](#why-some-net-and-zig-sessions-failed) | Compare secp256k1 signing before and after the low-s fixes | 185/400 against EthLib before, 400/400 after |
 | [Direct peer tests](#interoperability-between-libp2p-implementations) | Connect libp2p libraries to each other and record which signatures other peers accept | 683/965 before, 965/965 after |
 
-The 2,040 EthLib sessions include both versions of Swift, .NET and Zig.
+The 2,840 EthLib sessions include both versions of Swift, .NET and Zig.
 The patched C run, same-library controls and direct peer tests are counted separately.
 
 ## Results against EthLib
 
 The table shows passes over attempts for each role of the external library.
-All five reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
+All six reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
 
 | Library and tested version | Initiator | Responder | Total |
 | --- | ---: | ---: | ---: |
@@ -49,8 +53,13 @@ All five reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/co
 | .NET after · [`a695b9e`](https://github.com/manel1874/dotnet-libp2p/commit/a695b9e0840ece17244608c2a6808cafa6127cb7) | 100/100 | 100/100 | **200/200** |
 | [Zig](zig/README.md) before · [`c19d0c5`](https://github.com/blockblaz/zig-libp2p/commit/c19d0c5a2e4f6636e029fa988d46fb39da75d67d) | 45/100 | 45/100 | 90/200 |
 | Zig after · [`4a48f08`](https://github.com/manel1874/zig-libp2p/commit/4a48f08432590e53b1e9f08736482fd95c20fb9f) | 100/100 | 100/100 | **200/200** |
+| [C++](cpp/README.md) · cpp-libp2p `87ae3d8` | 100/100 | 100/100 | 200/200 |
+| [Elixir](elixir/README.md) · libp2p-elixir `000c686` | 100/100 | 100/100 | 200/200 |
+| [Needlefish](needlefish/README.md) · `24378a4` | 100/100 | 100/100 | 200/200 |
+| [leanp2p](leanp2p/README.md) · `f7ea7f1` | 100/100 | 100/100 | 200/200 |
 
 Go and Rust each have 100 attempts per role in the [Go and Rust report](results/pilot.json) and 20 per role in the [six-library report](results/extended.json).
+The [transcript report](results/transcripts.json) covers C++, Elixir, Needlefish and leanp2p.
 The other reports cover [both Swift builds](results/swift.json), [the original .NET and Zig builds alongside Python](results/dotnet-zig-python.json) and [the patched .NET and Zig builds](results/low-s/ethlib.json).
 
 ### What counts as a pass
@@ -60,7 +69,7 @@ The secp256k1 identities use public fixture scalars 1 for EthLib and 2 for the a
 
 1. The peers exchange the three framed XX messages. Both check the authenticated peer ID against the expected identity.
 2. [The runner](run.py) recomputes the transcript hash from the handshake bytes using [Noise revision 34, §§5.2, 5.3 and 7.5](https://noiseprotocol.org/noise.html) and compares it with EthLib's hash.
-   The adapter APIs do not expose the live hash, so `adapter_handshake_hash` is null.
+   For the four adapters that report a live hash, the runner also requires it to match. The other adapters leave `adapter_handshake_hash` null.
 3. EthLib sends `ethlib`, all byte values from 0 to 255, and 512 copies of `noise-xx`. The adapter checks each plaintext and echoes it through the encrypted stream. EthLib verifies all three replies.
 
 ## Findings and submissions
@@ -152,10 +161,30 @@ It specifies fixed keys, a nonempty prologue and six payloads for `Noise_XX_2551
 EthLib, [flynn/noise v1.1.0](go/vector.go) and [snow 0.10.3](rust/src/vector.rs) each reproduced all three handshake messages, both endpoints' final handshake hash and three transport ciphertexts.
 Each backend recovered all six plaintexts. The Rust fixture uses ring and x25519-dalek through snow's resolver interface because the libp2p resolver is private.
 
+### Live transcript hashes
+
+Each session uses fresh Noise keys. The runner compares the final hash for the same exchange at three points.
+
+- EthLib returns its handshake hash after message 3.
+- The runner hashes the XX tokens in wire order, excluding the two-byte frame headers.
+- The adapter reports its own library's final hash. A missing or different hash fails the session for these four adapters.
+
+| Adapter | Source of the library hash | Matches |
+| --- | --- | ---: |
+| [C++](cpp/README.md) | A read-only accessor in a build-only header forwards `HandshakeState::channelBinding()` | 200/200 |
+| [Elixir](elixir/peer.ex) | `state.h` after the last handshake step | 200/200 |
+| [Needlefish](needlefish/peer.zig) | `handshake_hash` on the transport returned by `Handshake.finish()` | 200/200 |
+| [leanp2p](leanp2p/Peer.lean) | `State.sym.h` when the public Noise state machine completes | 200/200 |
+
+The [report](results/transcripts.json) records the first two matching values as `ethlib_and_wire_hash` and the library's value as `adapter_handshake_hash`.
+All 800 sessions had distinct final hashes.
+
 ### Same-library controls
 
 Two copies of the same adapter use distinct identities to check authentication and encrypted transport.
-C, Python and both builds of .NET, Zig and Swift passed. These controls can miss an incompatibility when both copies accept the same signature.
+C, Python and both builds of .NET, Zig and Swift passed.
+C++, Elixir, Needlefish and leanp2p also passed, with both copies reporting the same hash as the runner.
+These controls can miss an incompatibility when both copies accept the same signature.
 
 ### Optional extensions
 
@@ -163,6 +192,9 @@ C, Python and both builds of .NET, Zig and Swift passed. These controls can miss
 Go sent an empty extensions message (`adapter_extension_bytes` is `0`). Rust omitted it (`null`).
 With a 70-byte signature, message 3 measured 177 bytes for Go and 175 for Rust.
 The two extra bytes encode the tag and zero length. Both forms passed.
+
+[Elixir](elixir/README.md) advertised `/yamux/1.0.0` and EthLib reported 14 extension bytes in each of the 200 sessions.
+The runner records the field length. It does not interpret the extension or negotiate a multiplexer.
 
 ### Proof boundary
 
@@ -198,6 +230,10 @@ The first build downloads dependencies. Install only the toolchains for the peer
 | JVM and JavaScript | Gradle 8.13 with JDK 17 for JVM. Node 24 with npm for JavaScript. |
 | .NET and Zig | .NET 10 SDK and Zig 0.16.0 |
 | Python and Swift | uv with Python 3.12 and Swift 6.3.3 |
+| [C++](cpp/README.md) | CMake 3.24 or later and a C++20 compiler |
+| [Elixir](elixir/README.md) | Elixir 1.19.5 and Erlang/OTP 28.3 |
+| [Needlefish](needlefish/README.md) | Zig 0.17.1. Set `NEEDLEFISH_ZIG` to select this compiler separately. |
+| [leanp2p](leanp2p/README.md) | Lean 4.34.0 via elan, a C compiler, pkg-config, OpenSSL 3 and just |
 
 The JavaScript adapter pins ChainSafe 17.0.0 to match [Lodestar's dependency range](https://github.com/ChainSafe/lodestar/blob/a18314a0b5a248c763bd0d9ad9f1ec5efa7aa88c/packages/beacon-node/package.json#L104).
 npm marks this package as superseded by `@libp2p/noise`.
@@ -213,6 +249,7 @@ make test REPEAT=100
 make test PEERS="go rust c nim jvm js" REPEAT=20
 make test PEERS="swift-legacy swift" REPEAT=100
 make test PEERS="dotnet zig python" REPEAT=100
+make test PEERS="cpp elixir needlefish leanp2p" REPEAT=100
 ```
 
 The default output is `report.json`. To keep separate reports after building, use `python3 run.py --peers dotnet zig python --repeat 100 --report other-peers.json`.
@@ -222,7 +259,7 @@ See [how to run the patched builds](#reproduce-the-low-s-fixes).
 
 ### Direct peer tests
 
-The full comparison uses all listed adapter toolchains except C. It runs independently of the Lean build.
+The direct comparison uses Go, Rust, Nim, JVM, JavaScript, Python, Swift, .NET and zig-libp2p. It runs independently of the Lean build.
 
 ```sh
 make build-direct

@@ -63,6 +63,86 @@ class ComparatorTests(unittest.TestCase):
         self.assertEqual(run.base58(bytes([0, 0, 1])), "112")
 
 
+class LiveHashTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        # The fixture has a prologue. Live sessions mix an empty prologue.
+        v = json.loads((run.VENDOR / run.FIXTURE).read_text())["vector"]
+        self.frames = [bytes.fromhex(m["ciphertext"]) for m in v["messages"][:3]]
+        self.digest = run.transcript(self.frames)
+        self.ids = ["one", run.base58(b"two")]
+        self.peer = {"local_peer": self.ids[1], "remote_peer": self.ids[0]}
+        self.ethlib = {
+            "remote_peer": list(b"two"),
+            "handshake_hash": list(self.digest),
+            "signature_bytes": 70,
+            "extension_bytes": None,
+        }
+
+    async def test_native_hash_required_even_when_ethlib_matches_wire(self):
+        first, second, third = self.frames
+        reply = self.ethlib, self.peer, [second], [first, third]
+        with patch.object(run, "pair", return_value=reply):
+            for name in run.HASH_PEERS:
+                for digest in (None, "00" * 32):
+                    self.peer["handshake_hash"] = digest
+                    with (
+                        self.subTest(name=name, digest=digest),
+                        self.assertRaisesRegex(
+                            ValueError, f"{name} vs EthLib and wire hash"
+                        ),
+                    ):
+                        await run.session(name, "initiator", self.ids)
+
+    async def test_legacy_adapter_does_not_inherit_the_wire_hash(self):
+        first, second, third = self.frames
+        reply = self.ethlib, self.peer, [first, third], [second]
+        with patch.object(run, "pair", return_value=reply):
+            row = await run.session("go", "responder", self.ids)
+        self.assertIsNone(row["adapter_handshake_hash"])
+        self.assertEqual(row["ethlib_and_wire_hash"], self.digest.hex())
+
+    async def test_control_checks_both_peers_against_wire(self):
+        first, second, third = self.frames
+        client = {"local_peer": self.ids[0], "remote_peer": self.ids[1]}
+        reply = client, self.peer, [first, third], [second]
+        client["handshake_hash"] = self.peer["handshake_hash"] = "00" * 32
+        with patch.object(run, "pair", return_value=reply):
+            with self.assertRaisesRegex(ValueError, "control initiator"):
+                await run.control_session("cpp", self.ids)
+            client["handshake_hash"] = self.digest.hex()
+            with self.assertRaisesRegex(ValueError, "control responder"):
+                await run.control_session("cpp", self.ids)
+
+
+class TranscriptReportTests(unittest.TestCase):
+    def test_recorded_sessions(self):
+        report = json.loads((run.ROOT / "results/transcripts.json").read_text())
+        peers = ("cpp", "elixir", "needlefish", "leanp2p")
+        self.assertEqual(report["versions"], run.versions(peers))
+        self.assertEqual(report["sessions_passed"], 800)
+        self.assertEqual(report["sessions_expected"], 800)
+        self.assertCountEqual(
+            [(r["adapter"], r["role"], r["iteration"]) for r in report["sessions"]],
+            [(p, role, i) for p in peers for role in run.ROLES for i in range(1, 101)],
+        )
+        for name in peers:
+            control = report[f"{name}_control"]
+            self.assertEqual(control["status"], "pass")
+            self.assertEqual(
+                control["initiator"]["handshake_hash"],
+                control["responder"]["handshake_hash"],
+            )
+        hashes = set()
+        for row in report["sessions"]:
+            self.assertEqual(row["status"], "pass")
+            self.assertEqual(row["echo_bytes"], [6, 256, 4096])
+            digest = row["adapter_handshake_hash"]
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
+            self.assertEqual(digest, row["ethlib_and_wire_hash"])
+            hashes.add(digest)
+        self.assertEqual(len(hashes), 800)
+
+
 class ReportingTests(unittest.IsolatedAsyncioTestCase):
     async def test_failure_does_not_skip_other_sessions(self):
         with tempfile.TemporaryDirectory() as d:

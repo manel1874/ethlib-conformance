@@ -16,6 +16,10 @@ PEERS = {
     "go": ROOT / "go/go-peer",
     "rust": ROOT / "rust/target/debug/rust-peer",
     "c": ROOT / "c/build/c-peer",
+    "cpp": ROOT / "cpp/build/cpp-peer",
+    "elixir": ROOT / "elixir/elixir-peer",
+    "needlefish": ROOT / "needlefish/needlefish-peer",
+    "leanp2p": ROOT / "leanp2p/leanp2p-peer",
     "nim": ROOT / "nim/nim-peer",
     "jvm": ROOT / "jvm/jvm-peer",
     "js": ROOT / "js/js-peer",
@@ -25,7 +29,8 @@ PEERS = {
     "swift": ROOT / "swift/swift-peer",
     "swift-legacy": ROOT / "swift/swift-legacy-peer",
 }
-CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"}
+HASH_PEERS = {"cpp", "elixir", "needlefish", "leanp2p"}
+CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"} | HASH_PEERS
 DEFAULT_PEERS = ("go", "rust")
 ROLES = ("initiator", "responder")
 SUITE = b"Noise_XX_25519_ChaChaPoly_SHA256"
@@ -207,14 +212,20 @@ async def pair(reference_args, adapter_args, reference_name, name):
 async def control_session(name, ids):
     """Use the same binary on both sides, with the two distinct test identities."""
     one, two = ids
-    client, server, _, _ = await pair(
+    client, server, sent, received = await pair(
         [PEERS[name], "initiator", two, "--control"],
         [PEERS[name], "responder", one],
         f"{name} initiator",
         f"{name} responder",
     )
-    match("control initiator", client, {"local_peer": one, "remote_peer": two})
-    match("control responder", server, {"local_peer": two, "remote_peer": one})
+    expected_client = {"local_peer": one, "remote_peer": two}
+    expected_server = {"local_peer": two, "remote_peer": one}
+    if name in HASH_PEERS:
+        wire = transcript(handshake_records("responder", sent, received)).hex()
+        expected_client["handshake_hash"] = wire
+        expected_server["handshake_hash"] = wire
+    match("control initiator", client, expected_client)
+    match("control responder", server, expected_server)
     return {
         "status": "pass",
         "initiator": client,
@@ -237,12 +248,15 @@ async def session(name, role, ids):
     handshake = handshake_records(role, sent, received)
     wire = transcript(handshake).hex()
     match("EthLib vs wire hash", bytes(digest).hex(), wire)
+    peer_hash = adapter.get("handshake_hash")
+    if name in HASH_PEERS or peer_hash is not None:
+        match(f"{name} vs EthLib and wire hash", peer_hash, wire)
     return {
         "adapter_signature_bytes": reference["signature_bytes"],
         "adapter_extension_bytes": reference["extension_bytes"],
         "handshake_message_bytes": list(map(len, handshake)),
         "ethlib_and_wire_hash": wire,
-        "adapter_handshake_hash": None,
+        "adapter_handshake_hash": peer_hash,
         "ethlib_authenticated": base58(bytes(remote)),
         "adapter_authenticated": adapter["remote_peer"],
         "echo_bytes": [6, 256, 4096],
@@ -288,6 +302,10 @@ def versions(peers):
         pkg = json.loads((ROOT / "js/package.json").read_text())
         pins["@chainsafe/libp2p-noise"] = pkg["dependencies"]["@chainsafe/libp2p-noise"]
     for peer, library in (
+        ("cpp", "cpp-libp2p"),
+        ("elixir", "libp2p-elixir"),
+        ("needlefish", "needlefish"),
+        ("leanp2p", "leanp2p"),
         ("python", "py-libp2p"),
         ("zig", "zig-libp2p"),
         ("dotnet", "dotnet-libp2p"),

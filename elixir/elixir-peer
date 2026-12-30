@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PATH="$PWD/.toolchain/elixir/bin:$PWD/.toolchain/otp/bin:$PATH"
+exec elixir --erl "+S 2:2" -pa _build -e 'Peer.main(System.argv())' -- "$@"
