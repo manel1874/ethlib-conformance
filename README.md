@@ -4,8 +4,8 @@
 This repository tests **19 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
 
-The [transport study](TRANSPORT.md) tests 12 payload sizes in both roles. With the signing fixes, 18 implementations passed all 200 sessions each.
-Kotlin failed to read a valid 32,768-byte encrypted record. The same application bytes arrived intact when EthLib split them across smaller records.
+Kotlin completed [0/200](results/transport/kotlin-original.json) transport sessions before [Kotlin PR #13](https://github.com/erwin-kok/kotlin-libp2p/pull/13) and [200/200](results/transport/kotlin-fixed.json) with the fix.
+Combining the 15 unchanged builds with the signing fixes for C, .NET and Zig and the Kotlin reader fix gives **3,800/3,800** completed [transport sessions](TRANSPORT.md) across all 19 implementations.
 
 [Tests](#tests) · [Results by implementation](#results-against-ethlib) · [Findings and submissions](#findings-and-submissions) · [Peer comparisons](#interoperability-between-libp2p-implementations) · [Run locally](#run-locally)
 
@@ -25,14 +25,19 @@ The [transport report](TRANSPORT.md) separates identity failures, transport fail
 | [Kotlin](kotlin/README.md) | 0/100 | 0/100 | 0/200 |
 | **[Original total](results/transport/original.json)** | **1,601/1,900** | **1,601/1,900** | **3,202/3,800** |
 | [C, .NET and Zig with signing fixes](results/transport/fixed.json) | 300/300 | 300/300 | 600/600 |
+| [Kotlin with unsigned lengths](results/transport/kotlin-fixed.json) | 100/100 | 100/100 | 200/200 |
+| **Combined total with four fixes** | **1,900/1,900** | **1,900/1,900** | **3,800/3,800** |
+
+The combined total replaces all 200 attempts for each of the four affected builds with its rerun.
+It excludes the separate Kotlin baseline and the smaller-record control.
 
 ## Tests
 
 | Test | What it checks | Recorded result |
 | --- | --- | --- |
 | [Lean proof](#proof-boundary) | What successful completion guarantees about the remote identity | Lean checked the authentication theorem |
-| [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | 18 of 19 implementations passed all sizes with the three signing fixes applied |
-| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py) and [transport](test_transport.py) | 38/38 passed |
+| [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | All 19 implementations passed all 12 sizes with the four fixes |
+| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py) and [transport](test_transport.py) | 41/41 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
 | [Authenticated XX vectors](#authenticated-xx-vectors) | Reproduce both endpoints' signed payloads, peer IDs, handshake bytes, hashes and transport ciphertexts | 27/27 replays passed across three backends |
 | [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each handshake message | Three matching checkpoints per completed transport session |
@@ -101,7 +106,15 @@ The secp256k1 identities use public fixture scalars 1 for EthLib and 2 for the a
 | Swift | Use SHA-256 and DER for secp256k1 | [swift-libp2p-crypto#45](https://github.com/swift-libp2p/swift-libp2p-crypto/pull/45) was merged by the Swift project. We tested the released change. |
 | .NET | Normalize `s` in the shared secp256k1 identity signer before DER encoding | [NethermindEth/dotnet-libp2p#538](https://github.com/NethermindEth/dotnet-libp2p/pull/538) |
 | Zig | Reuse the TLS low-s signer for secp256k1 Noise payloads | [blockblaz/zig-libp2p#302](https://github.com/blockblaz/zig-libp2p/pull/302) |
+| Kotlin | Read the encrypted record length as an unsigned 16-bit integer and check it against the receive buffer | [erwin-kok/kotlin-libp2p#13](https://github.com/erwin-kok/kotlin-libp2p/pull/13) |
 | libp2p specification | State the signing and verification requirements for low s separately | [Recommended clarification](direct/README.md#what-does-libp2p-require). No proposal submitted. |
+
+### Kotlin transport lengths
+
+The [libp2p wire format](https://github.com/libp2p/specs/blob/d017f46a3a526d13a6f15fcec023176b77bb0ee8/noise/README.md#wire-format) counts the 16-byte authentication tag in the record length.
+For 32,752 plaintext bytes the encrypted length is 32,768 (`80 00`). Kotlin read it as −32,768 and closed the connection in both roles.
+With [the fix](kotlin/README.md#reproduce-the-kotlin-comparison), Kotlin read records up to 65,535 encrypted bytes and matched EthLib at all 600 handshake checkpoints in 200 transport sessions.
+The [separate handshake run](results/transport/kotlin-handshakes.json) passed 200/200 fresh sessions and 18/18 signed-payload cases.
 
 ### C signature encoding
 

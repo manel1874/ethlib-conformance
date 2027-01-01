@@ -91,6 +91,8 @@ class RecordedTransport(unittest.TestCase):
         for name, peers, limit in (
             ("original", run.ALL_PEERS, 65519),
             ("fixed", tuple(SIGNING_FIXES), 65519),
+            ("kotlin-original", ("kotlin",), 65519),
+            ("kotlin-fixed", ("kotlin",), 65519),
             ("kotlin-split", ("kotlin",), 32751),
         ):
             report = self.read(name)
@@ -117,7 +119,10 @@ class RecordedTransport(unittest.TestCase):
             for trace in report["traces"]:
                 transport.check_trace(report["sizes"], trace, limit)
             for row in rows:
-                if name == "original" and row["adapter"] == "kotlin":
+                if (
+                    name in ("original", "kotlin-original")
+                    and row["adapter"] == "kotlin"
+                ):
                     self.assertEqual(row["status"], "failed")
                     partial = row["partial_trace"]
                     self.assertEqual(
@@ -142,6 +147,66 @@ class RecordedTransport(unittest.TestCase):
                     self.assertEqual(len(row["hashes"]), 3)
                     for digest in row["hashes"]:
                         self.assertRegex(digest, r"^[0-9a-f]{64}$")
+
+    def test_kotlin_before_after(self):
+        before = self.read("kotlin-original")
+        after = self.read("kotlin-fixed")
+        self.assertEqual(
+            before["versions"]["kotlin-libp2p"],
+            "137c7ca5e42bd8a0332a7d1de5980cf55c332d05",
+        )
+        self.assertEqual(
+            after["versions"],
+            before["versions"]
+            | {"kotlin-libp2p": "7be3b2cc4da1b132257a69d1e4b496a77266fcb8"},
+        )
+        self.assertEqual(before["peer_ids"], after["peer_ids"])
+        self.assertEqual(before["counts"], {"failed": 200})
+        self.assertEqual(after["counts"], {"pass": 200})
+        for row in after["sessions"]:
+            sent = after["traces"][row["trace"]]["sent"]
+            self.assertIn(32768, sent)
+            self.assertIn(65535, sent)
+
+    def test_patched_matrix(self):
+        replaced = set(SIGNING_FIXES) | {"kotlin"}
+        rows = [
+            row
+            for row in self.read("original")["sessions"]
+            if row["adapter"] not in replaced
+        ]
+        rows.extend(self.read("fixed")["sessions"])
+        rows.extend(self.read("kotlin-fixed")["sessions"])
+        self.assertEqual(
+            Counter((r["adapter"], r["role"], r["status"]) for r in rows),
+            {(peer, role, "pass"): 100 for peer in run.ALL_PEERS for role in run.ROLES},
+        )
+
+    def test_kotlin_handshakes(self):
+        transport_run = self.read("kotlin-fixed")
+        report = self.read("kotlin-handshakes")
+        self.assertEqual(report["versions"], transport_run["versions"])
+        self.assertEqual(report["kotlin_control"]["status"], "pass")
+        fixtures = json.loads(run.AUTH_VECTORS.read_text())["cases"]
+        for section, key, values in (
+            ("sessions", "iteration", range(1, 101)),
+            ("payload_sessions", "fixture", [f["name"] for f in fixtures]),
+        ):
+            expected = list(itertools.product(values, run.ROLES))
+            self.assertEqual(report[section + "_passed"], len(expected))
+            self.assertEqual(report[section + "_expected"], len(expected))
+            self.assertEqual([(r[key], r["role"]) for r in report[section]], expected)
+            for row in report[section]:
+                self.assertEqual(row["adapter"], "kotlin")
+                self.assertEqual(row["status"], "pass")
+                self.assertEqual(
+                    [row["adapter_authenticated"], row["ethlib_authenticated"]],
+                    transport_run["peer_ids"],
+                )
+                hashes = row["adapter_handshake_hashes"]
+                self.assertEqual(len(hashes), 3)
+                self.assertEqual(hashes, row["ethlib_and_wire_hashes"])
+                self.assertEqual(row["echo_bytes"], [6, 256, 4096])
 
     def test_standalone_kotlin_records(self):
         for n in (32751, 32752, 65519):

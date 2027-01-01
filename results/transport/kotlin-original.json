@@ -1,0 +1,6440 @@
+{
+  "utc": "2027-01-01T15:18:45.709177+00:00",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "org.signal.forks:noise-java": "0.1.1",
+    "kotlin-libp2p": "137c7ca5e42bd8a0332a7d1de5980cf55c332d05"
+  },
+  "peers": [
+    "kotlin"
+  ],
+  "adapter_splits_writes": [],
+  "reference_frame_checks": "pass",
+  "peer_ids": [
+    "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+    "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt"
+  ],
+  "sizes": [
+    1,
+    255,
+    256,
+    257,
+    4096,
+    16384,
+    32751,
+    32752,
+    65518,
+    65519,
+    65520,
+    131039
+  ],
+  "ethlib_plaintext_limit": 65519,
+  "repeat_per_role": 100,
+  "counts": {
+    "failed": 200
+  },
+  "traces": [],
+  "sessions": [
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 1,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 1,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 2,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 2,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 3,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 3,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 4,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 4,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 5,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 5,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 6,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 6,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 7,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 7,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 8,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 8,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 9,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 9,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 10,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 10,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 11,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 11,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 12,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 12,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 13,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 13,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 14,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 14,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 15,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 15,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 16,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 16,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 17,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 17,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 18,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 18,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 19,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 19,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 20,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 20,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 21,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 21,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 22,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 22,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 23,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 23,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 24,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 24,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 25,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 25,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 26,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 26,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 27,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 27,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 28,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 28,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 29,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 29,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 30,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 30,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 31,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 31,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 32,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 32,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 33,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 33,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 34,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 34,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 35,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 35,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 36,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 36,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 37,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 37,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 38,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 38,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 39,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 39,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 40,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 40,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 41,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 41,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 42,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 42,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 43,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 43,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 44,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 44,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 45,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 45,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 46,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 46,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 47,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 47,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 48,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 48,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 49,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 49,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 50,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 50,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 51,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 51,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 52,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 52,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 53,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 53,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 54,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 54,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 55,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 55,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 56,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 56,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 57,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 57,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 58,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 58,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 59,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 59,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 60,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 60,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 61,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 61,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 62,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 62,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 63,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 63,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 64,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 64,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 65,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 65,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 66,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 66,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 67,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 67,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 68,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 68,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 69,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 69,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 70,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 70,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 71,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 71,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 72,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 72,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 73,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 73,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 74,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 74,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 75,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 75,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 76,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 76,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 77,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 77,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 78,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 78,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 79,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 79,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 80,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 80,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 81,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 81,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 82,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 82,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 83,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 83,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 84,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 84,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 85,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 85,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 86,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 86,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 87,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 87,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 88,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 88,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 89,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 89,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 90,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 90,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 91,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 91,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 92,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 92,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 93,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 93,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 94,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 94,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 95,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 95,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 96,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 96,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 97,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 97,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 98,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 98,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 99,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 99,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 100,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 100,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          16400,
+          32767,
+          32768
+        ],
+        "received": [
+          17,
+          271,
+          272,
+          273,
+          4112,
+          8208,
+          8208,
+          8208,
+          8208,
+          8208,
+          8191
+        ]
+      }
+    }
+  ]
+}

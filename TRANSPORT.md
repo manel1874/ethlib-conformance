@@ -1,8 +1,8 @@
 # Authenticated Noise XX transport
 
-Kotlin was the only implementation that failed to read a valid transport record after authentication.
+Among the original builds, only Kotlin failed to read a valid transport record after authentication.
 It echoed 32,751 plaintext bytes but closed the connection at 32,752 in both handshake roles.
-When EthLib sent the same application data in smaller records, Kotlin passed all 200 sessions.
+With [Kotlin PR #13](https://github.com/erwin-kok/kotlin-libp2p/pull/13), all 200 sessions completed at the same record limit.
 
 ## Where Kotlin diverges
 
@@ -20,7 +20,19 @@ Each row used a fresh connection per role and a single record from EthLib.
 The pinned [Kotlin reader](https://github.com/erwin-kok/kotlin-libp2p/blob/137c7ca5e42bd8a0332a7d1de5980cf55c332d05/libp2p-security-noise/src/main/kotlin/org/erwinkok/libp2p/security/noise/NoiseSecureConnection.kt#L37-L43) calls `readShort().toInt()`.
 It interprets `80 00` as −32,768. That value passes the upper bound check and the input loop fails.
 The check also compares the encrypted length against a plaintext limit.
-A correction needs to treat the prefix as unsigned and check the bounds for an encrypted record.
+The [patched reader](https://github.com/manel1874/kotlin-libp2p/commit/7be3b2cc4da1b132257a69d1e4b496a77266fcb8) converts the length with `readShort().toUShort().toInt()`.
+It accepts lengths from the receiver's tag size through the full 65,535-byte buffer.
+
+The [dedicated comparison](kotlin/README.md#reproduce-the-kotlin-comparison) kept EthLib, the two peer identities, the 12 application sizes and the 65,519-byte plaintext limit fixed.
+
+| Kotlin revision | As initiator | As responder | Total completed |
+| --- | ---: | ---: | ---: |
+| [Original `137c7ca`](results/transport/kotlin-original.json) | 0/100 | 0/100 | 0/200 |
+| [Patched `7be3b2c`](results/transport/kotlin-fixed.json) | 100/100 | 100/100 | 200/200 |
+
+Every patched session received encrypted records of both 32,768 and 65,535 bytes.
+Kotlin's three handshake hashes matched EthLib and the wire in each session.
+The [additional handshake tests](results/transport/kotlin-handshakes.json) passed all 200 fresh sessions and 18 signed-payload cases.
 
 In the [smaller-record control](results/transport/kotlin-split.json), EthLib sent 32,752 bytes as 32,751 plus one.
 All 12 application sizes passed in both roles without changing Kotlin.
@@ -73,13 +85,16 @@ It does not inspect the external library’s internal counter. Different record 
 | Kotlin original, 65,519 | 0/100 | 0/100 | 0 | 200 |
 | **Original total** | **1,601/1,900** | **1,601/1,900** | **398** | **200** |
 | C, .NET and Zig with signing fixes, 65,519 | 300/300 | 300/300 | 0 | 0 |
+| Kotlin with unsigned lengths, 65,519 | 100/100 | 100/100 | 0 | 0 |
+| **Combined total with four fixes** | **1,900/1,900** | **1,900/1,900** | **0** | **0** |
 | Kotlin control, 32,751 | 100/100 | 100/100 | 0 | 0 |
 
-[Original builds](results/transport/original.json) and [patched builds](results/transport/fixed.json) have separate results.
-The original builds completed 3,202 of 3,800 attempts. EthLib rejected 200 compact C signatures and 198 high-s signatures from .NET and Zig before transport.
-The [signing fixes](README.md#findings-and-submissions) let all 600 replacement sessions finish.
-Counting the patched versions once in place of the three originals gives 3,600 complete sessions out of 3,800, or 18 implementations with 200 passes each.
-The Kotlin run stopped at the eighth payload. A failed session only records the available frame lengths and error.
+The [original builds](results/transport/original.json) completed 3,202 of 3,800 attempts. EthLib rejected 200 compact C signatures and 198 high-s signatures from .NET and Zig before transport.
+The original Kotlin build stopped at the eighth payload in all 200 sessions.
+The combined total uses 3,000 sessions from the 15 unchanged builds, [600 with the signing fixes](results/transport/fixed.json) and [200 with the Kotlin fix](results/transport/kotlin-fixed.json).
+All 3,800 completed. The separate Kotlin baseline and smaller-record control are excluded.
+
+A failed session only records the available frame lengths and error.
 A successful session stores the three common hashes and an index into `traces`, which holds the lengths and nonce counts.
 `sent` and `received` use EthLib’s perspective.
 
@@ -94,7 +109,7 @@ A smaller outgoing record can still carry the same application data across more 
 | Rust, libp2p-rs | Library | 64,511 | 17 |
 | Nim | Library | 65,487 | 17 |
 | C, Elixir, Needlefish, asm-libp2p, Zig | Adapter using a single-record API | 65,519 | 15 |
-| Kotlin with the smaller-record control | Library | 8,192 | 55 |
+| Kotlin with unsigned lengths and original Kotlin in the smaller-record control | Library | 8,192 | 55 |
 
 For example, Rust received a single 65,519-byte plaintext and echoed it as 64,511 plus 1,008 bytes.
 EthLib advanced its send nonce once and its receive nonce twice for that round.
@@ -104,6 +119,7 @@ For the five adapters that split writes themselves, the test establishes interop
 ## Reproduce the runs
 
 Follow the [toolchain instructions](README.md#build-requirements). For Go and Rust alone, run `make transport`.
+Use the [Kotlin comparison instructions](kotlin/README.md#reproduce-the-kotlin-comparison) to run both revisions at the default limit.
 For the complete original matrix, run these commands independently.
 The runner writes the report and returns a nonzero status if any attempt fails or stops during authentication.
 
