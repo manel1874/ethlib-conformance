@@ -1,4 +1,5 @@
 import PayloadOrder
+import Streaming
 import Lean.Data.Json
 
 open EthLib.Base EthLib.Networking EthLib.Networking.Noise
@@ -322,7 +323,22 @@ private def frameChecks : IO Unit := do
   unless (encryptWithAd state .empty (roundBytes 65520) matches .error .messageTooLong) do
     throw (IO.userError "expected messageTooLong for 65520 plaintext bytes")
 
+-- Local fixture protocol. An empty control record ends each list of nonempty
+-- chunks. Each direction has its own decoder and its own end-of-stream check.
+private def checkStreams : IO Unit := do
+  for _ in [:2] do
+    let mut chunks := #[]
+    repeat
+      let chunk ← recv
+      if chunk.isEmpty then break
+      chunks := chunks.push chunk
+    let some bodies := Conformance.decodeStream chunks.toList
+      | throw (IO.userError "partial Noise frame at end of stream")
+    send ⟨(natToBytes 4 bodies.length).toArray⟩
+    for body in bodies do send body
+
 def main : List String → IO Unit
+  | ["stream-check"] => checkStreams
   | ["frame-checks"] => frameChecks
   | ["vector"] => vector
   | ["auth-vector"] => authenticatedVector
@@ -352,4 +368,4 @@ def main : List String → IO Unit
   | ["responder", "--fixture-payload"] => exchange false true
   | ["initiator", "--ordered-payload"] => exchange true true (ordered := true)
   | ["responder", "--ordered-payload"] => exchange false true (ordered := true)
-  | _ => throw (IO.userError "usage: oracle vector|auth-vector|identity-checks|frame-checks|ids|alternate-id|initiator|responder [--fixture-payload | --ordered-payload | --transport [--frame-limit N] SIZE ...]")
+  | _ => throw (IO.userError "usage: oracle vector|auth-vector|identity-checks|frame-checks|stream-check|ids|alternate-id|initiator|responder [--fixture-payload | --ordered-payload | --transport [--frame-limit N] SIZE ...]")

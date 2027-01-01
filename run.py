@@ -224,29 +224,39 @@ class ExchangeFailure(RuntimeError):
         self.frame_lengths = frame_lengths
 
 
-async def exchange(reference_args, adapter_args, setup=b""):
+async def exchange(reference_args, adapter_args, setup=b"", *, channels=None):
     """Keep both stderr streams separate, including when a peer rejects a handshake."""
     children = []
     sent, received = FrameLog(), FrameLog()
     try:
         async with asyncio.timeout(TIMEOUT):
-            for args in (reference_args, adapter_args):
+            for i, args in enumerate((reference_args, adapter_args)):
                 children.append(
                     await asyncio.create_subprocess_exec(
                         *args,
-                        stdin=asyncio.subprocess.PIPE,
+                        stdin=channels[i].reader
+                        if channels
+                        else asyncio.subprocess.PIPE,
                         stdout=asyncio.subprocess.PIPE,
                         stderr=asyncio.subprocess.PIPE,
                     )
                 )
             ref, peer = children
             if setup:
+                if channels:
+                    raise ValueError("fixture setup requires ordinary pipes")
                 # The two local fixture records precede, and never enter, the wire transcript.
                 ref.stdin.write(setup)
                 await ref.stdin.drain()
+            if channels:
+                forwards = (
+                    channels[1].relay(ref.stdout, sent),
+                    channels[0].relay(peer.stdout, received),
+                )
+            else:
+                forwards = (relay(ref, peer, sent), relay(peer, ref, received))
             results = await asyncio.gather(
-                relay(ref, peer, sent),
-                relay(peer, ref, received),
+                *forwards,
                 ref.stderr.read(),
                 peer.stderr.read(),
                 ref.wait(),
@@ -271,8 +281,13 @@ async def exchange(reference_args, adapter_args, setup=b""):
                 await child.wait()
 
 
-async def pair(reference_args, adapter_args, reference_name, name, setup=b""):
-    left, right, sent, received = await exchange(reference_args, adapter_args, setup)
+async def pair(
+    reference_args, adapter_args, reference_name, name, setup=b"", *, channels=None
+):
+    kwargs = {"channels": channels} if channels else {}
+    left, right, sent, received = await exchange(
+        reference_args, adapter_args, setup, **kwargs
+    )
     ref_code, ref_log = left
     peer_code, adapter_log = right
     if ref_code or peer_code:

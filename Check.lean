@@ -1,4 +1,5 @@
 import PayloadOrder
+import Streaming
 
 #print axioms EthLib.Networking.Noise.complete_authenticates
 #print axioms Conformance.complete_observed
@@ -18,3 +19,6 @@ import PayloadOrder
 #print axioms Conformance.decode_payload_order
 #print axioms Conformance.authenticate_payload_order
 #print axioms Conformance.remote_info_order
+#print axioms Conformance.stream_partition
+#print axioms Conformance.feed_frame
+#print axioms Conformance.stream_roundtrip

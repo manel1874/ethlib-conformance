@@ -1,4 +1,4 @@
-"""Run the signed field-order study on the selected builds."""
+"""Run the signed-field-order or stream delivery study on the selected builds."""
 
 import argparse
 import asyncio
@@ -95,10 +95,16 @@ async def sweep(study, peers, jobs, only_cases=None):
         "peer_ids": ids,
         "completion_checks": list(run.COMPLETION_CHECKS),
     }
-    variants = permutations()
-    plan = order_plan()
-    result["payload_sha256"] = {k: v[3] for k, v in variants.items()}
-    result["echo_bytes"] = [6, 256, 4096]
+    if study == "order":
+        variants = permutations()
+        plan = order_plan()
+        result["payload_sha256"] = {k: v[3] for k, v in variants.items()}
+        result["echo_bytes"] = [6, 256, 4096]
+    else:
+        import delivery
+
+        plan = delivery.plan()
+        result.update(delivery.settings(peers))
     if only_cases:
         if not set(only_cases).issubset(plan):
             raise ValueError("unknown case")
@@ -109,10 +115,13 @@ async def sweep(study, peers, jobs, only_cases=None):
     async def attempt(name, role, i, label):
         async with pool:
             try:
-                row = await ordered_session(name, role, ids, label, variants)
+                if study == "order":
+                    row = await ordered_session(name, role, ids, label, variants)
+                else:
+                    row = await delivery.session(name, role, ids, label)
             except run.CASE_ERRORS as exc:
                 row = transport.failure(role, exc)
-                if isinstance(exc, run.ExchangeFailure):
+                if study == "order" and isinstance(exc, run.ExchangeFailure):
                     row.pop("partial_trace", None)
                     row["handshake_bytes"] = exc.lengths
             if i == 1 or i % 10 == 0 or row["status"] != "pass":
@@ -130,6 +139,15 @@ async def sweep(study, peers, jobs, only_cases=None):
             for role in run.ROLES
         )
     )
+    traces = []
+    for row in rows:
+        if "trace" in row:
+            trace = row["trace"]
+            if trace not in traces:
+                traces.append(trace)
+            row["trace"] = traces.index(trace)
+    if traces:
+        result["traces"] = traces
     result.update(
         counts=dict(Counter(r["status"] for r in rows)),
         checkpoints=sum(len(r.get("hashes", [])) for r in rows),
@@ -140,7 +158,7 @@ async def sweep(study, peers, jobs, only_cases=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("order",))
+    parser.add_argument("study", choices=("order", "delivery"))
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--all", action="store_true")
     selection.add_argument(

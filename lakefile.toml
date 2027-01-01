@@ -14,6 +14,9 @@ name = "Transport"
 [[lean_lib]]
 name = "PayloadOrder"
 
+[[lean_lib]]
+name = "Streaming"
+
 [[lean_exe]]
 name = "oracle"
 root = "Oracle"

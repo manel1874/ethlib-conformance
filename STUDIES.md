@@ -1,12 +1,14 @@
-# Noise XX protobuf field order
+# Noise XX field order and stream delivery
 
 The C reader rejected 132 valid Noise XX handshakes when EthLib changed the order of the protobuf fields.
 With [c-libp2p PR #36](https://github.com/Pier-Two/c-libp2p/pull/36), all 19 implementations completed every field-order case in both roles.
+All 19 integrations passed the six stream delivery tests.
 
 | Study | Adapter as initiator | Adapter as responder | Completed | Matching transcript hashes |
 | --- | ---: | ---: | ---: | ---: |
 | [Phase 6 before the C reader fix](results/studies/order.json) | 1,834/1,900 | 1,834/1,900 | 3,668/3,800 | 11,004/11,004 |
 | [Phase 6 after the C reader fix](results/studies/order-fixed.json) | 1,900/1,900 | 1,900/1,900 | 3,800/3,800 | 11,400/11,400 |
+| [Phase 7. Stream delivery](results/studies/delivery.json) | 1,900/1,900 | 1,900/1,900 | 3,800/3,800 | 11,400/11,400 |
 
 Each run used 100 independent sessions per role for each implementation and [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
 All runs included the [signing fixes for C, .NET and Zig and the unsigned length fix for Kotlin](README.md#transport-results).
@@ -68,9 +70,51 @@ The encoded payload must fit in 65,535 bytes. The live handshake also has to fit
 
 The proof covers multibyte field lengths. The [live fixture parser](studies.py) accepts only the one-byte lengths present in this corpus.
 
+## Phase 7. Stream delivery
+
+Phase 7 used the same builds as the first phase 6 run. The C build included the [DER sender fix](https://github.com/Pier-Two/c-libp2p/pull/35) and used the original protobuf reader.
+In each session the [relay](delivery.py) preserves the bytes and their order while changing where each pipe write ends.
+Every session carries the full handshake and three echo rounds with 1, 257 and 4,096 plaintext bytes.
+EthLib limits each record to 128 plaintext bytes, so it sends 1, 3 and 32 records respectively. The adapters each returned one record per round.
+
+| Delivery | Change | Per role per implementation | Completed |
+| --- | --- | ---: | ---: |
+| Baseline | One write per frame | 16 | 608/608 |
+| Prefix | Send the two length bytes in different writes | 16 | 608/608 |
+| Body | Divide the body before the tag when at least two bytes are available | 16 | 608/608 |
+| Tag | Deliver the final 16 bytes separately for tagged messages | 16 | 608/608 |
+| Coalesced | Write up to three consecutive EthLib transport frames together within one echo round | 16 | 608/608 |
+| Mixed | Alternate split points and include batches | 20 | 760/760 |
+
+For example, a 1-byte plaintext produces a 17-byte encrypted body including the tag. The frame starts with the two length bytes `00 11`.
+In the prefix test, the relay writes `00`, waits for the receiver to read it, then writes `11` and the body together.
+
+At each split, the relay checks that the receiving process has drained the previous bytes from the pipe before sending the next fragment.
+It confirmed all 78,660 split points toward the adapters and 10,336 toward EthLib.
+It delivered 12,616 batches of multiple frames to the adapters in individual writes.
+An unobserved split would be marked `unconfirmed`.
+The measurements concern process I/O. Libraries and adapters can buffer or reassemble these bytes internally. A single pipe write can also be read in several calls.
+
+The runner verifies that concatenating the writes recovers the original frame bytes.
+It replays the actual chunks from each direction through the Lean decoder and compares every resulting body with the original, in order.
+It also checks [directional record sizes and EthLib nonce counts](TRANSPORT.md#phase-5-what-the-adapters-did).
+The `traces` array shares identical observations. Each session indexes its own trace.
+
+[Streaming.lean](Streaming.lean) defines an incremental decoder for the [two-byte length prefix](https://github.com/libp2p/specs/blob/d017f46a3a526d13a6f15fcec023176b77bb0ee8/noise/README.md#wire-format).
+`stream_partition` proves that equal byte streams give the same decoder state, including partial frames.
+`feed_frame` proves that feeding one complete EthLib frame adds exactly its body at a frame boundary.
+`stream_roundtrip` proves that any partition of a sequence of successfully framed bodies decodes to exactly those bodies, in order, without a remainder.
+These proofs apply to the Lean definitions. The adapter results are experimental observations.
+
 ## Reproduce
 
 Check the archived reports with `python3 -m unittest -q test_studies`. Run `make check-proof` to build the Lean oracle and print the theorem dependencies.
+The live stream tests require POSIX pipes with `FIONREAD`. The recorded runs used macOS.
+For a quick check after building the Go and Rust adapters, run all six delivery modes once per role.
+
+```sh
+python3 studies.py delivery --peers go rust --cases baseline prefix body tag coalesced mixed --report delivery-sample.json
+```
 
 ### Reproduce the C comparison
 
@@ -111,8 +155,10 @@ printf '%s\n' 7be3b2cc4da1b132257a69d1e4b496a77266fcb8 > kotlin/revision
 make build-all
 make check-proof
 python3 studies.py order --all --jobs 10 --report order.json
+python3 studies.py delivery --all --jobs 10 --report delivery.json
 ```
 
+Run the study commands independently. Each writes its report before returning a nonzero exit status for any failed or unconfirmed session.
 The initial field-order run returns nonzero because of the C results.
 For the full rerun, follow the merge and rebuild steps above in this checkout, then run `python3 studies.py order --all --jobs 10 --report order-fixed.json`.
 

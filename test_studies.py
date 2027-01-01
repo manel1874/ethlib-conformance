@@ -1,12 +1,15 @@
-"""Regression tests for the 100-session field-order schedule and archived results."""
+"""Regression tests for the two 100-session schedules and their archived evidence."""
 
 import itertools
 import json
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
+import delivery
 import run
 import studies
+import transport
 from test_all import FIXES
 
 C_READER = "8b015dbc9a0cca1aeb1071d578029d7004c28f42"
@@ -42,12 +45,70 @@ class FieldOrders(unittest.TestCase):
                 studies.fixture_fields(payload)
 
 
+class StreamDelivery(unittest.TestCase):
+    def test_nonempty_fragments_in_original_order(self):
+        frame = run.framed([bytes(range(24))])
+        for mode, lengths in (
+            ("prefix", [1, 25]),
+            ("body", [6, 20]),
+            ("tag", [10, 16]),
+            ("baseline", [26]),
+        ):
+            pieces = delivery.chunks(mode, frame, True)
+            self.assertEqual(list(map(len, pieces)), lengths)
+            self.assertEqual(b"".join(pieces), frame)
+        self.assertEqual(delivery.chunks("tag", frame, False), [frame])
+        short = run.framed([bytes(17)])
+        self.assertEqual(delivery.chunks("body", short, True), [short])
+
+    def test_batches_do_not_cross_rounds(self):
+        for mode in delivery.MODES:
+            groups = iter(delivery.outgoing(mode))
+            for total in (1, 3, 32):
+                remaining = total
+                while remaining:
+                    style, n = next(groups)
+                    self.assertIn(n, range(1, min(3, remaining) + 1))
+                    if n > 1:
+                        self.assertEqual(style, "coalesced")
+                    remaining -= n
+            self.assertIsNone(next(groups, None))
+
+    def test_replay_checks_each_direction(self):
+        tx, rx = (
+            delivery.Channel("prefix", True, True),
+            delivery.Channel("prefix", False, False),
+        )
+        for channel, bodies in ((tx, [b"a", b"bc"]), (rx, [b"def"])):
+            channel.bodies = bodies
+            channel.writes = [run.framed(bodies)[:1], run.framed(bodies)[1:]]
+        encoded = [
+            bytes.fromhex("00000002"),
+            b"a",
+            b"bc",
+            bytes.fromhex("00000001"),
+            b"def",
+        ]
+        with patch.object(run, "records", return_value=encoded) as decoder:
+            delivery.compare_streams(tx, rx)
+            decoder.assert_called_once_with(
+                run.ORACLE, "stream-check", [*tx.writes, b"", *rx.writes, b""]
+            )
+            decoder.return_value = encoded[:-1]
+            with self.assertRaisesRegex(ValueError, "Lean stream"):
+                delivery.compare_streams(tx, rx)
+            tx.writes.reverse()
+            with self.assertRaisesRegex(ValueError, "delivery changed"):
+                delivery.compare_streams(tx, rx)
+
+
 class RecordedStudies(unittest.TestCase):
     def read(self, name, plan, peers=run.ALL_PEERS, c_revision=FIXES["c"]):
         report = json.loads(
             (run.ROOT / "results" / "studies" / f"{name}.json").read_text()
         )
-        self.assertEqual(report["study"], "order")
+        study = "delivery" if name == "delivery" else "order"
+        self.assertEqual(report["study"], study)
         self.assertEqual(report["suite"], run.SUITE.decode())
         self.assertEqual(report["peers"], list(peers))
         self.assertEqual(report["completion_checks"], list(run.COMPLETION_CHECKS))
@@ -137,3 +198,49 @@ class RecordedStudies(unittest.TestCase):
             self.assertEqual(identity["signature_bytes"], 64)
             self.assertTrue(identity["expected_identity_key"])
             self.assertTrue(identity["compact_as_der_verified"])
+
+    def test_recorded_streams(self):
+        report = self.read("delivery", delivery.plan())
+        self.assertEqual(report["counts"], {"pass": 3800})
+        self.assertEqual(report["checkpoints"], 11400)
+        self.assertEqual(
+            Counter(report["schedule"]), {k: 16 for k in delivery.MODES} | {"mixed": 20}
+        )
+        for key, value in delivery.settings(run.ALL_PEERS).items():
+            self.assertEqual(report[key], value)
+        adapter_splits = ethlib_splits = batches = 0
+        for row in report["sessions"]:
+            self.assertIn(row["trace"], range(len(report["traces"])))
+            trace = report["traces"][row["trace"]]
+            transport.check_trace(delivery.SIZES, trace, delivery.LIMIT)
+            self.assertEqual(trace["receive_nonces"], [1, 2, 3])
+            adapter_splits += trace["to_adapter"]["confirmed_reads"]
+            ethlib_splits += trace["to_ethlib"]["confirmed_reads"]
+            batches += trace["to_adapter"]["multi_frame_writes"]
+            a, b, c = row["handshake_bytes"]
+            tx, rx = ([b], [a, c]) if row["role"] == "initiator" else ([a, c], [b])
+            self.check_writes(
+                row["case"], trace["to_adapter"], tx + trace["sent"], True
+            )
+            self.check_writes(
+                row["case"], trace["to_ethlib"], rx + trace["received"], False
+            )
+        self.assertEqual((adapter_splits, ethlib_splits, batches), (78660, 10336, 12616))
+
+    def check_writes(self, mode, evidence, lengths, to_adapter):
+        # A frame boundary missing from cumulative write lengths is a batch.
+        frames = set(itertools.accumulate(n + 2 for n in lengths))
+        writes = evidence["write_bytes"]
+        ends = list(itertools.accumulate(writes))
+        self.assertTrue(all(n > 0 for n in writes))
+        self.assertEqual(ends[-1], max(frames))
+        splits = len(set(ends) - frames)
+        self.assertEqual(splits, evidence["split_points"])
+        self.assertEqual(splits, evidence["confirmed_reads"])
+        self.assertEqual(splits > 0, mode in ("prefix", "body", "tag", "mixed"))
+        batches = sum(
+            any(start < n < end for n in frames)
+            for start, end in zip([0] + ends[:-1], ends, strict=True)
+        )
+        self.assertEqual(batches, evidence["multi_frame_writes"])
+        self.assertEqual(batches > 0, to_adapter and mode in ("coalesced", "mixed"))
