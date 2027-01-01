@@ -1,0 +1,240 @@
+{
+  "utc": "2026-12-31T02:03:21.196674+00:00",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "c-libp2p": "32de3e6c8b77c7cd223b188f9fb75548a4b00d0e",
+    "zig-libp2p": "4a48f08432590e53b1e9f08736482fd95c20fb9f",
+    "dotnet-libp2p": "a695b9e0840ece17244608c2a6808cafa6127cb7",
+    "Noise.NET": "1.0.0",
+    "BouncyCastle.Cryptography": "2.7.0"
+  },
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "source_sha256": "18402ddad5ecd02041d89380906b718b36acf84679f23b51c77400b55eb911cb",
+  "source_utc": "2026-12-31T02:02:43.898726+00:00",
+  "ethlib_checks": [
+    "stepThree",
+    "staticBound",
+    "signatureVerified",
+    "peerIdDerived"
+  ],
+  "reference_peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+  "adapter_peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+  "alternate_expected_id": "16Uiu2HAmCCQRbp36trRMKRjqhRv1GAD7i1Epty3q2LiutAYCJ1oN",
+  "identity_fixtures": {
+    "c": {
+      "status": "unsupported"
+    },
+    "dotnet": {
+      "status": "unsupported"
+    },
+    "zig": {
+      "status": "unsupported"
+    },
+    "ethlib": {
+      "status": "pass",
+      "passed": 9,
+      "cases": {
+        "omitted-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        }
+      }
+    }
+  },
+  "live": {
+    "c": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "C authenticated an unexpected peer"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "C authenticated an unexpected peer"
+        }
+      }
+    },
+    "dotnet": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Libp2pException: Noise handshake identity does not match the expected remote peer ID."
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Libp2pException: Noise handshake identity does not match the expected remote peer ID."
+        }
+      }
+    },
+    "zig": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "zig-peer: PeerIdMismatch"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "zig-peer: PeerIdMismatch"
+        }
+      }
+    }
+  }
+}

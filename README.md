@@ -7,6 +7,9 @@ Each library initiates and responds to EthLib. Direct connections between librar
 All 19 implementations matched EthLib's transcript hash after each of the three Noise XX handshake messages in completed sessions.
 The [original](results/xx-all.json) and [patched](results/xx-fixed.json) runs recorded **[13,071 matches](#per-message-hashes)** across 4,357 completed sessions.
 
+All 19 integrations rejected a [different expected peer ID](#peer-authentication) in both roles.
+The library reported 17 rejections and the adapter reported 21.
+
 Kotlin completed [0/200](results/transport/kotlin-original.json) transport sessions before [Kotlin PR #13](https://github.com/erwin-kok/kotlin-libp2p/pull/13) and [200/200](results/transport/kotlin-fixed.json) with the fix.
 Combining the 15 unchanged builds with the signing fixes for C, .NET and Zig and the Kotlin reader fix gives **3,800/3,800** completed [transport sessions](TRANSPORT.md) across all 19 implementations.
 
@@ -45,6 +48,23 @@ An early rejection in message 2 can prevent delivery of the fixed payload in mes
 The original C build sent compact signatures. The original .NET and Zig builds sometimes sent signatures with high `s`.
 Only completed sessions count toward the hash comparisons.
 
+### Peer authentication
+
+The [authentication study](AUTHENTICATION.md) used fresh sessions separate from the transcript and transport runs.
+In all **4,007 completed sessions** across the original and patched runs, EthLib reached the final handshake step and recovered the same remote static key on replay.
+It verified the identity signature over the domain prefix and that static key, then derived the reported peer ID from the signing key.
+The [Lean proof](Authentication.lean) covers EthLib's checks on received messages. It does not establish which checks a library performs internally.
+
+| Build | Completed with the expected ID | Signatures rejected by EthLib | Different expected ID rejected |
+| --- | ---: | ---: | ---: |
+| [Original 19 builds](results/authentication/original.json) | [3,407/3,800](results/authentication/original-sessions.json) | 393 | 32/32 tested |
+| [Patched C, .NET and Zig](results/authentication/fixed.json) | [600/600](results/authentication/fixed-sessions.json) | 0 | 6/6 tested |
+
+For the [expected-ID test](AUTHENTICATION.md#expected-peer-id), the caller expected a third identity while both peers used their usual signing keys.
+In this study, the runner tested each role with a different expected ID only after all 100 matching-ID sessions passed.
+The signing fixes let C, .NET and Zig meet that requirement in both roles.
+Across the 38 tests, the library rejected the mismatch in 17 cases. In the other 21, the adapter compared the returned identity with the intended peer and rejected the connection.
+
 ### Transport results
 
 The [original transport runs](results/transport/original.json) used 100 sessions per role for each implementation.
@@ -72,8 +92,10 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 | Test | What it checks | Recorded result |
 | --- | --- | --- |
 | [Lean proof](#proof-boundary) | What successful completion guarantees about the remote identity | Lean checked the authentication theorem |
+| [Peer authentication](#peer-authentication) | Check four consequences of EthLib's theorem and identify who enforces the expected peer ID | All four held in 4,007/4,007 completed sessions. All 38 mismatches were rejected. |
+| [Identity fixtures](AUTHENTICATION.md#identity-fixtures) | Check signed public keys and peer IDs offline in Lean, Go and Rust | All 54 valid associations passed. All 54 alternate static keys and 54 alternate identity keys were rejected. |
 | [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | All 19 implementations passed all 12 sizes with the four fixes |
-| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py) and [transport](test_transport.py) | 45/45 passed |
+| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py), [authentication](test_authentication.py) and [transport](test_transport.py) | 52/52 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
 | [Authenticated XX vectors](#authenticated-xx-vectors) | Reproduce both endpoints' signed payloads, peer IDs, handshake bytes, hashes and transport ciphertexts | 27/27 replays passed across three backends |
 | [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each message | 13,071/13,071 matched across both transcript reports |
@@ -88,7 +110,7 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 <details>
 <summary>Previous nine reports with 3,985/4,440 successful sessions</summary>
 
-These totals exclude the transcript and transport studies above. They include both versions of Swift, .NET and Zig.
+These totals exclude the transcript, authentication and transport studies above. They include both versions of Swift, .NET and Zig.
 The earlier patched C run, same-library controls and direct peer tests are counted separately.
 
 The table shows passes over attempts for each role of the external library.
@@ -369,6 +391,7 @@ make test PEERS="go rust blood" REPEAT=100
 
 After `make build`, use `python3 run.py --vectors-only` for the fixed Go, Rust and EthLib comparisons.
 Use `make transport` for the Go and Rust [transport tests](TRANSPORT.md#reproduce-the-runs). After `make build-all`, use `python3 transport.py --all --repeat 100 --jobs 10 --report transport.json` for all 19 implementations.
+Run `python3 authentication.py --sessions report.json --report .cache/authentication.json` after a fresh live report to check the [identity fixtures and expected peer ID](AUTHENTICATION.md#reproduce).
 The default output is `report.json`. To keep separate reports after building, use `python3 run.py --peers dotnet zig python --repeat 100 --report other-peers.json`.
 The runner records failures, continues with the remaining peers and returns a nonzero exit status if any vector, control or session fails.
 The pinned C and legacy Swift builds consistently fail against EthLib. The default .NET and Zig revisions are the original builds and have mixed results.

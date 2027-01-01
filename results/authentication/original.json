@@ -1,0 +1,953 @@
+{
+  "utc": "2026-12-31T02:04:20.613772+00:00",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "go-libp2p": "v0.55.0",
+    "flynn/noise": "v1.1.0",
+    "libp2p-identity": "0.3.1",
+    "libp2p-noise": "0.47.0",
+    "prost": "0.14.6",
+    "snow": "0.10.3",
+    "c-libp2p": "c1584dce7807ab04ac796d2146e3c431b38c59da",
+    "nim-libp2p": "e2789e930055897d5e891d5e9ee8bc09c7ee9c65",
+    "jvm-libp2p": "1.4.2-RELEASE",
+    "noise-java": "22.1.0",
+    "org.signal.forks:noise-java": "0.1.1",
+    "snow (libp2p-rs)": "0.8.0",
+    "@chainsafe/libp2p-noise": "17.0.0",
+    "cpp-libp2p": "87ae3d8b36bd51b753bad52c2f621f8a8479155c",
+    "libp2p-elixir": "000c686d4c5654eb011449d7847bae331ceca697",
+    "needlefish": "24378a470697bc207ec3580a8be5c80a679f0fee",
+    "leanp2p": "f7ea7f1969a086f0ff0e77dc05e269d08cc42043",
+    "kotlin-libp2p": "137c7ca5e42bd8a0332a7d1de5980cf55c332d05",
+    "asm-libp2p": "a4d3ab8ef9fe5fac8f1a21897ca39cc17f1e576a",
+    "sidewinder": "af75be70b762a8e898c14e83619f55d9f6e4d547",
+    "libp2p-rs": "95263110f15cca1cd42c88a599b05f4eaf00c515",
+    "eth-cl-blood": "c0f3a42a1b82f51702302faf39c2d62ca20dd75e",
+    "py-libp2p": "f920d7f48398136f3a89adc95350ed2696a26e12",
+    "zig-libp2p": "c19d0c5a2e4f6636e029fa988d46fb39da75d67d",
+    "dotnet-libp2p": "072d4a95a82596cf90135009120ec8f231077b45",
+    "cryptography": "51.0.1",
+    "noiseprotocol": "0.3.1",
+    "Noise.NET": "1.0.0",
+    "BouncyCastle.Cryptography": "2.7.0",
+    "swift-libp2p-noise": "0d14e9605ae4a22abb1391b86c4e49489f9cce5e",
+    "swift-libp2p-core": "bc2e1ee1650f8f42faa91fcabfef819dd40ce0ec",
+    "swift-peer-id": "cf8b8c41a47ac59fb113c3482e0f7863d05e5e8f",
+    "swift-noise": "0.1.1",
+    "swift-libp2p-crypto (swift)": "0.3.0"
+  },
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "source_sha256": "85ccdada332f5af4c303bb6a8c8c9029360925a92d2a4f0062a7f1428b158723",
+  "source_utc": "2026-12-31T02:02:39.629388+00:00",
+  "ethlib_checks": [
+    "stepThree",
+    "staticBound",
+    "signatureVerified",
+    "peerIdDerived"
+  ],
+  "reference_peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+  "adapter_peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+  "alternate_expected_id": "16Uiu2HAmCCQRbp36trRMKRjqhRv1GAD7i1Epty3q2LiutAYCJ1oN",
+  "identity_fixtures": {
+    "c": {
+      "status": "unsupported"
+    },
+    "cpp": {
+      "status": "unsupported"
+    },
+    "elixir": {
+      "status": "unsupported"
+    },
+    "needlefish": {
+      "status": "unsupported"
+    },
+    "leanp2p": {
+      "status": "unsupported"
+    },
+    "kotlin": {
+      "status": "unsupported"
+    },
+    "asm-libp2p": {
+      "status": "unsupported"
+    },
+    "sidewinder": {
+      "status": "unsupported"
+    },
+    "blood": {
+      "status": "unsupported"
+    },
+    "libp2p-rs": {
+      "status": "unsupported"
+    },
+    "nim": {
+      "status": "unsupported"
+    },
+    "jvm": {
+      "status": "unsupported"
+    },
+    "js": {
+      "status": "unsupported"
+    },
+    "python": {
+      "status": "unsupported"
+    },
+    "zig": {
+      "status": "unsupported"
+    },
+    "dotnet": {
+      "status": "unsupported"
+    },
+    "swift": {
+      "status": "unsupported"
+    },
+    "ethlib": {
+      "status": "pass",
+      "passed": 9,
+      "cases": {
+        "omitted-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        }
+      }
+    },
+    "go": {
+      "status": "pass",
+      "passed": 9,
+      "cases": {
+        "omitted-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        }
+      }
+    },
+    "rust": {
+      "status": "pass",
+      "passed": 9,
+      "cases": {
+        "omitted-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "omitted-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "empty-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-omitted": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-empty": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        },
+        "yamux-yamux": {
+          "initiator": {
+            "peer_id": "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          },
+          "responder": {
+            "peer_id": "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt",
+            "signed_association": true,
+            "other_static": false,
+            "other_identity": false
+          }
+        }
+      }
+    }
+  },
+  "live": {
+    "go": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "handshake: peer id mismatch: expected <expected>, but remote key matches <remote>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "handshake: peer id mismatch: expected <expected>, but remote key matches <remote>"
+        }
+      }
+    },
+    "rust": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: \"expected peer <expected>, authenticated <remote>\""
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: \"expected peer <expected>, authenticated <remote>\""
+        }
+      }
+    },
+    "c": {
+      "initiator": {
+        "passed": 0,
+        "ethlib_identity_rejections": 100,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      },
+      "responder": {
+        "passed": 0,
+        "ethlib_identity_rejections": 100,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      }
+    },
+    "cpp": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "EXPECTED_PEER_MISMATCH"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "unexpected peer ID"
+        }
+      }
+    },
+    "elixir": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "** (RuntimeError) authenticated <remote>, expected <expected>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "** (RuntimeError) authenticated <remote>, expected <expected>"
+        }
+      }
+    },
+    "needlefish": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "error: PeerIdMismatch"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "error: PeerIdMismatch"
+        }
+      }
+    },
+    "leanp2p": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "uncaught exception: unexpected peer <remote>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "uncaught exception: unexpected peer <remote>"
+        }
+      }
+    },
+    "kotlin": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Exception in thread \"main\" PeerId mismatch: expected <expected>, but remote key matches <remote>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Exception in thread \"main\" PeerId mismatch: expected <expected>, but remote key matches <remote>"
+        }
+      }
+    },
+    "asm-libp2p": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "asm-libp2p: unexpected peer ID"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "asm-libp2p: unexpected peer ID"
+        }
+      }
+    },
+    "sidewinder": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: Custom { kind: Other, error: \"peer ID mismatch\" }"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: Custom { kind: Other, error: \"peer ID mismatch\" }"
+        }
+      }
+    },
+    "blood": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "EXPECTED_PEER_MISMATCH"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "unexpected authenticated peer"
+        }
+      }
+    },
+    "libp2p-rs": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: \"expected peer <expected>, authenticated <remote>\""
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Error: \"expected peer <expected>, authenticated <remote>\""
+        }
+      }
+    },
+    "nim": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Error: unhandled exception: Noise handshake, peer id don't match! <remote> != <expected> [NoiseHandshakeError]"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Error: unhandled exception: Noise handshake, peer id don't match! <remote> != <expected> [NoiseHandshakeError]"
+        }
+      }
+    },
+    "jvm": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "InvalidRemotePubKey at NoiseXXSecureChannel.kt:145"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Exception in thread \"main\" java.io.IOException: unexpected remote peer <remote>"
+        }
+      }
+    },
+    "js": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "UnexpectedPeerError: Payload identity key <remote> does not match expected remote identity key <expected>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "UnexpectedPeerError: Payload identity key <remote> does not match expected remote identity key <expected>"
+        }
+      }
+    },
+    "python": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "libp2p.security.noise.exceptions.PeerIDMismatchesPubkey: peer id does not correspond to the received pubkey: remote_peer=<expected>, remote_peer_id_from_pubkey=<remote>"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": false,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "ValueError: authenticated <remote>, expected <expected>"
+        }
+      }
+    },
+    "zig": {
+      "initiator": {
+        "passed": 55,
+        "ethlib_identity_rejections": 45,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      },
+      "responder": {
+        "passed": 59,
+        "ethlib_identity_rejections": 41,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      }
+    },
+    "dotnet": {
+      "initiator": {
+        "passed": 47,
+        "ethlib_identity_rejections": 53,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      },
+      "responder": {
+        "passed": 46,
+        "ethlib_identity_rejections": 54,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "blocked",
+          "reason": "matching-ID sessions did not all succeed"
+        }
+      }
+    },
+    "swift": {
+      "initiator": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "library",
+          "evidence": "Swift Noise: remotePeerMismatch"
+        }
+      },
+      "responder": {
+        "passed": 100,
+        "ethlib_identity_rejections": 0,
+        "errors": 0,
+        "expected_id_supplied": true,
+        "different_expected_id": {
+          "status": "rejected",
+          "by": "adapter",
+          "evidence": "Swift Noise: identityMismatch"
+        }
+      }
+    }
+  }
+}
