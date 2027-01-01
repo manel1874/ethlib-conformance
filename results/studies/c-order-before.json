@@ -1,0 +1,2987 @@
+{
+  "utc": "2027-01-01T16:19:33.383468+00:00",
+  "study": "order",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "c-libp2p": "32de3e6c8b77c7cd223b188f9fb75548a4b00d0e"
+  },
+  "peers": [
+    "c"
+  ],
+  "peer_ids": [
+    "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+    "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt"
+  ],
+  "completion_checks": [
+    "stepThree",
+    "staticBound",
+    "signatureVerified",
+    "peerIdDerived"
+  ],
+  "payload_sha256": {
+    "omitted-omitted/12": "72952fc67461aca681d23719007e0e1b051b44ecfd9963925605936fa93842a7",
+    "omitted-omitted/21": "35d91bb1446551617385fc4fc0eee622355ead808e71eed24c71d74e14b20a91",
+    "omitted-empty/12": "89ed08adc32a3a8ef4d034297b9590c83730a92c5b3ff09511de35bc60acfd05",
+    "omitted-empty/21": "c2c48a7e7ee9b0dde8ae55b0cbe420db58426c74ff732c8f88cf98a510776e78",
+    "omitted-yamux/12": "cf4865010283a747d2a7ca8c065f897b6d9a3dbe6daed570afb1286ae0124bd9",
+    "omitted-yamux/21": "673c370a7077e4d65073e217278a5ef8628c7df18be92c236462a87295a8136e",
+    "empty-omitted/124": "9d2e05a219ba0bbc3332dc0ae3abc02ae7689cb0efb08c7f624b7a87248f8fcf",
+    "empty-omitted/142": "ec28c6ed5b76cfac4858c24df1e164eaee55168bf35c5eb468bfbabb7d4c7460",
+    "empty-omitted/214": "35322c6639acbff68eb7d7a8aaea96ced9bbdaf6fde5bd0c451c378fca78f252",
+    "empty-omitted/241": "1db9e84c809eff6146184fd3d89da87a1cc1e656dd5794b57e42d91e72df2eea",
+    "empty-omitted/412": "2cdf2b1fc20e5e2114e6b2524906dd28bf9e9353806a1b09c03aefb02adb6b71",
+    "empty-omitted/421": "86fe43b8c25bcb2ba29be8bbbff8c8a1f86ca974c8e579c4e36d08a36a377ca1",
+    "empty-empty/124": "389553f1d892050463f63b83ff6056f18609f1a4d7c9ce289127ff9e6369b699",
+    "empty-empty/142": "7f3b80323e8bfe10ca88607de37840f953a547bfa104852225bc02ad0b99de06",
+    "empty-empty/214": "a4ca500487f207d22b33b2481499ca9abfe837ee400d360d3dcc95aef9345fbe",
+    "empty-empty/241": "0dd40da79589bad4518988459a2285c3ed0d97449a8b59291bb5d6c5afd7affc",
+    "empty-empty/412": "6d2365507366757f46d26c7e9f944a32b5ecc4d028e50f42f5b5a836dbe7a446",
+    "empty-empty/421": "6233e9cbb9095546af2c38a8a5b22b5b29a4a197ea9c71544df66225b15966a3",
+    "empty-yamux/124": "db577f3a5fa7d3b83bd1c40f22747f1e2876e705a3c64f9a28591b477fa99b4b",
+    "empty-yamux/142": "9ce84667ed06ad59fe86616104054d2e2cfe2c95d0a5b6c68d8a5fbaec6e6c86",
+    "empty-yamux/214": "80a0be2108c355d3e14228ca269aa5d9ae288447155f487c4d52d1d58f0af9bc",
+    "empty-yamux/241": "6ce41fe92855cc09b62eafdc1fba73e8c5f2058f5e0af9d630249b3c89b93fa2",
+    "empty-yamux/412": "0e0f2759a9540edbdef17df6fa7e64c50572d4a6b9ec138ad8053d2669ae9a8e",
+    "empty-yamux/421": "739e80b22110825ba0888691e8b56de9a58be457e51a622b33ee869800037a7a",
+    "yamux-omitted/124": "ea435ccead3cd46687ee1b41d2ff7c8e7015d81219ae581db793a257bc6c1f89",
+    "yamux-omitted/142": "1d46c705e2c70b83c076c4793306f3533fba9e73c603ee14e3069b285e9977b5",
+    "yamux-omitted/214": "b4a78a6fadc7243770c23830c0d11549bd7008eb7cc100f8c778103a1f6b0a54",
+    "yamux-omitted/241": "2f58253cfebc427c953808a1193a78adf1be0ee95d773429430062573714a33f",
+    "yamux-omitted/412": "885c336d29db382b45d79fc4b6faaa0c5478610c895e67b6e9c0f3cb22bd79b2",
+    "yamux-omitted/421": "1dd113b5adb8fa3d7063eb638ae65735387647bfcefc53761d477e5e91399ace",
+    "yamux-empty/124": "cd2ee72cfb847374e9004559821189f986de34a67aa49bfb1a1469f3fff5bf8b",
+    "yamux-empty/142": "7d2257a65051d95253e0f9193185053291e283f6b7027f6b8f083a85e6d05965",
+    "yamux-empty/214": "913213ac28002c45e932323059970bc4c8f7276605189a33b09b9f34c4190b4a",
+    "yamux-empty/241": "8d04e76c31195c4f3db4e21c924be3141bc6e8458cc6870827a66067a867ed36",
+    "yamux-empty/412": "48ec3433bef46909d2c354419bdec0652e324283cc016145c3ba31397980a80d",
+    "yamux-empty/421": "8a34793b5c32b27e90094d866aa765c7c5113f154927b647823337c4057f50b6",
+    "yamux-yamux/124": "f00707041f3156fa9d6b847493a1908fa3b39a3a0ac0cdf900420072412fb00f",
+    "yamux-yamux/142": "1d22b74907a011be5c69125d4bdb1924370593fec8ea1b9f760f7c9397d41ccb",
+    "yamux-yamux/214": "6d24069e8b9c16cc3e0cea41ebe08236a23faaa91a5f1226bec4c9e1d942c15b",
+    "yamux-yamux/241": "dd3ced2117f0b27403f933be3ee8c179ff807d1fb7994dd57b6ff7402466a1a3",
+    "yamux-yamux/412": "3e9a69b8d16d69116ee8c03f211207b324db50df6c1d4255b1ea32620fd32836",
+    "yamux-yamux/421": "b5ef31d45646e6cfe9ad1c672e2e2aa6be35095c0a05fb8d7361a039404f084e"
+  },
+  "echo_bytes": [
+    6,
+    256,
+    4096
+  ],
+  "schedule": [
+    "omitted-omitted/12",
+    "omitted-omitted/21",
+    "omitted-empty/12",
+    "omitted-empty/21",
+    "omitted-yamux/12",
+    "omitted-yamux/21",
+    "empty-omitted/124",
+    "empty-omitted/142",
+    "empty-omitted/214",
+    "empty-omitted/241",
+    "empty-omitted/412",
+    "empty-omitted/421",
+    "empty-empty/124",
+    "empty-empty/142",
+    "empty-empty/214",
+    "empty-empty/241",
+    "empty-empty/412",
+    "empty-empty/421",
+    "empty-yamux/124",
+    "empty-yamux/142",
+    "empty-yamux/214",
+    "empty-yamux/241",
+    "empty-yamux/412",
+    "empty-yamux/421",
+    "yamux-omitted/124",
+    "yamux-omitted/142",
+    "yamux-omitted/214",
+    "yamux-omitted/241",
+    "yamux-omitted/412",
+    "yamux-omitted/421",
+    "yamux-empty/124",
+    "yamux-empty/142",
+    "yamux-empty/214",
+    "yamux-empty/241",
+    "yamux-empty/412",
+    "yamux-empty/421",
+    "yamux-yamux/124",
+    "yamux-yamux/142",
+    "yamux-yamux/214",
+    "yamux-yamux/241",
+    "yamux-yamux/412",
+    "yamux-yamux/421",
+    "omitted-omitted/12",
+    "omitted-omitted/21",
+    "omitted-empty/12",
+    "omitted-empty/21",
+    "omitted-yamux/12",
+    "omitted-yamux/21",
+    "empty-omitted/124",
+    "empty-omitted/142",
+    "empty-omitted/214",
+    "empty-omitted/241",
+    "empty-omitted/412",
+    "empty-omitted/421",
+    "empty-empty/124",
+    "empty-empty/142",
+    "empty-empty/214",
+    "empty-empty/241",
+    "empty-empty/412",
+    "empty-empty/421",
+    "empty-yamux/124",
+    "empty-yamux/142",
+    "empty-yamux/214",
+    "empty-yamux/241",
+    "empty-yamux/412",
+    "empty-yamux/421",
+    "yamux-omitted/124",
+    "yamux-omitted/142",
+    "yamux-omitted/214",
+    "yamux-omitted/241",
+    "yamux-omitted/412",
+    "yamux-omitted/421",
+    "yamux-empty/124",
+    "yamux-empty/142",
+    "yamux-empty/214",
+    "yamux-empty/241",
+    "yamux-empty/412",
+    "yamux-empty/421",
+    "yamux-yamux/124",
+    "yamux-yamux/142",
+    "yamux-yamux/214",
+    "yamux-yamux/241",
+    "yamux-yamux/412",
+    "yamux-yamux/421",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+  ],
+  "sessions_per_role": 100,
+  "counts": {
+    "pass": 68,
+    "failed": 132
+  },
+  "checkpoints": 204,
+  "sessions": [
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 1,
+      "case": "omitted-omitted/12",
+      "status": "pass",
+      "hashes": [
+        "8955f13d9819f909f0fc9db8a3edbaeccafa3ab92bb82381163f00a6bf8843d8",
+        "fed918afc6dc7f248bd97bcdcddbc1921510a0c83e9046c08ba21edcb42a08ef",
+        "72b63fce5bb8c4803a4d0d16bf25c5bbc6d80f84ed9aecd6a374e972403452c7"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 1,
+      "case": "omitted-omitted/12",
+      "status": "pass",
+      "hashes": [
+        "f7f0a420f62c858a991c921c94867e56a0035fabe6242b920a9283dd67c400ae",
+        "398c1399a87517d41bcb506b27632759dd2c426b64d9731c3c65e67ed30309b6",
+        "d4f8a8a32e0cf9942ccedb00618c5ccfb65c7a374b1ac5cece29ad8791c5ffce"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 2,
+      "case": "omitted-omitted/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 2,
+      "case": "omitted-omitted/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 3,
+      "case": "omitted-empty/12",
+      "status": "pass",
+      "hashes": [
+        "116393a583ea6310b722653575c71104a8ce5fd44ace7704d32ce0377f1e1457",
+        "bca17b1ab422c70a2d50f29f34ad29baa351022576abb928043174f5ac0782e0",
+        "6fbed3669dd308463890cfa64b4153dda12db03f53c742fbb6dfd1ceb56dfa60"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 3,
+      "case": "omitted-empty/12",
+      "status": "pass",
+      "hashes": [
+        "ea417d2fa1f2bc38246fc23296e13ab7979d567d55d14cb6c8cb8c8ca94a86bc",
+        "b7d04c09d052d7040b1db0b7b5c7a44432b63117cdd46cf9fdd37af0cc58bf96",
+        "4e062a4d98112a5fa7b894758c5698673ac197352a7a07a8a64d7aa81610f003"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 4,
+      "case": "omitted-empty/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 4,
+      "case": "omitted-empty/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 5,
+      "case": "omitted-yamux/12",
+      "status": "pass",
+      "hashes": [
+        "57ede2f878b42be2e75d097d8384bc0e4af8267d6864e042fad49fe2f4ac786b",
+        "449e5c22ead4be817edc72a0d68e581fce80870d0cf6539f39c034688aeeba06",
+        "3a3336e4c9327fdae868c5917ca11cfd1472d3590f7803bf2527e9ef17c6d78c"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 5,
+      "case": "omitted-yamux/12",
+      "status": "pass",
+      "hashes": [
+        "eef827d811927a77da0a2d5c310f6eaafe39d4c29beaa43161c220a370d36afe",
+        "2db268d61eb3a950582713cee7db75130c430423ef3c695696c1402cee7b12df",
+        "08242586a677f9aea9d428b6d1860a35f10bc77252e09d484c45f12f74a5edd4"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 6,
+      "case": "omitted-yamux/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 6,
+      "case": "omitted-yamux/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 7,
+      "case": "empty-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "90c8b816de5a5f532db2420c000ef028ccb2ca0914b1c23a54a1652e232b5722",
+        "a128aa52aef7c2d6dd33bdfd2391e2626e2d5f11c5c3333dc3599966b3f71d48",
+        "aa9c01ec40e949d6714a774bcd6692100b581d6dcf6275d263d7e566f7aa0a31"
+      ],
+      "handshake_bytes": [
+        32,
+        210,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 7,
+      "case": "empty-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "4020cd4ba9cc124acce2a670565e269de60d40e056bc946d56a7903656a8d935",
+        "9163b9e879aa2b84b0098a07a8b4812704af95a3c9a698f5989d1ae4dcebd717",
+        "173b35120b70b4205076b936ecb006b576b16ff46462b7d421b0c3d55975e6b2"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 8,
+      "case": "empty-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 8,
+      "case": "empty-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 9,
+      "case": "empty-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 9,
+      "case": "empty-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 10,
+      "case": "empty-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 10,
+      "case": "empty-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 11,
+      "case": "empty-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 11,
+      "case": "empty-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 12,
+      "case": "empty-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 12,
+      "case": "empty-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 13,
+      "case": "empty-empty/124",
+      "status": "pass",
+      "hashes": [
+        "8327a839ed627e1ecb712bacd08a36ae5d1b9915875fc9473c7e10bbd4dfd52c",
+        "d020fb7bae38e7f9142236e36ec7705c640c2c8840048faf4f5a782ab15209bd",
+        "74eb72105d26f42586faba5597ec109f1843cf2e58252f0e46a1c20b01a8ff1a"
+      ],
+      "handshake_bytes": [
+        32,
+        210,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 13,
+      "case": "empty-empty/124",
+      "status": "pass",
+      "hashes": [
+        "f65fca198ad4c0d08a319a3f8bfc1f1022ecec1f83de4ccc9d34cdf175d05145",
+        "c729fbfce965814be6255440c5d768f9b1575d7984c05add8be15c4c4b791a92",
+        "843df4e70daef9b3f4b7d668c5ae1b351e90605384940f95de62f00e8477b3a8"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 14,
+      "case": "empty-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 14,
+      "case": "empty-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 15,
+      "case": "empty-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 15,
+      "case": "empty-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 16,
+      "case": "empty-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 16,
+      "case": "empty-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 17,
+      "case": "empty-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 17,
+      "case": "empty-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 18,
+      "case": "empty-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 18,
+      "case": "empty-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 19,
+      "case": "empty-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "574126e5625e8a4e0243de48a7d4385327a5e2264cadfc200bd270345cb3805f",
+        "1cc48b770614af02f422b9c9479eeca3363edc9466b4855fa4cf7e7475779a8f",
+        "7921c5041d2beb33dc5e76f61c1bf06801c4548b6af71a08f24511af5804051d"
+      ],
+      "handshake_bytes": [
+        32,
+        209,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 19,
+      "case": "empty-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "9096a8a6ad2844a6e68763088c4a838a4a6522ad02e52024741e0b884d14b618",
+        "ff8052b462109a023738ffc88b692aa3762e4d4b29af236c672baf0a2c810a80",
+        "5a696cb11c7bac63e297a06b942d2415044e96fb43ae1df414e4ae2f3b880135"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 20,
+      "case": "empty-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 20,
+      "case": "empty-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 21,
+      "case": "empty-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 21,
+      "case": "empty-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 22,
+      "case": "empty-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 22,
+      "case": "empty-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 23,
+      "case": "empty-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 23,
+      "case": "empty-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 24,
+      "case": "empty-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 24,
+      "case": "empty-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 25,
+      "case": "yamux-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "07664af481ce13627c3720c885ce253a1203370587058b9d6dc547a8a7d62008",
+        "cb0d419dfb403730ee846f890d79260a8c87d9570dfd9be99f43fdaca0b15257",
+        "632d55f3d0738182482fb7c44be4a57c5a24f54ff89d1c670784d0ba512af31a"
+      ],
+      "handshake_bytes": [
+        32,
+        223,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 25,
+      "case": "yamux-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "f7358fa7e3d04072c8250ba2f0bdcd2843b9450d0f12a66a90177cf94fa423a5",
+        "e33a4fe0e40f799041c0917c0f9af5a90e7bcb9b39fb458eb219b4870cd94cf7",
+        "e0f05571094b69108a5ffa33a3e79bf43b66180bab1a8c81e12232f910192c35"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 26,
+      "case": "yamux-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 26,
+      "case": "yamux-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 27,
+      "case": "yamux-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 27,
+      "case": "yamux-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 28,
+      "case": "yamux-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 28,
+      "case": "yamux-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 29,
+      "case": "yamux-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 29,
+      "case": "yamux-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 30,
+      "case": "yamux-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 30,
+      "case": "yamux-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 31,
+      "case": "yamux-empty/124",
+      "status": "pass",
+      "hashes": [
+        "0471f41f662d8d31131a8e2116ef678387f0af52f1f8de40e323a89b863dd418",
+        "dddf259cf9f9924b5d52a09e3d9d81301f9a8aa76bf78012a4f5a0bf9f84b5d8",
+        "023be8205767f3353b2b36c5d952ff7fa585f5f93e2b54f0886f3631050af40d"
+      ],
+      "handshake_bytes": [
+        32,
+        224,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 31,
+      "case": "yamux-empty/124",
+      "status": "pass",
+      "hashes": [
+        "b42a758b65caae6955145edaab60491f2986b13c19dc85e0e3b51b4d5b46193d",
+        "6c54cfb151057cd4832b4f93b02b9318676740c0cbf6440e0bd253108235565f",
+        "de07ce32b87433a209c64a263c6a58cbf95abf6d5a9b56e429721742253c75e0"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 32,
+      "case": "yamux-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 32,
+      "case": "yamux-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 33,
+      "case": "yamux-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 33,
+      "case": "yamux-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 34,
+      "case": "yamux-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 34,
+      "case": "yamux-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 35,
+      "case": "yamux-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 35,
+      "case": "yamux-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 36,
+      "case": "yamux-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 36,
+      "case": "yamux-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 37,
+      "case": "yamux-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "9061ce491fbaf1f7eac4214c4eda1f2850c8d25683633923bf104e8e2bb0fb8f",
+        "4a51392677d4a9b945341a709d1f7626321d4180feb0000a2d1bbf06f2b7a5d2",
+        "215194609e6b74a64b3fc25744cc203362316ffc9c19f6f586492ec7e6be7948"
+      ],
+      "handshake_bytes": [
+        32,
+        223,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 37,
+      "case": "yamux-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "0e67e8b372b8c1c07334db99c9b66a945b4ce5c29abaebe17237b5107bf7fd35",
+        "dbc5c28f62c914c2892eaba0f8c7691a18f6738cb6ddcc5e1bc25c2289ab02e0",
+        "5d84f32a9ca87bea66f33d0b7fe82305253b0eb852b8f902c24bfff7d38267d5"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 38,
+      "case": "yamux-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 38,
+      "case": "yamux-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 39,
+      "case": "yamux-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 39,
+      "case": "yamux-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 40,
+      "case": "yamux-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 40,
+      "case": "yamux-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 41,
+      "case": "yamux-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 41,
+      "case": "yamux-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 42,
+      "case": "yamux-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 42,
+      "case": "yamux-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 43,
+      "case": "omitted-omitted/12",
+      "status": "pass",
+      "hashes": [
+        "2f5b1a864ab6e377b70a640414f99efefd7837877e053a33c06b69536a30e6e1",
+        "7cc0adc804c6799e3619a9c2a0a0757c9f266f622b0fabdf8c30e832281b57ca",
+        "7bc77242996f111df02b739e386d808c2764afc5f5e87628a41104ed992d3924"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 43,
+      "case": "omitted-omitted/12",
+      "status": "pass",
+      "hashes": [
+        "9a041653abf9dada23a8426697f7ca5c7f63d7bab1f3f1fecbb92a822712bf8d",
+        "9a67aeb4a4355f89da8b9676d7ac89966c313669006613c437af35629f288d03",
+        "9c35454e600915a5e83e8a55b286120432bd35ac22f67ed26902ee2514c460f3"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 44,
+      "case": "omitted-omitted/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 44,
+      "case": "omitted-omitted/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 45,
+      "case": "omitted-empty/12",
+      "status": "pass",
+      "hashes": [
+        "3b9d343be9084d3b5d5d1c0e40723be8b9157be9338f437c51acbf5fec26df46",
+        "c86e22923acd44a355db564df34c9bc6ef6232a12ecdac62b1f30a9892b71258",
+        "b43a617a096168beb6ae74ecf0629a31a1d87240fa7b1b83b38b2f905c965384"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 45,
+      "case": "omitted-empty/12",
+      "status": "pass",
+      "hashes": [
+        "afae01a355138e6850d670541b61a745a9e96ba4759ee3052609232f3504c490",
+        "df4c7d452cba371afd7bb1c25dbc93bbf8cb9f9266c6d24859c6e6ff6d537ca8",
+        "1afd28f78179cb440f0228000c94d7306dbbd1df2670f8391e1f2b0d93b02516"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 46,
+      "case": "omitted-empty/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 46,
+      "case": "omitted-empty/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 47,
+      "case": "omitted-yamux/12",
+      "status": "pass",
+      "hashes": [
+        "b67ea03c04df906f231d3cd938078fb8beda76aadb31d90f299d911e8b60a782",
+        "ebdcee53a38d9a7d352643c161c0221e4919f9143703490eedb8602d77ac320d",
+        "d348f93b72f1bbd7f1abc4b73dba091b3f288148c9ebb8b77bbc39e7e7a3fed7"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 47,
+      "case": "omitted-yamux/12",
+      "status": "pass",
+      "hashes": [
+        "87e1c6c1eb541a81da916c53577d8b2339d90e7975202446b856849d7856adb0",
+        "b478134936b899ff6567a45e86392575d97e846d310ddc94234f7355583f0f1c",
+        "ee271a452fef107eca058e87d2a50122c56ebbba202aee3a48a81d08ffc6e87a"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 48,
+      "case": "omitted-yamux/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 48,
+      "case": "omitted-yamux/21",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 49,
+      "case": "empty-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "d997188cd11f002110640ef8c1345964fda29d61624bc33ef31f983c120a2700",
+        "3fc04fb2439d0a95f40267b82e1dc12a9634993b9d7a9fe9050e30feeb9a610a",
+        "167a55e15fecd485f70f488acd9dbc1569919d33b85baf0b1ae65440d65b08d5"
+      ],
+      "handshake_bytes": [
+        32,
+        210,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 49,
+      "case": "empty-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "92b390154a81e31095e57f42accd3547ffa23b89813dbef7ba0bf677a73472ea",
+        "68dcad2f80d5759ea51b5613092eb668bdb50ae2894c5a0492e030283510a45e",
+        "78f35d1b621113f5298e8a4a31cfbbff9981360171c223cea5abd33eaad917ea"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 50,
+      "case": "empty-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 50,
+      "case": "empty-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 51,
+      "case": "empty-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 51,
+      "case": "empty-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 52,
+      "case": "empty-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 52,
+      "case": "empty-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 53,
+      "case": "empty-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 53,
+      "case": "empty-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 54,
+      "case": "empty-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 54,
+      "case": "empty-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 55,
+      "case": "empty-empty/124",
+      "status": "pass",
+      "hashes": [
+        "9bfae88c0bded6c97e0f5a5efe605db6a282bf5c13cde243753d4efd268490ff",
+        "a9a091d6b8343a2628a9f6c56669fc1473c4f581102f07d5ea713377f66437dd",
+        "5d995c975ddc525d74aa5c1bd80fa466f1d18b51cc83942eed5da7398297c409"
+      ],
+      "handshake_bytes": [
+        32,
+        210,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 55,
+      "case": "empty-empty/124",
+      "status": "pass",
+      "hashes": [
+        "5e020b0c971ac94a3e9c5ab2b2f19ee658ba9d473f44419338dbe6cfdf543a5f",
+        "c1eba2c7fc32387360e0685faea80aa732b8a567799af2767b0b4d6221812170",
+        "621448f52da76017a1efd7720ff1a0dc47fbde44cdbf0148574fe509d031382d"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 56,
+      "case": "empty-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 56,
+      "case": "empty-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 57,
+      "case": "empty-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 57,
+      "case": "empty-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 58,
+      "case": "empty-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 58,
+      "case": "empty-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 59,
+      "case": "empty-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 59,
+      "case": "empty-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 60,
+      "case": "empty-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        210
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 60,
+      "case": "empty-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        178
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 61,
+      "case": "empty-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "35441987cad71f103ee76c36f7928d1c40ff5a532e7eb79601419094798454b2",
+        "6746cd823aaf656ddd733eeb093a9ba9761043f9a5d7ddbea83f5df47dd4a70f",
+        "b9ddf353913ad0145783e887ddea7bb641f5a455fde2476b52079fda54c14c84"
+      ],
+      "handshake_bytes": [
+        32,
+        209,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 61,
+      "case": "empty-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "6640ccfc7e12711deadba2ffb9f5836974a3475331ec6715d3791eb1e145e5cc",
+        "1e2882123116f6f2b15e960da4ee52fcf8edf0c1c13e303a2c12f0f62f947dc2",
+        "9ab1e694b53b1381a92b7c7bb1e5bd8233dc5a5f961aab3094198a0b16670faa"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 62,
+      "case": "empty-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 62,
+      "case": "empty-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 63,
+      "case": "empty-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 63,
+      "case": "empty-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 64,
+      "case": "empty-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 64,
+      "case": "empty-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 65,
+      "case": "empty-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 65,
+      "case": "empty-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        206,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 66,
+      "case": "empty-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        209
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 66,
+      "case": "empty-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        177
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 67,
+      "case": "yamux-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "f6599b4cb8f5c82a86258539c207806720187097ce6505199cd263dd05b94250",
+        "ded548e5ef191099878c52b172b1d469c3955e9250838a1398fe355ef6011129",
+        "87ff2dbcbfbf2699c950fa7760d71a92d615d4ed9e839cf74c69ca25a6080b9c"
+      ],
+      "handshake_bytes": [
+        32,
+        223,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 67,
+      "case": "yamux-omitted/124",
+      "status": "pass",
+      "hashes": [
+        "4f1d93337591ae237acfaed0f8ffc90e4c98eaa9dbab3e15b421829a82110bd9",
+        "e4bb6b933d21eca52181a8e36e7e2a50d1527ae7ddf3e921510ebbd940b1bcac",
+        "e0e2fdebcf6326bec03aed499712f166ddcba9cca8bb603779920f3913afabf8"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 68,
+      "case": "yamux-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 68,
+      "case": "yamux-omitted/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 69,
+      "case": "yamux-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 69,
+      "case": "yamux-omitted/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 70,
+      "case": "yamux-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 70,
+      "case": "yamux-omitted/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 71,
+      "case": "yamux-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 71,
+      "case": "yamux-omitted/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 72,
+      "case": "yamux-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 72,
+      "case": "yamux-omitted/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 73,
+      "case": "yamux-empty/124",
+      "status": "pass",
+      "hashes": [
+        "f5de36b607697ff1ea044cdde79dd0823a9a850e50da3fb11319bc5393cd485f",
+        "344667a4839f3c8c3cdf467811c8c7ffd2a4bb6e2f1c1360d14cf5ef4d4f326c",
+        "036203edfe023b72c4264ba1779b7f6b99d0239989dad7de3573270c85afb56b"
+      ],
+      "handshake_bytes": [
+        32,
+        224,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 73,
+      "case": "yamux-empty/124",
+      "status": "pass",
+      "hashes": [
+        "1696415b06ba6461ae5c569d20140a1a43f0222e46c1dd0796ff9be2c1a9d4c1",
+        "bc7b68fd603184fa72676d9a13cf2fcdc0f1bab8bf6ba93729c00e104d6eec3a",
+        "5f172b60ae786e521518dc80665c1ed766e83e0fa1e11660a1014d445e55c62d"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 74,
+      "case": "yamux-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 74,
+      "case": "yamux-empty/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 75,
+      "case": "yamux-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 75,
+      "case": "yamux-empty/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 76,
+      "case": "yamux-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 76,
+      "case": "yamux-empty/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 77,
+      "case": "yamux-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 77,
+      "case": "yamux-empty/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 78,
+      "case": "yamux-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        224
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 78,
+      "case": "yamux-empty/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        208,
+        192
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 79,
+      "case": "yamux-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "be9f0ad3aa811dbd8ce2775d6822ddc95affd7d6ed083f258e8cc911c274ee74",
+        "5c7fb41653235360d8e5c779fae9a3f294c3bcf865ae0f0318dfbafef4d61a67",
+        "ff7b6b0b8ddfe23390a781db1b3c516f395535af69e704367e8f451b20ac2b56"
+      ],
+      "handshake_bytes": [
+        32,
+        223,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 79,
+      "case": "yamux-yamux/124",
+      "status": "pass",
+      "hashes": [
+        "ef300d39d08985ce7271c1b97fc0ab219c0bff5a7bc0ec8fd900b6aad3007162",
+        "4c9d8ea0fbe43a1c02f45c7ce54e2c5dc6695b54009ac51bded5a24419cb5c38",
+        "c6b33a6cb65c84f9fdd72efc4fa224cc21554ecb4c71e4724feffc39272ea9d6"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 80,
+      "case": "yamux-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 80,
+      "case": "yamux-yamux/142",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 81,
+      "case": "yamux-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 81,
+      "case": "yamux-yamux/214",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 82,
+      "case": "yamux-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 82,
+      "case": "yamux-yamux/241",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 83,
+      "case": "yamux-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 83,
+      "case": "yamux-yamux/412",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 84,
+      "case": "yamux-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        223
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 84,
+      "case": "yamux-yamux/421",
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | c (1): C Noise handshake returned -2",
+      "handshake_bytes": [
+        32,
+        207,
+        191
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 85,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "7eed928ccddc7baf540249e08497f218a77d46b3b6ff98f12796e1e562166d85",
+        "0e41a632359f08b0a1aa45237e47fbd1fefac46b9ff74332bd43fa99443cefc4",
+        "e0486c1e7bbf4b42cca8f7fd1e061a7d8cf1abf72526ad8366d4b5cec778c570"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 85,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "b780e9df8cae242fef9661f36d995d3e717918b741b26f38f3e565b0672531eb",
+        "f9558d76de424d2afaa8a88b628a80006379983f76894d0c5aa25961b3974223",
+        "b513d8c48a63b2fbcabd25269b1617cdbab17472e2cd2312f50a8f3bcdd4ef60"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 86,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "1bf98a1d442766366b6d351e9bd25cd76f21d65356e4600031b7b8a13d3267b2",
+        "6ed54203fe4ba1020abb9122f171d57a4a6488d4b05758013789e097fb1fb614",
+        "85b250aee873e2e19273f0fcb3d7a2f82b23f3b16d786e7b71b348379f1f4cbb"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 86,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "3575822316a510debbbf714f06079767e5dae6b0a6f51e24c315992640a3f705",
+        "5dd79238c78b7949407384349f3e18adce876fa69292aa6ad69499fea9d584c6",
+        "2fa6f562a33a33f4760bcf29e0e7da90b6494425e8466f6b16e6580746def8cd"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 87,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "5c46083a52343eb48e471818b2fa67baf1a7e9b419eb2924c94d59f5a5a59e28",
+        "114e715a595528461128a92c86a34e28eeec280fe4fcc7dea13938e2408e1934",
+        "f8aeb7654d477314713b3cf5e924b06467c84ee0cd0ab1fe73889419df182d38"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 87,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "6c552e40221413227b955a29f42bc836002d5b5f6107beb3aa6d83513038cdd1",
+        "2305663d2312669426d8f32f1995f29c2021e0a3638f1613a0fe69e22c56a505",
+        "45ab3feffdff631330db821b3f0b4be02c35c1e6838fde50fb6b59587253a05b"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 88,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "992209dced5a85919666b3627c85fe2e4b9bfd0e5ce6722f084f251310c33243",
+        "51974f8be6dceecbb9a521e387cdf6049e95563cafd10d008e44d2fa0b689597",
+        "f7976badba13a2f9804d610b6710101687bc9cc82596e8fded097809a42ac0d2"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 88,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "bd60190c756ad54b6d0e35609d559bb44477ea2688d6d509c2867e212a89c983",
+        "0c1f0fa6907df7eba2ac3bd144d7d7ba97c82ff70cce55318de771122a4b58da",
+        "76ddd8fa3df8711201e5354d3e0ff1c5f401b7604b2c2d86d23120118b3d763e"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 89,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "287e602ea3c48ede3cc39a344574f9759dd05d67ac7c8fe640fba0e7532ad18a",
+        "68aeb2cdbe48c5453f1ec31fd9f69b55def5b5f365fa0974f505337285983b4a",
+        "88bff00d2f900eae2b2ab03f3edd55e5272d11fcaac0b9868d01a25593942f4a"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 89,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "91f13f09d884b44b1a60a1f26bb83d01b6309acb07c861c95f5b0fe878b29925",
+        "1c6cb5f39634ba3bc6ed5a536a3c20d7336903082a4569174fb4158805178a33",
+        "0168e4689c3c06574c7b6afffec242dd42c1a2a85343fe3304a09787ffd7b280"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 90,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "0067a725fcd5f69e6249125df48936b837b25f098d92dfb0c7db45e8ac7a2d16",
+        "d106af193fb65a2c8ac43e920eaa96e4f69d46863051fd910b667caec3ff3c47",
+        "3fad207b8ca3fbb8a88254508b52403faf7e0d3dec32a6f218a5cff8fbfd846f"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 90,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "b6ff7f9eff56ea9a69e7176cb12731e59dffa2c828e570aa89ceedb71acf9396",
+        "49db2e3a37f3a8f182a14a8168e6fc7ce7f0e679de5c84620a3abcd5e6bb01fa",
+        "da7fe4258341477c879167cbbfaccad96bf0ad11e05a7503f30d4301f5e53024"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 91,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "24c5d5a6c1a5c0d1fd0a5b609bebdfbbb59436f46914a84312e7260286353ec7",
+        "74dce97435c0df731f303779a19dea649de68b7eb2e3f936af650a27c669f269",
+        "19644cff101142859b6fdbd19bd4a8ab22c979150e4091229b1ad3d75d6b8d80"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 91,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "9463f877338c9b879cccfee523525de55409f6430019eae0a5bab5377b392fe4",
+        "6bf2116483d22aeac8c488d2dd08c0140b6705dcd28d7d0a4b91230119ac643f",
+        "aff85bf6c2a5f1d9dfca02f1a7dd38817753d267d5193976b3070fda8df421f7"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 92,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "1592dc88e94087d3f77e048defd647985c677603b3f328e1403ecec7a5cc77a5",
+        "b0e9d89dbfc56598d1515d4022ff54cefd0f708fa0a30b471c62e07792d3d279",
+        "4ed664c1610f19dab06502c300fdf5d2eced129316b50e956361116c121d4f07"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 92,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "12ac28686257a43aedef3a0a377292bca0e37f0343a4c86b03938c3ec82a88ed",
+        "4c8b44c65607332021c3b5d0113df4ddeef213f9769528ed3c06a565bc954a29",
+        "b9d47bb422bb027ec55b1fa9dec23c002958bd2c37ba7307e9d4913163b8389e"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 93,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "be7638494ce6afafea59acf942601819ff8c7654918606bfe6b112a5ed8bd239",
+        "0328178a7d4ec4483167b594c3bd7520f30c7a871fb08599c9f42a2e9499e4bc",
+        "527f0bc6d47176dc0958abe6f44307a05a9642fb41f90b9edd6927b29ceab8d8"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 93,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "fe6e699004a3af205fce8b97cb82a5d01dc42a07c701e5657a0b28df40ebd9c8",
+        "0b7d57206a3032bb4b436c1dd5c5759934d485f123d9863f645dd35fe5171c3d",
+        "10ca7a08c0e9732ae7f1ae797d27df017f4e49d62962ac25093821630510c313"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 94,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "d9d7e63720b51f62768d937f5a2edf6298c2d9c883dd553724fcbc3a5933b9ea",
+        "372c81a3421820e7767cb3c5cccae28e5d5bf670e6cf165bad93a3e6645dc048",
+        "be5d1df1f71d83fefad1375c26dac44e08c2550e2e7d61150fe9198fec58e9a0"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 94,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "4fe64a583f1d51d5405c5d3c4e4e660d38618c2799e6c56c60be4a38aaae6125",
+        "4869189b3806c0f2224f9e01c84ed4d26c410045d1b7388edc382e9d32e8a690",
+        "b7eddc24ad13529830de347bee4d4f7828a1d1db2e6dcb6dbef786dae03b092f"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 95,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "06afab91d1ac21c1c4c8f217fe7378aeb9a852a109f0f5a2c8c9c6da75006116",
+        "c577ac0da6593a8b0099f183b86de1a20f252e18906308e8ae870938319ca29b",
+        "9d9ec6797e4364d7bfacefb2bdc7cf3e12549025b83340aa83a2aa0f8d898285"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 95,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "63ea0c2b33b6a9796f4472391c7767d6cfaae07ed7e11840a0fedb0044000172",
+        "5d86979e1c7e7aeb8f0fa9261fd366e5e983da2c2274873132c08e2905be5865",
+        "b8c05d6707ac7a4e7d047f4225952b1034b2fdce71baf75421cd63c57e00a4b4"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 96,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "03b5e23666db33509c289941d9128948689d09c8847b2303c5c39f35864e9894",
+        "19cf3fd7b6907c21e0a3e81373c1bf3b635e3b12ddb40c11a976c138b562d9ef",
+        "6ed92cb7a4b6bec5d1b4634daa10a83830ced81a349bcdc3d59975ed63d322f3"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 96,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "cdc7151cb8a0e94221627739758aaed881e6812e2fe9a56f66233e8f51466bdc",
+        "7a069c834d60e4ba681ea6572e55ab74ded23ca26ea2a41da9b0e3dca4463379",
+        "d44a1945b18a73bde22be58b971a552afc8194c999de8d1632df377db1c653da"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 97,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "271e2fda60e988a9848f66dd45e3d3740651bd41cfbeefaaa34ddb475732c07b",
+        "48140c21ca5ac81be3b512683479c3c99b7e1dc9caa283ed7fd46b9789782a4b",
+        "9b2ab5f2b6479572034facfad4db33576411d8b1bf6288395c445ec4934f9ccf"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 97,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "d58e14a262ab8760f74b5c5ee7c6d755e5da7182f9a2cb112dda68d5077bc0ed",
+        "969aec421a2dcd44c1771f054ab30a96f86bc0c9321dd4fb41a373c335121c3c",
+        "6122a85df0f1616608c827c091c421997970840cf8a6c9496a35c369f94df374"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 98,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "7a3e0c58bc51c9ecbc0a35a27a8302a682485c627e4d7eb4686fa9f3912f60a4",
+        "9f8ed305ff0a34416cf8802e2040324691aad9d291fdaae17399d7c8f632137c",
+        "264b936a302bee75ed6864ac1d397af3aa994a5801864090d2d19af8c17e89e3"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 98,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "104daa8d06d3c33c1b2461540e4be26e6a995b7cdc810b2309cd6f8dc12b32d2",
+        "d154d3403330da9d10ec30f5b3aa118d6f0a7822b2e0be6ac6e6cbb70e36fae6",
+        "5790f268b28e44f2044071cf6689748729590fa8ba2920ac99a47f4542836844"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 99,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "765a84892b5ee195a29f031736a8602e4029b598872fc2db2d0ba383342cb38a",
+        "a88843436bbeb130e797cb9644e8a550b48ea31bb1c307db1e8baca61f26b79f",
+        "a707150492ddad28ab187fcf2ba2714fe613fad34c5777979a24dc16c3ced742"
+      ],
+      "handshake_bytes": [
+        32,
+        207,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 99,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "267266441b4970e435f8167ead900020f2a5960e93358ecbf0ef055f69663afd",
+        "de76994257209c0c5455d78232bf125ada2b9282609bce3330959e63217cf2be",
+        "940690b98cad20dacff1518bbe67565b2cbf43a4e55ca5b00a48053008e82174"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 100,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "f72ab01469d8a11cd561bc9d4a2d1c5634a3424c37f2ee90cf77e912d76b5724",
+        "a5982b34970fbffc32975dd4ec818f4483fd835be6d4d6b967228afc3147780d",
+        "2f42751d39a59b5807beaf6a30a416ae859f781dc5436ecf95de4495dbdf6d33"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        176
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 100,
+      "case": "fresh",
+      "status": "pass",
+      "hashes": [
+        "68269862d44a1376e7bb5b36177faad8ead6ad32b1e60c122f376d9b990246b1",
+        "46d2a127533e66d3f9a41bc89ed7090d88d257617baa3ef69da2aec796d69f37",
+        "3f49e9e17ac9d5c6e82f929283550628473832fb763ea882df6fe9843eb7efc3"
+      ],
+      "handshake_bytes": [
+        32,
+        208,
+        175
+      ]
+    }
+  ]
+}

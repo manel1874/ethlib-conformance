@@ -11,6 +11,9 @@ name = "Authentication"
 [[lean_lib]]
 name = "Transport"
 
+[[lean_lib]]
+name = "PayloadOrder"
+
 [[lean_exe]]
 name = "oracle"
 root = "Oracle"

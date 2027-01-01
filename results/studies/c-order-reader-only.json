@@ -1,0 +1,4680 @@
+{
+  "utc": "2027-01-01T16:20:41.694425+00:00",
+  "study": "order",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "c-libp2p": "8b015dbc9a0cca1aeb1071d578029d7004c28f42"
+  },
+  "peers": [
+    "c"
+  ],
+  "peer_ids": [
+    "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+    "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt"
+  ],
+  "completion_checks": [
+    "stepThree",
+    "staticBound",
+    "signatureVerified",
+    "peerIdDerived"
+  ],
+  "payload_sha256": {
+    "omitted-omitted/12": "72952fc67461aca681d23719007e0e1b051b44ecfd9963925605936fa93842a7",
+    "omitted-omitted/21": "35d91bb1446551617385fc4fc0eee622355ead808e71eed24c71d74e14b20a91",
+    "omitted-empty/12": "89ed08adc32a3a8ef4d034297b9590c83730a92c5b3ff09511de35bc60acfd05",
+    "omitted-empty/21": "c2c48a7e7ee9b0dde8ae55b0cbe420db58426c74ff732c8f88cf98a510776e78",
+    "omitted-yamux/12": "cf4865010283a747d2a7ca8c065f897b6d9a3dbe6daed570afb1286ae0124bd9",
+    "omitted-yamux/21": "673c370a7077e4d65073e217278a5ef8628c7df18be92c236462a87295a8136e",
+    "empty-omitted/124": "9d2e05a219ba0bbc3332dc0ae3abc02ae7689cb0efb08c7f624b7a87248f8fcf",
+    "empty-omitted/142": "ec28c6ed5b76cfac4858c24df1e164eaee55168bf35c5eb468bfbabb7d4c7460",
+    "empty-omitted/214": "35322c6639acbff68eb7d7a8aaea96ced9bbdaf6fde5bd0c451c378fca78f252",
+    "empty-omitted/241": "1db9e84c809eff6146184fd3d89da87a1cc1e656dd5794b57e42d91e72df2eea",
+    "empty-omitted/412": "2cdf2b1fc20e5e2114e6b2524906dd28bf9e9353806a1b09c03aefb02adb6b71",
+    "empty-omitted/421": "86fe43b8c25bcb2ba29be8bbbff8c8a1f86ca974c8e579c4e36d08a36a377ca1",
+    "empty-empty/124": "389553f1d892050463f63b83ff6056f18609f1a4d7c9ce289127ff9e6369b699",
+    "empty-empty/142": "7f3b80323e8bfe10ca88607de37840f953a547bfa104852225bc02ad0b99de06",
+    "empty-empty/214": "a4ca500487f207d22b33b2481499ca9abfe837ee400d360d3dcc95aef9345fbe",
+    "empty-empty/241": "0dd40da79589bad4518988459a2285c3ed0d97449a8b59291bb5d6c5afd7affc",
+    "empty-empty/412": "6d2365507366757f46d26c7e9f944a32b5ecc4d028e50f42f5b5a836dbe7a446",
+    "empty-empty/421": "6233e9cbb9095546af2c38a8a5b22b5b29a4a197ea9c71544df66225b15966a3",
+    "empty-yamux/124": "db577f3a5fa7d3b83bd1c40f22747f1e2876e705a3c64f9a28591b477fa99b4b",
+    "empty-yamux/142": "9ce84667ed06ad59fe86616104054d2e2cfe2c95d0a5b6c68d8a5fbaec6e6c86",
+    "empty-yamux/214": "80a0be2108c355d3e14228ca269aa5d9ae288447155f487c4d52d1d58f0af9bc",
+    "empty-yamux/241": "6ce41fe92855cc09b62eafdc1fba73e8c5f2058f5e0af9d630249b3c89b93fa2",
+    "empty-yamux/412": "0e0f2759a9540edbdef17df6fa7e64c50572d4a6b9ec138ad8053d2669ae9a8e",
+    "empty-yamux/421": "739e80b22110825ba0888691e8b56de9a58be457e51a622b33ee869800037a7a",
+    "yamux-omitted/124": "ea435ccead3cd46687ee1b41d2ff7c8e7015d81219ae581db793a257bc6c1f89",
+    "yamux-omitted/142": "1d46c705e2c70b83c076c4793306f3533fba9e73c603ee14e3069b285e9977b5",
+    "yamux-omitted/214": "b4a78a6fadc7243770c23830c0d11549bd7008eb7cc100f8c778103a1f6b0a54",
+    "yamux-omitted/241": "2f58253cfebc427c953808a1193a78adf1be0ee95d773429430062573714a33f",
+    "yamux-omitted/412": "885c336d29db382b45d79fc4b6faaa0c5478610c895e67b6e9c0f3cb22bd79b2",
+    "yamux-omitted/421": "1dd113b5adb8fa3d7063eb638ae65735387647bfcefc53761d477e5e91399ace",
+    "yamux-empty/124": "cd2ee72cfb847374e9004559821189f986de34a67aa49bfb1a1469f3fff5bf8b",
+    "yamux-empty/142": "7d2257a65051d95253e0f9193185053291e283f6b7027f6b8f083a85e6d05965",
+    "yamux-empty/214": "913213ac28002c45e932323059970bc4c8f7276605189a33b09b9f34c4190b4a",
+    "yamux-empty/241": "8d04e76c31195c4f3db4e21c924be3141bc6e8458cc6870827a66067a867ed36",
+    "yamux-empty/412": "48ec3433bef46909d2c354419bdec0652e324283cc016145c3ba31397980a80d",
+    "yamux-empty/421": "8a34793b5c32b27e90094d866aa765c7c5113f154927b647823337c4057f50b6",
+    "yamux-yamux/124": "f00707041f3156fa9d6b847493a1908fa3b39a3a0ac0cdf900420072412fb00f",
+    "yamux-yamux/142": "1d22b74907a011be5c69125d4bdb1924370593fec8ea1b9f760f7c9397d41ccb",
+    "yamux-yamux/214": "6d24069e8b9c16cc3e0cea41ebe08236a23faaa91a5f1226bec4c9e1d942c15b",
+    "yamux-yamux/241": "dd3ced2117f0b27403f933be3ee8c179ff807d1fb7994dd57b6ff7402466a1a3",
+    "yamux-yamux/412": "3e9a69b8d16d69116ee8c03f211207b324db50df6c1d4255b1ea32620fd32836",
+    "yamux-yamux/421": "b5ef31d45646e6cfe9ad1c672e2e2aa6be35095c0a05fb8d7361a039404f084e"
+  },
+  "echo_bytes": [
+    6,
+    256,
+    4096
+  ],
+  "schedule": [
+    "omitted-omitted/12",
+    "omitted-omitted/21",
+    "omitted-empty/12",
+    "omitted-empty/21",
+    "omitted-yamux/12",
+    "omitted-yamux/21",
+    "empty-omitted/124",
+    "empty-omitted/142",
+    "empty-omitted/214",
+    "empty-omitted/241",
+    "empty-omitted/412",
+    "empty-omitted/421",
+    "empty-empty/124",
+    "empty-empty/142",
+    "empty-empty/214",
+    "empty-empty/241",
+    "empty-empty/412",
+    "empty-empty/421",
+    "empty-yamux/124",
+    "empty-yamux/142",
+    "empty-yamux/214",
+    "empty-yamux/241",
+    "empty-yamux/412",
+    "empty-yamux/421",
+    "yamux-omitted/124",
+    "yamux-omitted/142",
+    "yamux-omitted/214",
+    "yamux-omitted/241",
+    "yamux-omitted/412",
+    "yamux-omitted/421",
+    "yamux-empty/124",
+    "yamux-empty/142",
+    "yamux-empty/214",
+    "yamux-empty/241",
+    "yamux-empty/412",
+    "yamux-empty/421",
+    "yamux-yamux/124",
+    "yamux-yamux/142",
+    "yamux-yamux/214",
+    "yamux-yamux/241",
+    "yamux-yamux/412",
+    "yamux-yamux/421",
+    "omitted-omitted/12",
+    "omitted-omitted/21",
+    "omitted-empty/12",
+    "omitted-empty/21",
+    "omitted-yamux/12",
+    "omitted-yamux/21",
+    "empty-omitted/124",
+    "empty-omitted/142",
+    "empty-omitted/214",
+    "empty-omitted/241",
+    "empty-omitted/412",
+    "empty-omitted/421",
+    "empty-empty/124",
+    "empty-empty/142",
+    "empty-empty/214",
+    "empty-empty/241",
+    "empty-empty/412",
+    "empty-empty/421",
+    "empty-yamux/124",
+    "empty-yamux/142",
+    "empty-yamux/214",
+    "empty-yamux/241",
+    "empty-yamux/412",
+    "empty-yamux/421",
+    "yamux-omitted/124",
+    "yamux-omitted/142",
+    "yamux-omitted/214",
+    "yamux-omitted/241",
+    "yamux-omitted/412",
+    "yamux-omitted/421",
+    "yamux-empty/124",
+    "yamux-empty/142",
+    "yamux-empty/214",
+    "yamux-empty/241",
+    "yamux-empty/412",
+    "yamux-empty/421",
+    "yamux-yamux/124",
+    "yamux-yamux/142",
+    "yamux-yamux/214",
+    "yamux-yamux/241",
+    "yamux-yamux/412",
+    "yamux-yamux/421",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+  ],
+  "sessions_per_role": 100,
+  "counts": {
+    "identity_rejected": 200
+  },
+  "checkpoints": 0,
+  "sessions": [
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 1,
+      "case": "omitted-omitted/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 1,
+      "case": "omitted-omitted/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 2,
+      "case": "omitted-omitted/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 2,
+      "case": "omitted-omitted/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 3,
+      "case": "omitted-empty/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 3,
+      "case": "omitted-empty/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 4,
+      "case": "omitted-empty/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 4,
+      "case": "omitted-empty/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 5,
+      "case": "omitted-yamux/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 5,
+      "case": "omitted-yamux/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 6,
+      "case": "omitted-yamux/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 6,
+      "case": "omitted-yamux/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 7,
+      "case": "empty-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 7,
+      "case": "empty-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 8,
+      "case": "empty-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 8,
+      "case": "empty-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 9,
+      "case": "empty-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 9,
+      "case": "empty-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 10,
+      "case": "empty-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 10,
+      "case": "empty-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 11,
+      "case": "empty-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 11,
+      "case": "empty-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 12,
+      "case": "empty-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 12,
+      "case": "empty-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 13,
+      "case": "empty-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 13,
+      "case": "empty-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 14,
+      "case": "empty-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 14,
+      "case": "empty-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 15,
+      "case": "empty-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 15,
+      "case": "empty-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 16,
+      "case": "empty-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 16,
+      "case": "empty-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 17,
+      "case": "empty-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 17,
+      "case": "empty-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 18,
+      "case": "empty-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 18,
+      "case": "empty-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 19,
+      "case": "empty-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 19,
+      "case": "empty-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 20,
+      "case": "empty-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 20,
+      "case": "empty-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 21,
+      "case": "empty-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 21,
+      "case": "empty-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 22,
+      "case": "empty-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 22,
+      "case": "empty-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 23,
+      "case": "empty-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 23,
+      "case": "empty-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 24,
+      "case": "empty-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 24,
+      "case": "empty-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 25,
+      "case": "yamux-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 25,
+      "case": "yamux-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 26,
+      "case": "yamux-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 26,
+      "case": "yamux-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 27,
+      "case": "yamux-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 27,
+      "case": "yamux-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 28,
+      "case": "yamux-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 28,
+      "case": "yamux-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 29,
+      "case": "yamux-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 29,
+      "case": "yamux-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 30,
+      "case": "yamux-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 30,
+      "case": "yamux-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 31,
+      "case": "yamux-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 31,
+      "case": "yamux-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 32,
+      "case": "yamux-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 32,
+      "case": "yamux-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 33,
+      "case": "yamux-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 33,
+      "case": "yamux-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 34,
+      "case": "yamux-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 34,
+      "case": "yamux-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 35,
+      "case": "yamux-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 35,
+      "case": "yamux-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 36,
+      "case": "yamux-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 36,
+      "case": "yamux-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 37,
+      "case": "yamux-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 37,
+      "case": "yamux-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 38,
+      "case": "yamux-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 38,
+      "case": "yamux-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 39,
+      "case": "yamux-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 39,
+      "case": "yamux-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 40,
+      "case": "yamux-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 40,
+      "case": "yamux-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 41,
+      "case": "yamux-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 41,
+      "case": "yamux-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 42,
+      "case": "yamux-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 42,
+      "case": "yamux-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 43,
+      "case": "omitted-omitted/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 43,
+      "case": "omitted-omitted/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 44,
+      "case": "omitted-omitted/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 44,
+      "case": "omitted-omitted/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 45,
+      "case": "omitted-empty/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 45,
+      "case": "omitted-empty/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 46,
+      "case": "omitted-empty/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 46,
+      "case": "omitted-empty/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 47,
+      "case": "omitted-yamux/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 47,
+      "case": "omitted-yamux/12",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 48,
+      "case": "omitted-yamux/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 48,
+      "case": "omitted-yamux/21",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 49,
+      "case": "empty-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 49,
+      "case": "empty-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 50,
+      "case": "empty-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 50,
+      "case": "empty-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 51,
+      "case": "empty-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 51,
+      "case": "empty-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 52,
+      "case": "empty-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 52,
+      "case": "empty-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 53,
+      "case": "empty-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 53,
+      "case": "empty-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 54,
+      "case": "empty-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 54,
+      "case": "empty-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 55,
+      "case": "empty-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 55,
+      "case": "empty-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 56,
+      "case": "empty-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 56,
+      "case": "empty-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 57,
+      "case": "empty-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 57,
+      "case": "empty-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 58,
+      "case": "empty-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 58,
+      "case": "empty-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 59,
+      "case": "empty-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 59,
+      "case": "empty-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 60,
+      "case": "empty-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        210,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 60,
+      "case": "empty-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 61,
+      "case": "empty-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 61,
+      "case": "empty-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 62,
+      "case": "empty-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 62,
+      "case": "empty-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 63,
+      "case": "empty-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 63,
+      "case": "empty-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 64,
+      "case": "empty-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 64,
+      "case": "empty-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 65,
+      "case": "empty-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 65,
+      "case": "empty-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 66,
+      "case": "empty-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        209,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 66,
+      "case": "empty-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 67,
+      "case": "yamux-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 67,
+      "case": "yamux-omitted/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 68,
+      "case": "yamux-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 68,
+      "case": "yamux-omitted/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 69,
+      "case": "yamux-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 69,
+      "case": "yamux-omitted/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 70,
+      "case": "yamux-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 70,
+      "case": "yamux-omitted/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 71,
+      "case": "yamux-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 71,
+      "case": "yamux-omitted/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 72,
+      "case": "yamux-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 72,
+      "case": "yamux-omitted/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 73,
+      "case": "yamux-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 73,
+      "case": "yamux-empty/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 74,
+      "case": "yamux-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 74,
+      "case": "yamux-empty/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 75,
+      "case": "yamux-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 75,
+      "case": "yamux-empty/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 76,
+      "case": "yamux-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 76,
+      "case": "yamux-empty/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 77,
+      "case": "yamux-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 77,
+      "case": "yamux-empty/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 78,
+      "case": "yamux-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        224,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 78,
+      "case": "yamux-empty/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 79,
+      "case": "yamux-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 79,
+      "case": "yamux-yamux/124",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 80,
+      "case": "yamux-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 80,
+      "case": "yamux-yamux/142",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 81,
+      "case": "yamux-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 81,
+      "case": "yamux-yamux/214",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 82,
+      "case": "yamux-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 82,
+      "case": "yamux-yamux/241",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 83,
+      "case": "yamux-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 83,
+      "case": "yamux-yamux/412",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 84,
+      "case": "yamux-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        223,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 84,
+      "case": "yamux-yamux/421",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 85,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 85,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 86,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 86,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 87,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 87,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 88,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 88,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 89,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 89,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 90,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 90,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 91,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 91,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 92,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 92,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 93,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 93,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 94,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 94,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 95,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 95,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 96,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 96,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 97,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 97,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 98,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        208,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 98,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 99,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 99,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "initiator",
+      "iteration": 100,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 3: EthLib.Networking.Noise.NoiseError.identity | c (1): C transport did not complete",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 3,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        207,
+        169
+      ]
+    },
+    {
+      "adapter": "c",
+      "role": "responder",
+      "iteration": 100,
+      "case": "fresh",
+      "status": "identity_rejected",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: read 2: EthLib.Networking.Noise.NoiseError.identity | c (1): C Noise handshake returned -2",
+      "identity": {
+        "canonical_der_scalars": false,
+        "compact_as_der_verified": true,
+        "ecdsa_verified": null,
+        "expected_identity_key": true,
+        "low_s": null,
+        "message": 2,
+        "signature_bytes": 64,
+        "strict_der_decoded": false
+      },
+      "handshake_bytes": [
+        32,
+        201
+      ]
+    }
+  ]
+}

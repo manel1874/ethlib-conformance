@@ -1,4 +1,4 @@
-import Transport
+import PayloadOrder
 
 #print axioms EthLib.Networking.Noise.complete_authenticates
 #print axioms Conformance.complete_observed
@@ -14,3 +14,7 @@ import Transport
 #print axioms Conformance.frame_roundtrip
 #print axioms Conformance.encrypt_keyed_step
 #print axioms Conformance.decrypt_keyed_step
+#print axioms Conformance.encode_payload_order
+#print axioms Conformance.decode_payload_order
+#print axioms Conformance.authenticate_payload_order
+#print axioms Conformance.remote_info_order

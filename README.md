@@ -4,6 +4,9 @@
 This repository tests **19 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
 
+In the [protobuf field-order study](#c-protobuf-field-order), C completed **68/200** sessions before [c-libp2p PR #36](https://github.com/Pier-Two/c-libp2p/pull/36) and **200/200** with the fix.
+The [rerun across all 19 implementations](results/studies/order-fixed.json) completed 3,800/3,800 sessions with **11,400 matching transcript hashes**.
+
 All 19 implementations matched EthLib's transcript hash after each of the three Noise XX handshake messages in completed sessions.
 The [original](results/xx-all.json) and [patched](results/xx-fixed.json) runs recorded **[13,071 matches](#per-message-hashes)** across 4,357 completed sessions.
 
@@ -95,7 +98,8 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 | [Peer authentication](#peer-authentication) | Check four consequences of EthLib's theorem and identify who enforces the expected peer ID | All four held in 4,007/4,007 completed sessions. All 38 mismatches were rejected. |
 | [Identity fixtures](AUTHENTICATION.md#identity-fixtures) | Check signed public keys and peer IDs offline in Lean, Go and Rust | All 54 valid associations passed. All 54 alternate static keys and 54 alternate identity keys were rejected. |
 | [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | All 19 implementations passed all 12 sizes with the four fixes |
-| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py), [authentication](test_authentication.py) and [transport](test_transport.py) | 52/52 passed |
+| [Protobuf field order](STUDIES.md#phase-6-field-order) | Authenticate equivalent signed payloads in both roles | [3,668/3,800 before](results/studies/order.json) and [3,800/3,800 after](results/studies/order-fixed.json) the C reader fix. |
+| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py), [authentication](test_authentication.py), [transport](test_transport.py) and [field order](test_studies.py) | 57/57 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
 | [Authenticated XX vectors](#authenticated-xx-vectors) | Reproduce both endpoints' signed payloads, peer IDs, handshake bytes, hashes and transport ciphertexts | 27/27 replays passed across three backends |
 | [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each message | 13,071/13,071 matched across both transcript reports |
@@ -110,7 +114,7 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 <details>
 <summary>Previous nine reports with 3,985/4,440 successful sessions</summary>
 
-These totals exclude the transcript, authentication and transport studies above. They include both versions of Swift, .NET and Zig.
+These totals exclude the separate studies above. They include both versions of Swift, .NET and Zig.
 The earlier patched C run, same-library controls and direct peer tests are counted separately.
 
 The table shows passes over attempts for each role of the external library.
@@ -168,6 +172,7 @@ The secp256k1 identities use public fixture scalars 1 for EthLib and 2 for the a
 | .NET | Normalize `s` in the shared secp256k1 identity signer before DER encoding | [NethermindEth/dotnet-libp2p#538](https://github.com/NethermindEth/dotnet-libp2p/pull/538) |
 | Zig | Reuse the TLS low-s signer for secp256k1 Noise payloads | [blockblaz/zig-libp2p#302](https://github.com/blockblaz/zig-libp2p/pull/302) |
 | Kotlin | Read the encrypted record length as an unsigned 16-bit integer and check it against the receive buffer | [erwin-kok/kotlin-libp2p#13](https://github.com/erwin-kok/kotlin-libp2p/pull/13) |
+| [C reader](#c-protobuf-field-order) | Accept the key, signature and optional extensions in any protobuf field order | [Pier-Two/c-libp2p#36](https://github.com/Pier-Two/c-libp2p/pull/36) |
 | libp2p specification | State the signing and verification requirements for low s separately | [Recommended clarification](direct/README.md#what-does-libp2p-require). No proposal submitted. |
 
 ### Kotlin transport lengths
@@ -187,6 +192,20 @@ It left the failed session unchanged.
 The [C regression test](https://github.com/manel1874/c-libp2p/commit/32de3e6c8b77c7cd223b188f9fb75548a4b00d0e) decrypts the responder's message 2 and passes the original `identity_sig` bytes directly to the DER parser.
 This catches the compact format even though the C receiver accepts both formats.
 The [patched run and reproduction steps](https://github.com/Pier-Two/c-libp2p/pull/35) cover 20 successful handshakes in each role.
+
+### C protobuf field order
+
+[Protobuf allows any field order](https://protobuf.dev/programming-guides/encoding/#field-order). The C reader expected the identity key first, the signature second and any extensions last. It rejected every other order in the study.
+[PR #36](https://github.com/Pier-Two/c-libp2p/pull/36) reads each field by its tag. Both builds below include the [DER sender fix](https://github.com/Pier-Two/c-libp2p/pull/35) to isolate the reader change.
+
+| C build | As initiator | As responder | Completed | Matching transcript hashes |
+| --- | ---: | ---: | ---: | ---: |
+| [Before the reader fix](results/studies/c-order-before.json) | 34/100 | 34/100 | 68/200 | 204/204 |
+| [After the reader fix](results/studies/c-order-after.json) | 100/100 | 100/100 | 200/200 | 600/600 |
+
+In each role, C went from 0/66 to 66/66 on reordered payloads. All 34 other sessions passed on both builds.
+The [reader-only control](results/studies/c-order-reader-only.json) completed 0/200 sessions because EthLib rejected the original sender's compact signatures.
+See the [test cases](STUDIES.md#c-reader-result) and [reproduction steps](STUDIES.md#reproduce-the-c-comparison).
 
 ### Swift identity signatures
 
@@ -315,6 +334,7 @@ Replaying the stored read yields the remote static key against which the identit
 It also proves the phase error and the identity error under their stated conditions.
 [Transport.lean](Transport.lean) links that identity to the expected peer and initial transport ciphers.
 It proves that valid frame lengths round-trip and that each successful keyed operation advances its nonce once.
+[PayloadOrder.lean](PayloadOrder.lean) proves that permuting the distinct known fields preserves decoding and authentication.
 [Check.lean](Check.lean) reports the axioms during `make test`. For the pinned build, Lean reported `propext`, `Classical.choice` and `Quot.sound`.
 
 The proof concerns the Lean definition. These tests cover the selected library APIs over local pipes.
