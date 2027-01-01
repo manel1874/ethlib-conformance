@@ -42,7 +42,7 @@ Byte equality here depends on the fixture's deterministic signatures and protobu
 
 ## Send signed payloads to live implementations
 
-The runner adds nine sessions per role with `--fixture-payloads`.
+The [all-library run](../results/xx-all.json) adds nine sessions per role with `--fixture-payloads`.
 Each uses the static key and exact signed payload from the fixture's `initiator` entry, which belongs to identity 1.
 The [signature input](https://github.com/ethereum/EthLib/blob/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782/EthLib/Networking/Noise/Identity.lean#L32-L34) depends on the Noise static public key and a fixed prefix, so EthLib can use the same signed payload in either role.
 The external implementation uses identity 2, its own Noise keys and its own extensions.
@@ -79,7 +79,7 @@ The [runner](../run.py) reconstructs the running hash from the three messages, o
 It follows [Noise revision 34, §§5.2, 5.3 and 7.5](https://noiseprotocol.org/noise.html) and includes the empty payload in message 1.
 For each fixed message it checks the saved hash, the independent wire calculation and both endpoint observations.
 For live sessions it requires all three native observations from every adapter and compares each against EthLib and the wire.
-The [transport report](../TRANSPORT.md) covers all 19 implementations.
+The [first checkpoint report](../results/xx-checkpoints.json) covered Go, Rust and Blood. The [full run](../results/xx-all.json) covers all 19 implementations.
 
 The `auth-vector` mode uses two-byte big-endian lengths for its input and output records.
 Each peer's three inputs are the static key, ephemeral key and a presence byte followed by the extension bytes.

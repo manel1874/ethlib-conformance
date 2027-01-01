@@ -19,7 +19,7 @@ make build PEERS=blood
 python3 run.py --peers blood --repeat 100 --report blood/build/report.json
 ```
 
-The [initial run](../results/blood.json) recorded final hashes. The [transport run](../results/transport/original.json) also recorded the first two hashes.
+The [initial run](../results/blood.json) recorded final hashes. The [checkpoint run](../results/xx-checkpoints.json) also recorded the first two hashes.
 Fresh Noise keys change the hashes in every session.
 
 ## What the adapter checks

@@ -7,12 +7,7 @@ from collections import Counter
 
 import run
 import transport
-
-SIGNING_FIXES = {
-    "c": "32de3e6c8b77c7cd223b188f9fb75548a4b00d0e",
-    "dotnet": "a695b9e0840ece17244608c2a6808cafa6127cb7",
-    "zig": "4a48f08432590e53b1e9f08736482fd95c20fb9f",
-}
+from test_all import FIXES as SIGNING_FIXES
 
 
 class Comparator(unittest.TestCase):

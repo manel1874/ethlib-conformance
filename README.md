@@ -4,12 +4,48 @@
 This repository tests **19 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
 
+All 19 implementations matched EthLib's transcript hash after each of the three Noise XX handshake messages in completed sessions.
+The [original](results/xx-all.json) and [patched](results/xx-fixed.json) runs recorded **[13,071 matches](#per-message-hashes)** across 4,357 completed sessions.
+
 Kotlin completed [0/200](results/transport/kotlin-original.json) transport sessions before [Kotlin PR #13](https://github.com/erwin-kok/kotlin-libp2p/pull/13) and [200/200](results/transport/kotlin-fixed.json) with the fix.
 Combining the 15 unchanged builds with the signing fixes for C, .NET and Zig and the Kotlin reader fix gives **3,800/3,800** completed [transport sessions](TRANSPORT.md) across all 19 implementations.
 
 [Tests](#tests) · [Results by implementation](#results-against-ethlib) · [Findings and submissions](#findings-and-submissions) · [Peer comparisons](#interoperability-between-libp2p-implementations) · [Run locally](#run-locally)
 
 ## Results against EthLib
+
+### Handshake transcripts
+
+Each library ran 100 fresh sessions per role, plus nine [signed payloads](vectors/README.md#send-signed-payloads-to-live-implementations) per role.
+The second test fixes EthLib's signed identity bytes and leaves the library's key generation and payload choices intact.
+Both tests use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782) and Swift crypto 0.3.0 for the Swift adapter.
+
+| Build | Fresh as initiator | Fresh as responder | Fresh total | Fixed payloads, both roles |
+| --- | ---: | ---: | ---: | ---: |
+| 16 other implementations | 1,600/1,600 | 1,600/1,600 | 3,200/3,200 | 288/288 |
+| [C](c/README.md) | 0/100 | 0/100 | 0/200 | 0/18 |
+| [.NET](dotnet/README.md) | 43/100 | 48/100 | 91/200 | 9/18 |
+| [Zig](zig/README.md) | 54/100 | 52/100 | 106/200 | 9/18 |
+| **[All original builds](results/xx-all.json)** | **1,697/1,900** | **1,700/1,900** | **3,397/3,800** | **306/342** |
+| [C with DER](https://github.com/manel1874/c-libp2p/commit/32de3e6c8b77c7cd223b188f9fb75548a4b00d0e) | 100/100 | 100/100 | 200/200 | 18/18 |
+| [.NET with low s](https://github.com/NethermindEth/dotnet-libp2p/pull/538) | 100/100 | 100/100 | 200/200 | 18/18 |
+| [Zig with low s](https://github.com/blockblaz/zig-libp2p/pull/302) | 100/100 | 100/100 | 200/200 | 18/18 |
+| [Three patched builds](results/xx-fixed.json) | 300/300 | 300/300 | 600/600 | 54/54 |
+| **Combined total with three fixes** | **1,900/1,900** | **1,900/1,900** | **3,800/3,800** | **342/342** |
+
+The combined total uses the 16 unchanged builds and replaces the original C, .NET and Zig results with their reruns.
+
+The 16 implementations that passed every attempt were [Go](go/build.py), [Rust](rust/build.py), [Nim](nim/README.md), [JVM](jvm/README.md),
+[JavaScript](js/README.md), [Python](python/README.md), [Swift](swift/README.md), [C++](cpp/README.md),
+[Elixir](elixir/README.md), [Needlefish](needlefish/README.md), [leanp2p](leanp2p/README.md), [Kotlin](kotlin/README.md),
+[asm-libp2p](asm-libp2p/README.md), [Sidewinder](sidewinder/README.md), [libp2p-rs](libp2p-rs/README.md) and [Blood](blood/README.md).
+
+The [report checks](test_all.py) account for every attempt. In all 403 fresh and 36 fixed-payload failures, EthLib rejected the external peer's signature.
+An early rejection in message 2 can prevent delivery of the fixed payload in message 3.
+The original C build sent compact signatures. The original .NET and Zig builds sometimes sent signatures with high `s`.
+Only completed sessions count toward the hash comparisons.
+
+### Transport results
 
 The [original transport runs](results/transport/original.json) used 100 sessions per role for each implementation.
 Each session used one connection for all 12 payload sizes.
@@ -37,29 +73,31 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 | --- | --- | --- |
 | [Lean proof](#proof-boundary) | What successful completion guarantees about the remote identity | Lean checked the authentication theorem |
 | [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | All 19 implementations passed all 12 sizes with the four fixes |
-| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py) and [transport](test_transport.py) | 41/41 passed |
+| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py) and [transport](test_transport.py) | 45/45 passed |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
 | [Authenticated XX vectors](#authenticated-xx-vectors) | Reproduce both endpoints' signed payloads, peer IDs, handshake bytes, hashes and transport ciphertexts | 27/27 replays passed across three backends |
-| [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each handshake message | Three matching checkpoints per completed transport session |
-| [C signature encoding](#c-signature-encoding) | Authenticate both roles before and after the DER fix | 0/200 transport sessions before, 200/200 after |
-| [.NET and Zig](#why-some-net-and-zig-sessions-failed) | Authenticate both roles before and after low-s signing | 202/400 transport sessions before, 400/400 after |
+| [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each message | 13,071/13,071 matched across both transcript reports |
+| [Same-library controls](#same-library-controls) | Two copies of one adapter authenticate different test identities | All 14 original and 3 patched controls passed |
+| [C signature encoding](#c-signature-encoding) | Authenticate both roles before and after the DER fix | 0/200 fresh sessions before, 200/200 after |
+| [.NET and Zig](#why-some-net-and-zig-sessions-failed) | Authenticate both roles before and after low-s signing | 197/400 fresh sessions before, 400/400 after |
 | [Earlier Swift comparison](#swift-identity-signatures) | Hold the Noise handler fixed and select the identity library | 0/200 with crypto 0.2.7, 200/200 with 0.3.0 |
 | [Earlier direct peer tests](#interoperability-between-libp2p-implementations) | Connect libraries directly and record which signatures other peers accept | 683/965 before, 965/965 after |
 
 ### Earlier results
 
 <details>
-<summary>Earlier handshake runs with the three default echo sizes</summary>
+<summary>Previous nine reports with 3,985/4,440 successful sessions</summary>
 
-These sessions used 6, 256 and 4,096 plaintext bytes. They did not cover the large transport records above.
+These totals exclude the transcript and transport studies above. They include both versions of Swift, .NET and Zig.
+The earlier patched C run, same-library controls and direct peer tests are counted separately.
 
 The table shows passes over attempts for each role of the external library.
-All eight reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
+All nine reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/commit/5217a8d6513cfa2f4da0a205bd1d4e9d68a01782).
 
 | Library and tested version | Initiator | Responder | Total |
 | --- | ---: | ---: | ---: |
-| [Go](go/main.go) · go-libp2p v0.55.0 | 120/120 | 120/120 | 240/240 |
-| [Rust](rust/src/main.rs) · libp2p-noise 0.47.0 | 120/120 | 120/120 | 240/240 |
+| [Go](go/main.go) · go-libp2p v0.55.0 | 220/220 | 220/220 | 440/440 |
+| [Rust](rust/src/main.rs) · libp2p-noise 0.47.0 | 220/220 | 220/220 | 440/440 |
 | [C](c/README.md) · `c1584dc` | 0/20 | 0/20 | 0/40 |
 | [Nim](nim/README.md) · `e2789e9` | 20/20 | 20/20 | 40/40 |
 | [JVM](jvm/README.md) · 1.4.2-RELEASE | 20/20 | 20/20 | 40/40 |
@@ -79,10 +117,11 @@ All eight reports use [EthLib at `5217a8d`](https://github.com/ethereum/EthLib/c
 | [asm-libp2p](asm-libp2p/README.md) · `a4d3ab8` | 100/100 | 100/100 | 200/200 |
 | [Sidewinder](sidewinder/README.md) · `af75be7` | 100/100 | 100/100 | 200/200 |
 | [libp2p-rs](libp2p-rs/README.md) · `9526311` | 100/100 | 100/100 | 200/200 |
-| [Blood](blood/README.md) · eth-cl-blood `c0f3a42` | 100/100 | 100/100 | 200/200 |
+| [Blood](blood/README.md) · eth-cl-blood `c0f3a42` | 200/200 | 200/200 | 400/400 |
 
 Go and Rust each have 100 attempts per role in the [Go and Rust report](results/pilot.json) and 20 per role in the [six-library report](results/extended.json).
-The three transcript reports cover [C++, Elixir, Needlefish and leanp2p](results/transcripts.json), [Kotlin, asm-libp2p, Sidewinder and libp2p-rs](results/kotlin-asm-sidewinder-rs.json) and [Blood](results/blood.json).
+The first three reports with native hashes cover [C++, Elixir, Needlefish and leanp2p](results/transcripts.json), [Kotlin, asm-libp2p, Sidewinder and libp2p-rs](results/kotlin-asm-sidewinder-rs.json) and [Blood](results/blood.json).
+The [checkpoint report](results/xx-checkpoints.json) adds 100 attempts per role for each of Go, Rust and Blood.
 The other reports cover [both Swift builds](results/swift.json), [the original .NET and Zig builds alongside Python](results/dotnet-zig-python.json) and [the patched .NET and Zig builds](results/low-s/ethlib.json).
 
 </details>
@@ -215,10 +254,19 @@ The report stores the matching EthLib and wire values as `ethlib_and_wire_hashes
 A missing observation or a difference at any step fails the session, even if the final values agree.
 Several adapters use build copies or local callbacks to read internal state. Their guides describe the observation points.
 
+| Successful sessions | Fresh checkpoints | Fixed-payload checkpoints |
+| --- | ---: | ---: |
+| [Original builds](results/xx-all.json) | 10,191/10,191 | 918/918 |
+| [Patched builds](results/xx-fixed.json) | 1,800/1,800 | 162/162 |
+
+The two reports contain 4,357 completed sessions, including the reruns of C, .NET and Zig.
+Each contributes three comparisons, for a total of 13,071. The [combined results](#handshake-transcripts) use one build per implementation.
+
 ### Live transcript hashes
 
 Each report also keeps the final hash in `adapter_handshake_hash` and `ethlib_and_wire_hash` for comparison with older runs.
 The final hash is the third checkpoint. Each session contributes three comparisons in total.
+The [earlier checkpoint run](results/xx-checkpoints.json) covered Go, Rust and Blood. Across the nine earlier reports, 2,400 sessions included a native final hash.
 
 ### Same-library controls
 
@@ -252,13 +300,13 @@ They do not prove equivalence of the external libraries or cover malformed input
 
 ## Run locally
 
-Clone the repository and inspect the direct results with Make and Python 3.11 or later. These commands need no compiled adapters.
+Check the archived results with Make and Python 3.11 or later. These commands need no compiled adapters.
 
 ```sh
 git clone https://github.com/manel1874/ethlib-conformance.git
 cd ethlib-conformance
 make direct-summary
-python3 -m unittest -v test_direct
+python3 -m unittest -q
 ```
 
 ### Build requirements
@@ -290,7 +338,7 @@ npm marks this package as superseded by `@libp2p/noise`.
 
 ### EthLib tests
 
-To run the default handshake and signed-payload tests across all libraries, install the toolchains above and run
+To reproduce the [all-library report](results/xx-all.json), install the toolchains above and run
 
 ```sh
 make build-all
@@ -356,11 +404,11 @@ make test PEERS="dotnet zig" REPEAT=100
 For the direct comparison, run `make build-direct` and `python3 direct.py` in the same checkout.
 Use `make direct-summary` in either checkout to compare the archived runs without rebuilding any peers.
 
-To test [all three signing fixes](results/transport/fixed.json), add the C fix in that separate checkout and run
+To reproduce the [three patched adapters](results/xx-fixed.json), add the C fix in that separate checkout and run
 
 ```sh
 git clone https://github.com/manel1874/c-libp2p.git c/upstream
 printf '%s\n' 32de3e6c8b77c7cd223b188f9fb75548a4b00d0e > c/revision
 make build PEERS="c dotnet zig"
-python3 transport.py --peers c dotnet zig --repeat 100 --jobs 3 --report fixed.json
+python3 run.py --peers c dotnet zig --repeat 100 --jobs 4 --fixture-payloads --report fixed.json
 ```

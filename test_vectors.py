@@ -106,3 +106,60 @@ class VectorStatus(unittest.IsolatedAsyncioTestCase):
             first = next(iter(report["authenticated_vectors"]["ethlib"].values()))
             self.assertEqual(first["status"], "failed")
             self.assertIn("message 2", first["error"])
+
+
+class RecordedCheckpoints(unittest.TestCase):
+    def setUp(self):
+        self.report = json.loads((run.ROOT / "results/xx-checkpoints.json").read_text())
+
+    def test_signed_replays(self):
+        fixtures = json.loads(run.AUTH_VECTORS.read_text())
+        self.assertEqual(self.report["versions"]["ethlib"], fixtures["ethlib"])
+        self.assertEqual(self.report["suite"], fixtures["suite"])
+        self.assertEqual(self.report["authenticated_vectors_passed"], 27)
+        self.assertEqual(self.report["authenticated_vectors_expected"], 27)
+        self.assertEqual(self.report["vectors_passed"], 3)
+        backends = self.report["authenticated_vectors"]
+        self.assertEqual(set(backends), {"ethlib", "flynn/noise", "snow"})
+        for backend, rows in backends.items():
+            self.assertEqual(self.report["vectors"][backend]["status"], "pass")
+            self.assertCountEqual(rows, [c["name"] for c in fixtures["cases"]])
+            for case in fixtures["cases"]:
+                row = rows[case["name"]]
+                self.assertEqual(row["status"], "pass")
+                self.assertEqual(
+                    row["handshake_hashes"], [m["hash"] for m in case["handshake"]]
+                )
+                self.assertEqual(
+                    row["authenticated"], {r: case[r]["peer_id"] for r in run.ROLES}
+                )
+
+    def test_live_checkpoints(self):
+        peers = ("go", "rust", "blood")
+        self.assertEqual(self.report["versions"], run.versions(peers))
+        self.assertEqual(self.report["sessions_expected"], 600)
+        self.assertEqual(self.report["sessions_passed"], 600)
+        control = self.report["blood_control"]
+        self.assertEqual(control["status"], "pass")
+        self.assertEqual(
+            control["initiator"]["handshake_hashes"],
+            control["responder"]["handshake_hashes"],
+        )
+        sessions = self.report["sessions"]
+        self.assertCountEqual(
+            [(s["adapter"], s["role"], s["iteration"]) for s in sessions],
+            list(itertools.product(peers, run.ROLES, range(1, 101))),
+        )
+        hashes = set()
+        for row in sessions:
+            self.assertEqual(row["status"], "pass")
+            self.assertEqual(row["echo_bytes"], [6, 256, 4096])
+            observed = row["adapter_handshake_hashes"]
+            self.assertEqual(len(observed), 3)
+            self.assertEqual(observed, row["ethlib_and_wire_hashes"])
+            self.assertEqual(observed[-1], row["ethlib_and_wire_hash"])
+            self.assertEqual(observed[-1], row["adapter_handshake_hash"])
+            for digest in observed:
+                self.assertRegex(digest, r"^[0-9a-f]{64}$")
+                hashes.add(digest)
+        self.assertEqual(len(hashes), 1800)
