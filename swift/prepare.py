@@ -1,6 +1,7 @@
 """Compile the same Swift Noise XX handlers with two versions of the signing library."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -33,6 +34,44 @@ def replace(package, old, new):
     manifest.write_text(text.replace(old, new))
 
 
+def observe(handler):
+    """Observe successful reads and writes in the build copy of the handler."""
+    text = handler.read_text()
+    field = "    private let handshakeState: Noise.HandshakeState"
+    if text.count(field) != 1:
+        raise ValueError("expected one Noise handshake state")
+    text = text.replace(
+        field,
+        field + "\n    let checkpoints = NIOLockedValueBox<[[UInt8]]>([])",
+    )
+    text, count = re.subn(
+        r"^( +)let .* = try!? self\.handshakeState\.(read|write)Message\(.*\)$",
+        r"\g<0>\n\1self.recordCheckpoint()",
+        text,
+        flags=re.MULTILINE,
+    )
+    if count != 6:
+        raise ValueError(f"expected three steps per role, found {count} in total")
+    handler.write_text(
+        text
+        + """
+extension InboundNoiseHandshakeHandler {
+    private func recordCheckpoint() {
+        checkpoints.withLockedValue { hashes in
+            // Only completed handshakes support channelBinding().
+            if hashes.count == 2 {
+                hashes.append(handshakeState.channelBinding())
+            } else if let hash = Mirror(reflecting: handshakeState)
+                .descendant("symmetricState", "h") as? [UInt8] {
+                hashes.append(hash)
+            }
+        }
+    }
+}
+"""
+    )
+
+
 def prepare(peer):
     variant, crypto = VARIANTS[peer]
     path = HERE / variant
@@ -62,6 +101,7 @@ def prepare(peer):
         "ChannelHandlers/DecryptionHandler.swift",
     ):
         shutil.copyfile(noise / filename, source / Path(filename).name)
+    observe(source / "HandshakeHandler.swift")
 
 
 if __name__ == "__main__":

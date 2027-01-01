@@ -1,0 +1,20 @@
+--- a/src/consensus/p2p/libp2p/noise.zig
++++ b/src/consensus/p2p/libp2p/noise.zig
+@@ -257,4 +257,5 @@
+     state: State = .idle,
+     symmetric: SymmetricState,
++    before_reply: [hash_length]u8 = @splat(0),
+     ephemeral: X25519.KeyPair,
+     static: X25519.KeyPair,
+@@ -355,4 +356,5 @@
+         var scratch: [handshake_message_length_max]u8 = undefined;
+         _ = try handshake.symmetric.decrypt_and_hash(body[key_length..], &scratch);
++        handshake.before_reply = handshake.symmetric.hash;
+
+         const out = output[prefix_length..];
+@@ -377,4 +379,5 @@
+         handshake.symmetric.mix_key(&ee);
+         try handshake.read_static_and_payload(body[key_length..]);
++        handshake.before_reply = handshake.symmetric.hash;
+
+         const out = output[prefix_length..];

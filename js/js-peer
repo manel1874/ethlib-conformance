@@ -31,9 +31,30 @@ class Pipes extends AbstractMessageStream {
   }
 }
 
-const [role, expected] = process.argv.slice(2)
-if (process.argv.length !== 4 || !['initiator', 'responder'].includes(role)) {
-  throw new Error('usage: js-peer <initiator|responder> <expected-remote-peer-id>')
+const [role, expected, mode, ...args] = process.argv.slice(2)
+if (!expected || !['initiator', 'responder'].includes(role) ||
+    (mode !== undefined && (mode !== '--transport' || args.length === 0))) {
+  throw new Error('usage: js-peer <initiator|responder> <expected-remote-peer-id> [--transport SIZE ...]')
+}
+const sizes = args.map(arg => {
+  const n = Number(arg)
+  if (!/^[0-9]+$/.test(arg) || n < 1 || n > 131039) {
+    throw new Error('expected a size from 1 to 131039')
+  }
+  return n
+})
+
+function * messages () {
+  if (sizes.length === 0) {
+    yield Buffer.from('ethlib')
+    yield Buffer.from(Array.from({ length: 256 }, (_, i) => i))
+    yield Buffer.from('noise-xx'.repeat(512))
+  }
+  for (const n of sizes) {
+    const data = Buffer.alloc(n)
+    for (let i = 0; i < n; i++) data[i] = (i + n) % 251
+    yield data
+  }
 }
 
 // This public fixture fixes only the signing identity. Noise chooses fresh keys.
@@ -51,28 +72,48 @@ const wire = new Pipes({
   direction: role === 'initiator' ? 'outbound' : 'inbound'
 })
 
+// The pinned package keeps the XX state internal. Observe the three synchronous
+// calls in this single-session process, after the library has mixed the payload.
+const protocol = new URL('./protocol.js', import.meta.resolve('@chainsafe/libp2p-noise'))
+const { XXHandshakeState } = await import(protocol)
+const steps = role === 'initiator'
+  ? ['writeMessageA', 'readMessageB', 'writeMessageC']
+  : ['readMessageA', 'writeMessageB', 'readMessageC']
+const hashes = []
+for (const name of steps) {
+  const step = XXHandshakeState.prototype[name]
+  XXHandshakeState.prototype[name] = function (...args) {
+    const result = step.apply(this, args)
+    hashes.push(Buffer.from(this.ss.h).toString('hex'))
+    return result
+  }
+}
+
 try {
   const { connection, remotePeer } = role === 'initiator'
     ? await channel.secureOutbound(wire, options)
     : await channel.secureInbound(wire, options)
+  if (hashes.length !== 3) {
+    throw new Error('expected three Noise handshake hashes')
+  }
   if (!remotePeer.equals(options.remotePeer)) {
     throw new Error(`authenticated ${remotePeer}, expected ${expected}`)
   }
 
   const stream = byteStream(connection)
-  const rounds = [
-    Buffer.from('ethlib'),
-    Buffer.from(Array.from({ length: 256 }, (_, i) => i)),
-    Buffer.from('noise-xx'.repeat(512))
-  ]
-  for (const [i, want] of rounds.entries()) {
+  for (const want of messages()) {
     const got = await stream.read({ bytes: want.length })
     if (!want.equals(got.subarray())) {
-      throw new Error(`round ${i + 1} plaintext mismatch`)
+      throw new Error(`plaintext differs for ${want.length} bytes`)
     }
     await stream.write(got)
   }
-  console.error(JSON.stringify({ local_peer: peerId.toString(), remote_peer: remotePeer.toString() }))
+  console.error(JSON.stringify({
+    local_peer: peerId.toString(),
+    remote_peer: remotePeer.toString(),
+    handshake_hash: hashes[2],
+    handshake_hashes: hashes
+  }))
 } finally {
   await wire.close()
 }

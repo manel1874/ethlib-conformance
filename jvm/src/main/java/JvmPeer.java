@@ -10,9 +10,19 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import java.io.EOFException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HexFormat;
+import java.util.List;
 
 public final class JvmPeer {
+    // One session per process. Copy the running hash before noise-java updates it.
+    private static final List<String> hashes = new ArrayList<>();
+
+    public static void recordHash(byte[] digest) {
+        hashes.add(HexFormat.of().formatHex(digest));
+    }
+
     // The library supplies the framing, handshake and transport codecs.
     private final EmbeddedChannel wire = new EmbeddedChannel();
 
@@ -66,7 +76,7 @@ public final class JvmPeer {
         flush();
     }
 
-    private SecureChannel.Session exchange(boolean initiator, PeerId expected) throws IOException {
+    private SecureChannel.Session exchange(boolean initiator, PeerId expected, int[] sizes) throws IOException {
         // Only this test identity is fixed. Each JVM generates fresh Noise keys.
         byte[] secret = new byte[32];
         secret[31] = 2;
@@ -85,6 +95,16 @@ public final class JvmPeer {
         if (!expected.equals(session.getRemoteId())) {
             throw new IOException("unexpected remote peer " + session.getRemoteId());
         }
+        if (sizes.length != 0) {
+            for (int n : sizes) {
+                byte[] plain = new byte[n];
+                for (int i = 0; i < n; i++) {
+                    plain[i] = (byte) ((i + n) % 251);
+                }
+                echo(plain);
+            }
+            return session;
+        }
         byte[] octets = new byte[256];
         for (int i = 0; i < octets.length; i++) {
             octets[i] = (byte) i;
@@ -96,14 +116,28 @@ public final class JvmPeer {
     }
 
     public static void main(String[] args) throws IOException {
-        if (args.length != 2 || !(args[0].equals("initiator") || args[0].equals("responder"))) {
-            throw new IllegalArgumentException("usage: jvm-peer <initiator|responder> <remote-peer-id>");
+        boolean transport = args.length >= 4 && args[2].equals("--transport");
+        if ((args.length != 2 && !transport) || !(args[0].equals("initiator") || args[0].equals("responder"))) {
+            throw new IllegalArgumentException("usage: jvm-peer <initiator|responder> <remote-peer-id> [--transport SIZE ...]");
+        }
+        int[] sizes = new int[transport ? args.length - 3 : 0];
+        for (int i = 0; i < sizes.length; i++) {
+            String arg = args[i + 3];
+            sizes[i] = Integer.parseInt(arg);
+            if (!arg.matches("[0-9]+") || sizes[i] < 1 || sizes[i] > 131039) {
+                throw new IllegalArgumentException("expected a size from 1 to 131039");
+            }
         }
         var peer = new JvmPeer();
         try {
-            var session = peer.exchange(args[0].equals("initiator"), PeerId.fromBase58(args[1]));
-            System.err.printf("{\"local_peer\":\"%s\",\"remote_peer\":\"%s\"}%n",
-                session.getLocalId().toBase58(), session.getRemoteId().toBase58());
+            var session = peer.exchange(args[0].equals("initiator"), PeerId.fromBase58(args[1]), sizes);
+            if (hashes.size() != 3) {
+                throw new IOException("expected three Noise handshake hashes");
+            }
+            System.err.printf("{\"local_peer\":\"%s\",\"remote_peer\":\"%s\","
+                + "\"handshake_hash\":\"%s\",\"handshake_hashes\":[\"%s\"]}%n",
+                session.getLocalId().toBase58(), session.getRemoteId().toBase58(),
+                hashes.get(2), String.join("\",\"", hashes));
         } finally {
             peer.wire.finishAndReleaseAll();
         }

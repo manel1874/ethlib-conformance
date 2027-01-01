@@ -16,6 +16,9 @@ export CARGO_TARGET_DIR="$SW_RUSTC_DIR/target" CARGO_NET_OFFLINE=true
 export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
 python3 -IB upstream/tools/rustc_check.py noise
 
+# Preserve the hash at the read/write boundary inside receive().
+patch -p1 -d "$SW_RUSTC_DIR" < checkpoints.patch
+
 # The upstream tool rewrites this generated manifest on every run.
 cat >> "$SW_RUSTC_DIR/noise/Cargo.toml" <<'TOML'
 

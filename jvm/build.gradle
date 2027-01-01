@@ -1,3 +1,13 @@
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.tree.*
+import static org.objectweb.asm.Opcodes.*
+
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath 'org.ow2.asm:asm-tree:9.7.1' }
+}
+
 plugins {
     id 'application'
 }
@@ -33,3 +43,41 @@ application {
 dependencyLocking {
     lockAllConfigurations()
 }
+
+// Netty may read one XX message and write another in the same callback.
+// In the adapter jar only, snapshot symmetric.getHandshakeHash() immediately
+// before noise-java returns successfully from each readMessage/writeMessage.
+def observed = tasks.register('observeHandshake') {
+    def noise = configurations.runtimeClasspath.filter { it.name.startsWith('noise-java-') }
+    def output = layout.buildDirectory.dir('observed')
+    inputs.files(noise)
+    outputs.dir(output)
+    doLast {
+        def prefix = 'com/southernstorm/noise/protocol/'
+        def symmetric = prefix + 'SymmetricState'
+        def path = prefix + 'HandshakeState.class'
+        def original = zipTree(noise.singleFile).matching { include path }.singleFile
+        def state = new ClassNode()
+        new ClassReader(original.bytes).accept(state, 0)
+        ['writeMessage', 'readMessage'].each { name ->
+            def methods = state.methods.findAll { it.name == name }
+            assert methods.size() == 1
+            def code = methods.first().instructions
+            def exits = code.toArray().findAll { it.opcode == IRETURN }
+            assert exits.size() == 1
+            def observation = new InsnList()
+            observation.add(new VarInsnNode(ALOAD, 0))
+            observation.add(new FieldInsnNode(GETFIELD, state.name, 'symmetric', "L$symmetric;"))
+            observation.add(new MethodInsnNode(INVOKEVIRTUAL, symmetric, 'getHandshakeHash', '()[B'))
+            observation.add(new MethodInsnNode(INVOKESTATIC, 'JvmPeer', 'recordHash', '([B)V'))
+            code.insertBefore(exits.first(), observation)
+        }
+        def writer = new ClassWriter(ClassWriter.COMPUTE_MAXS)
+        state.accept(writer)
+        def copy = output.get().file(path).asFile
+        copy.parentFile.mkdirs()
+        copy.bytes = writer.toByteArray()
+    }
+}
+
+tasks.named('jar') { from observed }

@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-31T02:23:54.436098+00:00",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "org.signal.forks:noise-java": "0.1.1",
+    "kotlin-libp2p": "137c7ca5e42bd8a0332a7d1de5980cf55c332d05"
+  },
+  "peers": [
+    "kotlin"
+  ],
+  "adapter_splits_writes": [],
+  "reference_frame_checks": "pass",
+  "peer_ids": [
+    "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+    "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt"
+  ],
+  "sizes": [
+    32751
+  ],
+  "ethlib_plaintext_limit": 65519,
+  "repeat_per_role": 1,
+  "counts": {
+    "pass": 2
+  },
+  "traces": [
+    {
+      "sent": [
+        32767
+      ],
+      "received": [
+        8208,
+        8208,
+        8208,
+        8191
+      ],
+      "send_nonces": [
+        1
+      ],
+      "receive_nonces": [
+        4
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 1,
+      "status": "pass",
+      "hashes": [
+        "9d8bc4ab8ad9a297b3c9fbc2353152501f56b429896471b36362c13808eec79e",
+        "a6951ba5f2ae96cc3efd629d901b9c06f33d52bd779888def7a3c89859de0ed0",
+        "edfffdf9f6a1063491b5fc15fe107dc4a8658a767e5867f3dd3643609537bcbb"
+      ],
+      "trace": 0
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 1,
+      "status": "pass",
+      "hashes": [
+        "38e2d771020a44c2d9b0083b2c167bb24ce08a593ad665d481e967eb32ffbe63",
+        "221d49754d31e60586ff50337c378dce0d5f9b59afa5873e8711abc1117cdcca",
+        "8b09c261dfa37e018d054b81f448c2e72ad328a1b894c0df26b2bb7eea511f4e"
+      ],
+      "trace": 0
+    }
+  ]
+}

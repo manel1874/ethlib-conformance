@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-31T02:23:55.960741+00:00",
+  "suite": "Noise_XX_25519_ChaChaPoly_SHA256",
+  "versions": {
+    "ethlib": "5217a8d6513cfa2f4da0a205bd1d4e9d68a01782",
+    "org.signal.forks:noise-java": "0.1.1",
+    "kotlin-libp2p": "137c7ca5e42bd8a0332a7d1de5980cf55c332d05"
+  },
+  "peers": [
+    "kotlin"
+  ],
+  "adapter_splits_writes": [],
+  "reference_frame_checks": "pass",
+  "peer_ids": [
+    "16Uiu2HAm3cuhhRL2msUuLF62KRSfneFDx94RsuouyW25Ho42cFMq",
+    "16Uiu2HAm8kegYGp6XeybmZAuNcnLosyjsRwZ44yLgfEuqLqYL9zt"
+  ],
+  "sizes": [
+    65519
+  ],
+  "ethlib_plaintext_limit": 65519,
+  "repeat_per_role": 1,
+  "counts": {
+    "failed": 2
+  },
+  "traces": [],
+  "sessions": [
+    {
+      "adapter": "kotlin",
+      "role": "initiator",
+      "iteration": 1,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          65535
+        ],
+        "received": []
+      }
+    },
+    {
+      "adapter": "kotlin",
+      "role": "responder",
+      "iteration": 1,
+      "status": "failed",
+      "error": "ExchangeFailure: EthLib (1): uncaught exception: unexpected EOF in frame | kotlin (1): Exception in thread \"main\" io.ktor.utils.io.ClosedByteChannelException | Caused by: java.lang.IllegalArgumentException",
+      "partial_trace": {
+        "sent": [
+          65535
+        ],
+        "received": []
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ dependencies {
 
 // Compile only the parts of libp2p-core used by the Noise transport.
 def sources = tasks.register('noiseSources', Sync) {
+    inputs.file('build.gradle')
     into layout.buildDirectory.dir('noiseSources')
     from('upstream/libp2p-core/src/main/kotlin') {
         include '**/base/AwaitableClosable.kt', '**/host/*Identity.kt', '**/host/PeerId.kt'
@@ -29,9 +30,12 @@ def sources = tasks.register('noiseSources', Sync) {
     }
     from('upstream/libp2p-security-noise/src/main/kotlin') {
         exclude '**/Noise.kt' // Host configuration DSL
-        // The public transport discards this hash. Observe it once after split.
+        // Snapshot the native state once per successful read or write.
         filesMatching('**/NoiseHandshaker.kt') {
             filter { line ->
+                if (line.contains('handshakeState.readMessage(') || line.contains('handshakeState.writeMessage(')) {
+                    return line + '\n            Transcript.record(handshakeState)'
+                }
                 line == '        val cipherStatePair = handshakeState.split()' ?
                     line + '\n        Transcript.hash = handshakeState.handshakeHash.copyOf()' : line
             }

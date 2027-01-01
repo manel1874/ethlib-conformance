@@ -25,21 +25,31 @@ impl io::Write for Pipes {
     }
 }
 
+fn fixture_identity(scalar: u8) -> Result<Keypair, Box<dyn Error>> {
+    let mut secret = [0u8; 32];
+    secret[31] = scalar;
+    let key = secp256k1::SecretKey::try_from_bytes(secret)?;
+    Ok(Keypair::from(secp256k1::Keypair::from(key)))
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = env::args().collect();
-    if matches!(&args[..], [_, mode] if mode == "vector") {
-        return vector::run();
-    }
-    let [_, role, expected] = &args[..] else {
-        return Err("usage: rust-peer vector | <initiator|responder> <remote-peer-id>".into());
-    };
+    let (role, expected, sizes) =
+        match &args[..] {
+            [_, mode] if mode == "vector" => return vector::run(),
+            [_, mode] if mode == "auth-vector" => return vector::auth::run(),
+            [_, mode] if mode == "identity-checks" => return vector::auth::identity_checks(),
+            [_, role, expected] => (role, expected, &args[3..]),
+            [_, role, expected, flag, sizes @ ..] if flag == "--transport" && !sizes.is_empty() => (role, expected, sizes),
+            _ => return Err(
+                "usage: rust-peer vector | auth-vector | identity-checks | <initiator|responder> <remote-peer-id> [--transport SIZE ...]"
+                    .into(),
+            ),
+        };
     let expected: PeerId = expected.parse()?;
 
     // Only the test identity is fixed. Config creates fresh Noise keys.
-    let mut secret = [0u8; 32];
-    secret[31] = 2;
-    let key = secp256k1::SecretKey::try_from_bytes(secret)?;
-    let identity = Keypair::from(secp256k1::Keypair::from(key));
+    let identity = fixture_identity(2)?;
     let local = identity.public().to_peer_id();
     let config = Config::new(&identity)?;
     let wire = AllowStdIo::new(Pipes);
@@ -53,11 +63,21 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err(format!("expected peer {expected}, authenticated {remote}").into());
     }
 
-    let rounds = [
+    let mut rounds = vec![
         b"ethlib".to_vec(),
         (0..=255).collect(),
         b"noise-xx".repeat(512),
     ];
+    if !sizes.is_empty() {
+        rounds.clear();
+        for arg in sizes {
+            let n: usize = arg.parse()?;
+            if !(1..=131039).contains(&n) {
+                return Err("invalid transport size".into());
+            }
+            rounds.push((0..n).map(|i| ((i + n) % 251) as u8).collect());
+        }
+    }
     for (i, plaintext) in rounds.into_iter().enumerate() {
         let mut received = vec![0; plaintext.len()];
         block_on(stream.read_exact(&mut received))?;
@@ -68,6 +88,27 @@ fn main() -> Result<(), Box<dyn Error>> {
         block_on(stream.flush())?;
     }
 
-    eprintln!(r#"{{"local_peer":"{local}","remote_peer":"{remote}"}}"#);
+    report(local, remote)
+}
+
+// build.py enables this cfg only when the temporary libp2p-noise copy is active.
+#[allow(unexpected_cfgs)]
+fn report(local: PeerId, remote: PeerId) -> Result<(), Box<dyn Error>> {
+    #[cfg(ethlib_observer)]
+    let extra = {
+        let hashes: Vec<String> = libp2p_noise::HANDSHAKE_HASHES
+            .lock()
+            .unwrap()
+            .iter()
+            .map(|h| h.iter().map(|b| format!("{b:02x}")).collect())
+            .collect();
+        let [first, second, last] = hashes.as_slice() else {
+            return Err("expected three live Noise handshake hashes".into());
+        };
+        format!(r#","handshake_hashes":["{first}","{second}","{last}"],"handshake_hash":"{last}""#)
+    };
+    #[cfg(not(ethlib_observer))]
+    let extra = "";
+    eprintln!(r#"{{"local_peer":"{local}","remote_peer":"{remote}"{extra}}}"#);
     Ok(())
 }

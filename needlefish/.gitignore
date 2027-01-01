@@ -1,4 +1,5 @@
 /.zig-cache/
+/.build/
 /upstream/
 /needlefish-peer
 /needlefish-peer.dSYM/

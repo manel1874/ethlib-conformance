@@ -12,6 +12,7 @@ from pathlib import Path
 from prepare import FIXTURE, REV, ROOT, VENDOR
 
 ORACLE = ROOT / ".lake/build/bin/oracle"
+AUTH_VECTORS = ROOT / "vectors/xx.json"
 PEERS = {
     "go": ROOT / "go/go-peer",
     "rust": ROOT / "rust/target/debug/rust-peer",
@@ -34,23 +35,16 @@ PEERS = {
     "swift": ROOT / "swift/swift-peer",
     "swift-legacy": ROOT / "swift/swift-legacy-peer",
 }
-HASH_PEERS = {
-    "cpp",
-    "elixir",
-    "needlefish",
-    "leanp2p",
-    "kotlin",
-    "asm-libp2p",
-    "sidewinder",
-    "libp2p-rs",
-    "blood",
-}
-CONTROL_PEERS = {"c", "python", "dotnet", "zig", "swift", "swift-legacy"} | HASH_PEERS
+# The alternate Swift build is a historical comparison of the same adapter.
+ALL_PEERS = tuple(name for name in PEERS if name != "swift-legacy")
+CONTROL_PEERS = set(PEERS) - {"go", "rust", "jvm", "js", "nim"}
 DEFAULT_PEERS = ("go", "rust")
 ROLES = ("initiator", "responder")
+COMPLETION_CHECKS = ("stepThree", "staticBound", "signatureVerified", "peerIdDerived")
 SUITE = b"Noise_XX_25519_ChaChaPoly_SHA256"
 TIMEOUT = 30
 CASE_ERRORS = (
+    TypeError,
     ValueError,
     KeyError,
     IndexError,
@@ -76,8 +70,12 @@ def base58(data):
     return "1" * (len(data) - len(data.lstrip(b"\0"))) + digits
 
 
+def framed(inputs):
+    return b"".join(len(x).to_bytes(2, "big") + x for x in inputs)
+
+
 def records(binary, mode, inputs=()):
-    data = b"".join(len(x).to_bytes(2, "big") + x for x in inputs)
+    data = framed(inputs)
     child = subprocess.run(
         [binary, mode], input=data, capture_output=True, timeout=TIMEOUT, check=False
     )
@@ -94,13 +92,24 @@ def records(binary, mode, inputs=()):
     return result
 
 
-def transcript(messages, prologue=b""):
-    """Noise rev. 34 §§5.2, 5.3 and 7.5. MixHash includes empty payloads."""
+def transcript_hashes(messages, prologue=b""):
+    """Reconstruct h after each XX message per Noise rev. 34 §§5.2, 5.3 and 7.5."""
     m1, m2, m3 = messages
     h = hashlib.sha256(SUITE + prologue).digest()  # The suite name is exactly 32 bytes.
-    for token in (m1[:32], m1[32:], m2[:32], m2[32:80], m2[80:], m3[:48], m3[48:]):
-        h = hashlib.sha256(h + token).digest()
-    return h
+    hashes = []
+    for fields in (
+        (m1[:32], m1[32:]),
+        (m2[:32], m2[32:80], m2[80:]),
+        (m3[:48], m3[48:]),
+    ):
+        for field in fields:  # Even an empty payload gets a MixHash.
+            h = hashlib.sha256(h + field).digest()
+        hashes.append(h)
+    return hashes
+
+
+def transcript(messages, prologue=b""):
+    return transcript_hashes(messages, prologue)[-1]
 
 
 def vector(binary):
@@ -135,14 +144,66 @@ def vector(binary):
     }
 
 
+def authenticated_inputs(case):
+    inputs = []
+    for role in ROLES:
+        side = case[role]
+        inputs.extend(bytes.fromhex(side[k]) for k in ("static", "ephemeral"))
+        ext = side["extensions"]
+        inputs.append(b"\0" if ext is None else b"\1" + bytes.fromhex(ext))
+    inputs.extend(bytes.fromhex(p) for p in case["transport_plaintexts"])
+    match("auth-vector input count", len(inputs), 9)
+    return inputs
+
+
+def authenticated_vector(binary, case):
+    """Reproduce a signed libp2p XX fixture from inputs alone, on both endpoints."""
+    out = records(binary, "auth-vector", authenticated_inputs(case))
+    match("auth-vector output count", len(out), 16)
+
+    messages = out[:9:3]
+    hashes = [h.hex() for h in transcript_hashes(messages)]
+    for i, (message, expected) in enumerate(
+        zip(messages, case["handshake"], strict=True)
+    ):
+        label = f"message {i + 1}"
+        match(f"{label} bytes", message.hex(), expected["body"])
+        match(f"{label} wire hash", hashes[i], expected["hash"])
+        match(f"{label} writer hash", out[3 * i + 1].hex(), hashes[i])
+        match(f"{label} reader hash", out[3 * i + 2].hex(), hashes[i])
+
+    authenticated = {}
+    for role, index in (("responder", 9), ("initiator", 11)):
+        match(f"{role} identity payload", out[index].hex(), case[role]["payload"])
+        authenticated[role] = base58(out[index + 1])
+        match(f"{role} peer ID", authenticated[role], case[role]["peer_id"])
+    for i, (body, expected) in enumerate(
+        zip(out[13:], case["transport_ciphertexts"], strict=True), 1
+    ):
+        match(f"transport {i}", body.hex(), expected)
+    return {"handshake_hashes": hashes, "authenticated": authenticated}
+
+
+class FrameLog(list):
+    """Keep the first two bodies for XX and the length of every relayed record."""
+
+    def __init__(self):
+        super().__init__()
+        self.lengths = []
+
+    def record(self, body):
+        self.lengths.append(len(body))
+        if len(self) < 2:
+            self.append(body)
+
+
 async def relay(src, dst, sent):
-    """Preserve the framed stream and retain just the first two records per side."""
+    """Forward each framed record without changing its bytes."""
     try:
         while header := await src.stdout.read(2):
             header += await src.stdout.readexactly(2 - len(header))
             body = await src.stdout.readexactly(int.from_bytes(header, "big"))
-            if len(sent) < 2:
-                sent.append(body)
+            sent.record(body)
             dst.stdin.write(header + body)
             await dst.stdin.drain()
     finally:
@@ -156,16 +217,17 @@ def handshake_records(role, sent, received):
 
 
 class ExchangeFailure(RuntimeError):
-    def __init__(self, message, diagnostic=None, handshake=()):
+    def __init__(self, message, diagnostic=None, handshake=(), frame_lengths=None):
         super().__init__(message)
         self.diagnostic = diagnostic
         self.lengths = list(map(len, handshake))
+        self.frame_lengths = frame_lengths
 
 
-async def exchange(reference_args, adapter_args):
+async def exchange(reference_args, adapter_args, setup=b""):
     """Keep both stderr streams separate, including when a peer rejects a handshake."""
     children = []
-    sent, received = [], []
+    sent, received = FrameLog(), FrameLog()
     try:
         async with asyncio.timeout(TIMEOUT):
             for args in (reference_args, adapter_args):
@@ -178,6 +240,10 @@ async def exchange(reference_args, adapter_args):
                     )
                 )
             ref, peer = children
+            if setup:
+                # The two local fixture records precede, and never enter, the wire transcript.
+                ref.stdin.write(setup)
+                await ref.stdin.drain()
             results = await asyncio.gather(
                 relay(ref, peer, sent),
                 relay(peer, ref, received),
@@ -205,8 +271,8 @@ async def exchange(reference_args, adapter_args):
                 await child.wait()
 
 
-async def pair(reference_args, adapter_args, reference_name, name):
-    left, right, sent, received = await exchange(reference_args, adapter_args)
+async def pair(reference_args, adapter_args, reference_name, name, setup=b""):
+    left, right, sent, received = await exchange(reference_args, adapter_args, setup)
     ref_code, ref_log = left
     peer_code, adapter_log = right
     if ref_code or peer_code:
@@ -220,6 +286,7 @@ async def pair(reference_args, adapter_args, reference_name, name):
             f"{name} ({peer_code}): {adapter_log.decode(errors='replace').strip()}",
             diagnostic,
             handshake_records(adapter_args[1], sent, received),
+            (sent.lengths, received.lengths),
         )
     return json.loads(ref_log), json.loads(adapter_log), sent, received
 
@@ -233,14 +300,9 @@ async def control_session(name, ids):
         f"{name} initiator",
         f"{name} responder",
     )
-    expected_client = {"local_peer": one, "remote_peer": two}
-    expected_server = {"local_peer": two, "remote_peer": one}
-    if name in HASH_PEERS:
-        wire = transcript(handshake_records("responder", sent, received)).hex()
-        expected_client["handshake_hash"] = wire
-        expected_server["handshake_hash"] = wire
-    match("control initiator", client, expected_client)
-    match("control responder", server, expected_server)
+    messages = handshake_records("responder", sent, received)
+    match("control initiator", client, expected_peer(one, two, messages))
+    match("control responder", server, expected_peer(two, one, messages))
     return {
         "status": "pass",
         "initiator": client,
@@ -249,32 +311,79 @@ async def control_session(name, ids):
     }
 
 
-async def session(name, role, ids):
-    lean_id, peer_id = ids
+def expected_peer(local, remote, messages):
+    hashes = [h.hex() for h in transcript_hashes(messages)]
+    return {
+        "local_peer": local,
+        "remote_peer": remote,
+        "handshake_hash": hashes[-1],
+        "handshake_hashes": hashes,
+    }
+
+
+async def session(name, role, ids, case=None):
+    lean_id = ids[0]
     other = "responder" if role == "initiator" else "initiator"
+    args = [ORACLE, other]
+    setup = b""
+    if case is not None:
+        # Identity 1 signs the static key independently of its XX role. The
+        # external peer always keeps identity 2 and its own key generation.
+        fixture = case["initiator"]
+        match("signed fixture identity", fixture["peer_id"], lean_id)
+        args.append("--fixture-payload")
+        setup = framed(bytes.fromhex(fixture[k]) for k in ("static", "payload"))
     reference, adapter, sent, received = await pair(
-        [ORACLE, other], [PEERS[name], role, lean_id], "EthLib", name
+        args, [PEERS[name], role, lean_id], "EthLib", name, setup
     )
+    return validate_session(
+        name, role, ids, reference, adapter, sent, received, [6, 256, 4096]
+    )
+
+
+def validate_session(name, role, ids, reference, adapter, sent, received, echo_sizes):
+    lean_id, peer_id = ids
     remote = reference["remote_peer"]
     digest = reference["handshake_hash"]
     match("EthLib authenticated ID", base58(bytes(remote)), peer_id)
     match("adapter local ID", adapter["local_peer"], peer_id)
     match("adapter authenticated ID", adapter["remote_peer"], lean_id)
+    observation = reference["authentication"]
+    if not isinstance(observation, dict):
+        raise TypeError("expected an EthLib authentication report")
+    for field in COMPLETION_CHECKS:
+        if observation.get(field) is not True:
+            raise ValueError(f"EthLib completion check missing or false: {field}")
     handshake = handshake_records(role, sent, received)
-    wire = transcript(handshake).hex()
+    wire_hashes = [h.hex() for h in transcript_hashes(handshake)]
+    wire = wire_hashes[-1]
+    checkpoints = reference.get("handshake_hashes")
+    if not isinstance(checkpoints, list):
+        raise TypeError("EthLib missing handshake checkpoints")
+    lean_hashes = [bytes(h).hex() for h in checkpoints]
+    native = adapter.get("handshake_hashes")
+    match("EthLib checkpoint count", len(lean_hashes), 3)
+    if not isinstance(native, list):
+        raise TypeError(f"{name} missing handshake checkpoints")
+    match(f"{name} checkpoint count", len(native), 3)
+    for i, expected in enumerate(wire_hashes):
+        match(f"message {i + 1} EthLib vs wire", lean_hashes[i], expected)
+        match(f"message {i + 1} {name} vs wire", native[i], expected)
     match("EthLib vs wire hash", bytes(digest).hex(), wire)
     peer_hash = adapter.get("handshake_hash")
-    if name in HASH_PEERS or peer_hash is not None:
-        match(f"{name} vs EthLib and wire hash", peer_hash, wire)
+    match(f"{name} vs EthLib and wire hash", peer_hash, wire)
     return {
         "adapter_signature_bytes": reference["signature_bytes"],
         "adapter_extension_bytes": reference["extension_bytes"],
         "handshake_message_bytes": list(map(len, handshake)),
         "ethlib_and_wire_hash": wire,
         "adapter_handshake_hash": peer_hash,
+        "ethlib_and_wire_hashes": wire_hashes,
+        "adapter_handshake_hashes": native,
         "ethlib_authenticated": base58(bytes(remote)),
+        "ethlib_checks": observation,
         "adapter_authenticated": adapter["remote_peer"],
-        "echo_bytes": [6, 256, 4096],
+        "echo_bytes": echo_sizes,
     }
 
 
@@ -298,7 +407,7 @@ def versions(peers):
             {
                 p["name"]: p["version"]
                 for p in rust
-                if p["name"] in ("libp2p-noise", "snow")
+                if p["name"] in ("libp2p-noise", "libp2p-identity", "snow", "prost")
             }
         )
     if "c" in peers:
@@ -362,7 +471,104 @@ def versions(peers):
     return pins
 
 
-async def run(repeat, report, peers=DEFAULT_PEERS):
+def signed_fixtures():
+    fixtures = json.loads(AUTH_VECTORS.read_text())
+    match("auth-vector suite", fixtures["suite"], SUITE.decode())
+    match("auth-vector reference", fixtures["ethlib"], REV)
+    cases = fixtures["cases"]
+    if not cases or len({c["name"] for c in cases}) != len(cases):
+        raise ValueError("expected distinct authenticated vector cases")
+    return cases
+
+
+def check_authenticated(backends):
+    cases = signed_fixtures()
+    results = {}
+    for name, binary in backends.items():
+        results[name] = {}
+        for case in cases:
+            try:
+                row = authenticated_vector(binary, case)
+                row["status"] = "pass"
+            except CASE_ERRORS as exc:
+                row = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
+            results[name][case["name"]] = row
+            print(
+                f"{row['status'].upper():6} {name} authenticated XX "
+                f"{case['name']} {row.get('error', '')}",
+                flush=True,
+            )
+    return results
+
+
+async def live_sessions(result, peers, repeat, cases, jobs):
+    try:
+        ids = [base58(x) for x in records(ORACLE, "ids")]
+        match("ID count", len(ids), 2)
+    except CASE_ERRORS as exc:
+        result["oracle_error"] = str(exc)
+        print(f"ERROR  reference peer IDs: {exc}")
+    else:
+        for name in peers:
+            if name not in CONTROL_PEERS:
+                continue
+            try:
+                control = await control_session(name, ids)
+            except CASE_ERRORS as exc:
+                control = {"status": "failed", "error": str(exc)}
+            result[f"{name}_control"] = control
+            print(
+                f"{control['status'].upper():6} {name} to {name} control {control.get('error', '')}",
+                flush=True,
+            )
+        limit = asyncio.Semaphore(jobs)
+
+        async def attempt(name, role, i, case):
+            row = {"adapter": name, "role": role, "iteration": i}
+            if case is not None:
+                row["fixture"] = case["name"]
+            try:
+                async with limit:
+                    row.update(await session(name, role, ids, case))
+                row["status"] = "pass"
+            except CASE_ERRORS as exc:
+                row.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+                if isinstance(exc, ExchangeFailure):
+                    if exc.diagnostic is not None:
+                        row["identity_diagnostic"] = exc.diagnostic
+                    elif exc.lengths:
+                        row["handshake_message_bytes"] = exc.lengths
+            if "identity_diagnostic" in row:
+                print("       Identity check", json.dumps(row["identity_diagnostic"]))
+            print(
+                f"{row['status'].upper():6} {name} {role} #{i} "
+                f"{row.get('fixture', '')} {row.get('error', '')}",
+                flush=True,
+            )
+            return row
+
+        # Keep report order independent of the order in which the processes finish.
+        for key, inputs in (("sessions", [None] * repeat), ("payload_sessions", cases)):
+            if inputs:
+                result[key] = await asyncio.gather(
+                    *(
+                        attempt(name, role, i, case)
+                        for i, case in enumerate(inputs, 1)
+                        for name in peers
+                        for role in ROLES
+                    )
+                )
+
+
+async def run(
+    repeat,
+    report,
+    peers=DEFAULT_PEERS,
+    *,
+    vectors_only=False,
+    jobs=1,
+    fixture_payloads=False,
+):
     result = {
         "utc": datetime.now(UTC).isoformat(),
         "suite": SUITE.decode(),
@@ -387,64 +593,47 @@ async def run(repeat, report, peers=DEFAULT_PEERS):
             flush=True,
         )
 
-    try:
-        ids = [base58(x) for x in records(ORACLE, "ids")]
-        match("ID count", len(ids), 2)
-    except CASE_ERRORS as exc:
-        result["oracle_error"] = str(exc)
-        print(f"ERROR  reference peer IDs: {exc}")
-    else:
-        for name in peers:
-            if name not in CONTROL_PEERS:
-                continue
-            try:
-                control = await control_session(name, ids)
-            except CASE_ERRORS as exc:
-                control = {"status": "failed", "error": str(exc)}
-            result[f"{name}_control"] = control
-            print(
-                f"{control['status'].upper():6} {name} to {name} control {control.get('error', '')}",
-                flush=True,
+    authenticated = check_authenticated(backends)
+    result["authenticated_vectors"] = authenticated
+    checks = [case for cases in authenticated.values() for case in cases.values()]
+    verified = sum(case["status"] == "pass" for case in checks)
+    result["authenticated_vectors_passed"] = verified
+    result["authenticated_vectors_expected"] = len(checks)
+
+    payload_summary = ""
+    if not vectors_only:
+        cases = signed_fixtures() if fixture_payloads else []
+        await live_sessions(result, peers, repeat, cases, jobs)
+        if fixture_payloads:
+            count = sum(
+                s["status"] == "pass" for s in result.get("payload_sessions", [])
             )
-        for i in range(repeat):
-            for name in peers:
-                for role in ROLES:
-                    row = {"adapter": name, "role": role, "iteration": i + 1}
-                    try:
-                        row.update(await session(name, role, ids))
-                        row["status"] = "pass"
-                    except CASE_ERRORS as exc:
-                        row.update(
-                            status="failed", error=f"{type(exc).__name__}: {exc}"
-                        )
-                        if isinstance(exc, ExchangeFailure):
-                            if exc.diagnostic is not None:
-                                row["identity_diagnostic"] = exc.diagnostic
-                            elif exc.lengths:
-                                # The other peer can stop before sending an identity.
-                                row["handshake_message_bytes"] = exc.lengths
-                    result["sessions"].append(row)
-                    if "identity_diagnostic" in row:
-                        print(
-                            "       Identity check",
-                            json.dumps(row["identity_diagnostic"]),
-                        )
-                    print(
-                        f"{row['status'].upper():6} {name} {role} #{i + 1} {row.get('error', '')}",
-                        flush=True,
-                    )
+            total = len(peers) * len(ROLES) * len(cases)
+            result.update(
+                payload_sessions_passed=count, payload_sessions_expected=total
+            )
+            payload_summary = f" and {count}/{total} signed payload sessions"
     passed = sum(s["status"] == "pass" for s in result["sessions"])
     result["sessions_passed"] = passed
-    result["sessions_expected"] = len(ROLES) * len(peers) * repeat
+    result["sessions_expected"] = (
+        0 if vectors_only else len(ROLES) * len(peers) * repeat
+    )
     result["vectors_passed"] = sum(
         s["status"] == "pass" for s in result["vectors"].values()
     )
     report.write_text(json.dumps(result, indent=2) + "\n")
+    live_summary = (
+        "" if vectors_only else f" and {passed}/{result['sessions_expected']} sessions"
+    )
     print(
-        f"{result['vectors_passed']}/{len(backends)} vector replays and {passed}/{result['sessions_expected']} sessions passed. Results in {report}"
+        f"{result['vectors_passed']}/{len(backends)} noise-c replays, "
+        f"{verified}/{len(checks)} authenticated replays{live_summary}{payload_summary} passed. Results in {report}"
     )
     return int(
         passed != result["sessions_expected"]
+        or result.get("payload_sessions_passed")
+        != result.get("payload_sessions_expected")
+        or verified != len(checks)
         or result["vectors_passed"] != len(backends)
         or any(
             result.get(f"{name}_control", {}).get("status") == "failed"
@@ -455,18 +644,54 @@ async def run(repeat, report, peers=DEFAULT_PEERS):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--all",
+        action="store_true",
+        help="run all implementations, using current Swift",
+    )
+    selection.add_argument(
         "--peers",
         nargs="+",
         choices=PEERS,
         default=DEFAULT_PEERS,
         help="space-separated adapters to run (default: go rust)",
     )
+    parser.add_argument(
+        "--vectors-only",
+        action="store_true",
+        help="replay the noise-c and signed XX fixtures without live sessions",
+    )
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="maximum concurrent local sessions"
+    )
+    parser.add_argument(
+        "--fixture-payloads",
+        action="store_true",
+        help="also send each of the nine fixed identity-1 payloads in both roles",
+    )
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--report", type=Path, default=Path("report.json"))
     args = parser.parse_args()
+    if args.all:
+        args.peers = ALL_PEERS
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if args.fixture_payloads and args.vectors_only:
+        parser.error("--fixture-payloads requires live sessions")
+    if args.vectors_only and set(args.peers) - set(DEFAULT_PEERS):
+        parser.error("--vectors-only supports go and rust")
     if args.repeat < 1:
         parser.error("--repeat must be positive")
     raise SystemExit(
-        asyncio.run(run(args.repeat, args.report, tuple(dict.fromkeys(args.peers))))
+        asyncio.run(
+            run(
+                args.repeat,
+                args.report,
+                tuple(dict.fromkeys(args.peers)),
+                vectors_only=args.vectors_only,
+                jobs=args.jobs,
+                fixture_payloads=args.fixture_payloads,
+            )
+        )
     )

@@ -15,6 +15,17 @@ The adapter checks the remote ID and uses the resulting NoiseConnection for the 
 The same-library control initiator uses public fixture identity 1 and sends the test messages.
 All other instances use fixture identity 2 and verify the plaintext before echoing it.
 
+With `--transport SIZE ...`, the adapter reads and checks each complete payload before passing it to `libp2p::write` in one call.
+The library splits large writes into records through [NoiseConnection::writeSome](https://github.com/libp2p/cpp-libp2p/blob/87ae3d8b36bd51b753bad52c2f621f8a8479155c/src/security/noise/noise_connection.cpp#L68-L86).
+
 The connection API hides the final transcript hash.
 The build generates a copy of `handshake.hpp` with a read-only accessor that forwards [HandshakeState::channelBinding()](https://github.com/libp2p/cpp-libp2p/blob/87ae3d8b36bd51b753bad52c2f621f8a8479155c/src/security/noise/crypto/state.cpp#L620-L623).
-The adapter reads the library's own hash after completion. The upstream checkout and protocol logic remain unchanged.
+A generated copy of `handshake.cpp` uses that accessor after each successful `readMessage` and `writeMessage`.
+The adapter also reads the hash after completion. The upstream checkout stays unchanged.
+
+## Expected peer ID
+
+The initiator supplies the expected ID to the Noise handshake. The build copy prints
+`EXPECTED_PEER_MISMATCH` when the [upstream comparison](https://github.com/libp2p/cpp-libp2p/blob/87ae3d8b36bd51b753bad52c2f621f8a8479155c/src/security/noise/handshake.cpp#L148-L179)
+rejects the ID before signature verification. It preserves the original error.
+Both roles also check the peer ID on the returned stream.

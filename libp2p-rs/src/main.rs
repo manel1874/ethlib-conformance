@@ -26,22 +26,57 @@ impl io::Write for Pipes {
     }
 }
 
-fn main() -> Result<(), Box<dyn Error>> {
-    let args: Vec<_> = env::args().skip(1).collect();
-    let (initiator, expected, control) = match &args[..] {
-        [role, peer] if role == "initiator" => (true, peer, false),
-        [role, peer] if role == "responder" => (false, peer, false),
-        [role, peer, flag] if role == "initiator" && flag == "--control" => (true, peer, true),
-        _ => {
-            return Err(
-                "usage: libp2p-rs-peer initiator <peer> [--control] | responder <peer>".into(),
-            )
+fn messages(args: &[String]) -> io::Result<impl Iterator<Item = Vec<u8>>> {
+    let mut defaults = Vec::new();
+    if args.is_empty() {
+        defaults = vec![
+            b"ethlib".to_vec(),
+            (0..=255).collect(),
+            b"noise-xx".repeat(512),
+        ];
+    }
+    let mut sizes = Vec::new();
+    for arg in args {
+        let n: usize = arg.parse().map_err(io::Error::other)?;
+        if !arg.bytes().all(|c| c.is_ascii_digit()) || !(1..=131039).contains(&n) {
+            return Err(io::Error::other("invalid transport size"));
         }
-    };
-    block_on(run(initiator, expected.parse()?, control))
+        sizes.push(n);
+    }
+    Ok(defaults.into_iter().chain(
+        sizes
+            .into_iter()
+            .map(|n| (0..n).map(|i| ((i + n) % 251) as u8).collect()),
+    ))
 }
 
-async fn run(initiator: bool, expected: PeerId, control: bool) -> Result<(), Box<dyn Error>> {
+fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let [role, id, options @ ..] = args.as_slice() else {
+        return Err("expected role and peer ID".into());
+    };
+    let initiator = match role.as_str() {
+        "initiator" => true,
+        "responder" => false,
+        _ => return Err("invalid role".into()),
+    };
+    let control = initiator && options == ["--control"];
+    let sizes = match options {
+        [] => &[][..],
+        [_] if control => &[],
+        [flag, sizes @ ..] if flag == "--transport" && !sizes.is_empty() => sizes,
+        _ => return Err("expected --control or --transport SIZE...".into()),
+    };
+    let rounds = messages(sizes)?;
+    block_on(run(initiator, id.parse()?, control, rounds))
+}
+
+async fn run(
+    initiator: bool,
+    expected: PeerId,
+    control: bool,
+    rounds: impl Iterator<Item = Vec<u8>>,
+) -> Result<(), Box<dyn Error>> {
     let mut secret = [0u8; 32];
     secret[31] = if control { 1 } else { 2 };
     let key = secp256k1::SecretKey::from_bytes(secret)?;
@@ -63,12 +98,7 @@ async fn run(initiator: bool, expected: PeerId, control: bool) -> Result<(), Box
     }
 
     // EthLib sends first in both roles. Its place in the control is the initiator.
-    let rounds = [
-        b"ethlib".to_vec(),
-        (0..=255).collect(),
-        b"noise-xx".repeat(512),
-    ];
-    for (i, plaintext) in rounds.into_iter().enumerate() {
+    for (i, plaintext) in rounds.enumerate() {
         if control {
             stream.write_all(&plaintext).await?;
             stream.flush().await?;
@@ -84,11 +114,16 @@ async fn run(initiator: bool, expected: PeerId, control: bool) -> Result<(), Box
         }
     }
 
-    let hash: String = stream
-        .handshake_hash()
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect();
-    eprintln!(r#"{{"local_peer":"{local}","remote_peer":"{remote}","handshake_hash":"{hash}"}}"#);
+    let hex = |digest: &[u8]| {
+        digest
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
+    };
+    let hash = hex(stream.handshake_hash());
+    let hashes: Vec<_> = stream.handshake_hashes().iter().map(|h| hex(h)).collect();
+    eprintln!(
+        r#"{{"local_peer":"{local}","remote_peer":"{remote}","handshake_hash":"{hash}","handshake_hashes":{hashes:?}}}"#
+    );
     Ok(())
 }

@@ -28,10 +28,12 @@ tar -xf "$work/source.tar" -C "$work"
 cp workspace.blood "$work/"
 cp package.blood peer.blood "$work/apps/conformance/"
 
-# Opening.receive calls split, which keeps the transcript hash.
+# A receive may also write the next message. Capture both inside Opening.
+patch -d "$work" -p1 < handshake-hashes.patch
 cat >> "$work/pkg/libp2p/noise.blood" <<'BLOOD'
 
 pub fn Opening.conformance_hash(o: Opening) -> [u8; 32] { o.handshake.hash }
+pub fn Opening.conformance_hashes(o: Opening) -> [[u8; 32]] { o.hashes.view_of() }
 BLOOD
 
 native="$work/.native/secp256k1"

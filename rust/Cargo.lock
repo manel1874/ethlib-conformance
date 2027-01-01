@@ -1207,6 +1207,7 @@ dependencies = [
  "libp2p-core",
  "libp2p-identity",
  "libp2p-noise",
+ "prost",
  "snow",
  "x25519-dalek",
 ]

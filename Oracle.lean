@@ -1,4 +1,4 @@
-import EthLib.Networking.Proofs.Noise
+import Transport
 import Lean.Data.Json
 
 open EthLib.Base EthLib.Networking EthLib.Networking.Noise
@@ -27,7 +27,7 @@ private def send (bytes : ByteArray) : IO Unit := do
   output.write (← checkResult "frame" (frame bytes))
   output.flush
 
--- Fixed secp256k1 identities are public test data. Noise keys are fresh in each session.
+-- Fixed secp256k1 identities are public test data. Ephemeral keys are fresh in live sessions.
 private def identity (scalar : UInt8) : Key :=
   Vector.ofFn fun i => if i.val == 31 then scalar else 0
 
@@ -85,11 +85,39 @@ private def explainIdentity (before : HandshakeState) (msg : ByteArray) (n : Nat
     ("compact_as_der_verified", Lean.toJson compactCheck)]
   IO.eprintln report.compress
 
-private def exchange (initiator : Bool) : IO Unit := do
-  let mut s := initializeLibp2p initiator (← fresh) (← fresh)
+private def checkedCompletion (s : Libp2pState) (expected : ByteArray) :
+    IO (Conformance.Observation × Conformance.Channel) := do
+  let ch ← checkResult "authenticated transport" (Conformance.authenticatedTransport s expected)
+  let observation := Conformance.observe s ch.staticKey ch.publicKey ch.peerId ch.signature
+  unless observation = Conformance.passed do
+    throw (IO.userError s!"completion observation failed: {(Lean.toJson observation).compress}")
+  unless ch.tx.key.isSome && ch.rx.key.isSome && ch.tx.nonce == 0 && ch.rx.nonce == 0 do
+    throw (IO.userError "unexpected initial cipher state")
+  return (observation, ch)
+
+private def roundBytes (n : Nat) : ByteArray := Id.run do
+  let mut out := ByteArray.emptyWithCapacity n
+  for i in [:n] do out := out.push (UInt8.ofNat ((n + i) % 251))
+  return out
+
+private def exchange (initiator : Bool) (fixture : Bool := false)
+    (sizes : List Nat := []) (frameLimit : Nat := 65519) : IO Unit := do
+  -- The optional two records come from the runner before it relays any peer frames.
+  let localKey ← if fixture then checkResult "fixture static" (readKey (← recv)) else fresh
+  let expected ← if fixture then some <$> recv else pure none
+  let mut s := initializeLibp2p initiator localKey (← fresh)
+  let mut hashes := #[]
   for n in [1:4] do
     if initiator == (n != 2) then
-      let (next, msg) ← checkResult s!"write {n}" (writeLibp2p s (identity 1) none)
+      let payload := if n == 1 then none else expected
+      let ext ← match payload with
+        | some bytes => do pure (← checkResult "fixture payload" (decodePayload bytes)).extensions
+        | none => pure none
+      let (next, msg) ← checkResult s!"write {n}" (writeLibp2p s (identity 1) ext)
+      -- Compare the normal signed write with the exact fixture bytes in the same state.
+      if let some bytes := payload then
+        let (_, wanted) ← checkResult "fixture write" (writeMessage s.handshake bytes)
+        unless msg == wanted do throw (IO.userError "signed fixture payload differs")
       send msg
       s := next
     else
@@ -97,28 +125,44 @@ private def exchange (initiator : Bool) : IO Unit := do
       let result := readLibp2p s msg
       if let .error .identity := result then explainIdentity s.handshake msg n
       s ← checkResult s!"read {n}" result
-  let (_, _, remote, signature, extensions) ← checkResult "completion" (complete s)
-  unless remote == (← peer 2) do throw (IO.userError "unexpected authenticated peer")
-  let (tx, rx) ← checkResult "transport" (transport s.handshake)
-  let mut tx := tx
-  let mut rx := rx
+    hashes := hashes.push (s.handshake.symmetric.hash.toArray.map UInt8.toNat)
+  let (observation, ch) ← checkedCompletion s (← peer 2)
+  let mut tx := ch.tx
+  let mut rx := ch.rx
+  let mut sent := #[]
+  let mut received := #[]
   let octets : ByteArray := ⟨(Array.range 256).map Nat.toUInt8⟩
   let large := (String.join (List.replicate 512 "noise-xx")).toUTF8
-  for plain in ["ethlib".toUTF8, octets, large] do
-    let (next, msg) ← checkResult "encrypt" (encryptWithAd tx .empty plain)
-    tx := next
-    send msg
+  let rounds := if sizes.isEmpty then ["ethlib".toUTF8, octets, large] else sizes.map roundBytes
+  for plain in rounds do
+    for index in [:(plain.size + frameLimit - 1) / frameLimit] do
+      let offset := index * frameLimit
+      let part := plain.extract offset (min plain.size (offset + frameLimit))
+      let (next, msg) ← checkResult "encrypt" (encryptWithAd tx .empty part)
+      unless next.nonce == tx.nonce + 1 && msg.size == part.size + 16 do
+        throw (IO.userError "unexpected send nonce or length")
+      tx := next
+      send msg
     let mut echoed := ByteArray.empty
     while echoed.size < plain.size do
-      let (next, part) ← checkResult "decrypt" (decryptWithAd rx .empty (← recv))
+      let msg ← recv
+      let (next, part) ← checkResult "decrypt" (decryptWithAd rx .empty msg)
+      unless next.nonce == rx.nonce + 1 && msg.size == part.size + 16 do
+        throw (IO.userError "unexpected receive nonce or length")
       rx := next
       echoed := echoed ++ part
     unless echoed == plain do throw (IO.userError s!"echo differs for {plain.size} bytes")
+    sent := sent.push tx.nonce.toNat
+    received := received.push rx.nonce.toNat
   let report := Lean.Json.mkObj [
-    ("remote_peer", Lean.toJson (remote.data.map UInt8.toNat)),
+    ("send_nonces", Lean.toJson sent),
+    ("receive_nonces", Lean.toJson received),
+    ("authentication", Lean.toJson observation),
+    ("remote_peer", Lean.toJson (ch.peerId.data.map UInt8.toNat)),
+    ("handshake_hashes", Lean.toJson hashes),
     ("handshake_hash", Lean.toJson (s.handshake.symmetric.hash.toArray.map UInt8.toNat)),
-    ("signature_bytes", Lean.toJson signature.size),
-    ("extension_bytes", Lean.toJson (extensions.map ByteArray.size))]
+    ("signature_bytes", Lean.toJson ch.signature.size),
+    ("extension_bytes", Lean.toJson (ch.extensions.map ByteArray.size))]
   IO.eprintln report.compress
 
 -- The runner passes the published test inputs in length-prefixed records.
@@ -126,6 +170,20 @@ private def startVector (initiator : Bool) : IO HandshakeState := do
   let localKey ← checkResult "static" (readKey (← recv))
   let ephemeral ← checkResult "ephemeral" (readKey (← recv))
   return initializeHandshake initiator localKey ephemeral (← recv)
+
+private def vectorTransport (rTx rRx iTx iRx : CipherState) : IO Unit := do
+  unless rTx.key == iRx.key && rRx.key == iTx.key do
+    throw (IO.userError "transport directions disagree")
+  let mut forward := (rTx, iRx)
+  let mut backward := (iTx, rRx)
+  for n in [1:4] do
+    let plain ← recv
+    let (tx, msg) ← checkResult "encrypt vector" (encryptWithAd forward.1 .empty plain)
+    let (rx, out) ← checkResult "decrypt vector" (decryptWithAd forward.2 .empty msg)
+    unless plain == out do throw (IO.userError s!"transport payload {n} differs")
+    send msg
+    forward := backward
+    backward := (tx, rx)
 
 private def vector : IO Unit := do
   let mut writer ← startVector true
@@ -143,20 +201,124 @@ private def vector : IO Unit := do
   send (packBytes reader.symmetric.hash)
   let (rTx, rRx) ← checkResult "responder" (transport writer)
   let (iTx, iRx) ← checkResult "initiator" (transport reader)
-  let mut forward := (rTx, iRx)
-  let mut backward := (iTx, rRx)
+  vectorTransport rTx rRx iTx iRx
+
+-- The leading byte distinguishes an omitted extension from a present empty one.
+private def startAuthenticated (initiator : Bool) : IO (Libp2pState × Option ByteArray) := do
+  let staticKey ← checkResult "static" (readKey (← recv))
+  let ephemeral ← checkResult "ephemeral" (readKey (← recv))
+  let field ← recv
+  let extensions ← match field.data.toList with
+    | [0] => pure none
+    | 1 :: bytes => pure (some (ByteArray.mk bytes.toArray))
+    | _ => throw (IO.userError "invalid vector extension marker")
+  return (initializeLibp2p initiator staticKey ephemeral, extensions)
+
+-- Emit the bytes recovered from the saved message, including the original protobuf encoding.
+private def reportIdentity (s : Libp2pState) (expected : UInt8)
+    (extensions : Option ByteArray) : IO Conformance.Channel := do
+  let (_, ch) ← checkedCompletion s (← peer expected)
+  unless (Conformance.authenticatedTransport s (← peer 3) matches .error .identity) do
+    throw (IO.userError "expected rejection of a different peer ID")
+  unless ch.extensions == extensions do throw (IO.userError "vector extensions differ")
+  let some (before, msg) := s.remoteMessage | throw (IO.userError "missing peer message")
+  let (_, payload) ← checkResult "read identity" (readMessage before msg)
+  send payload
+  send ch.peerId
+  return ch
+
+private def authenticatedVector : IO Unit := do
+  let (init, initExt) ← startAuthenticated true
+  let (resp, respExt) ← startAuthenticated false
+  let mut writer := init
+  let mut reader := resp
   for n in [1:4] do
-    let plain ← recv
-    let (tx, msg) ← checkResult "encrypt vector" (encryptWithAd forward.1 .empty plain)
-    let (rx, out) ← checkResult "decrypt vector" (decryptWithAd forward.2 .empty msg)
-    unless plain == out do throw (IO.userError s!"transport payload {n} differs")
+    -- Both endpoints must still report the phase error after zero, one or two messages.
+    for endpoint in [writer, reader] do
+      unless endpoint.handshake.step = n - 1 do throw (IO.userError "wrong vector step")
+      unless (complete endpoint matches .error .wrongPhase) &&
+          (Conformance.authenticatedTransport endpoint .empty matches .error .wrongPhase) do
+        throw (IO.userError s!"expected wrongPhase before message {n}")
+    let key := identity (if n == 2 then 2 else 1)
+    let ext := if n == 1 then none else if n == 2 then respExt else initExt
+    let (written, msg) ← checkResult s!"write {n}" (writeLibp2p writer key ext)
+    let read ← checkResult s!"read {n}" (readLibp2p reader msg)
     send msg
-    forward := backward
-    backward := (tx, rx)
+    send (packBytes written.handshake.symmetric.hash)
+    send (packBytes read.handshake.symmetric.hash)
+    writer := read
+    reader := written
+  -- The initiator received message 2 and the responder received message 3.
+  let i ← reportIdentity reader 2 respExt
+  let r ← reportIdentity writer 1 initExt
+  vectorTransport r.tx r.rx i.tx i.rx
+
+-- Public vector inputs only. Each association is checked offline, outside a handshake.
+private structure FixtureIdentity where
+  key : Key
+  payload : Payload
+  encoded : ByteArray
+
+private def fixtureIdentity : IO FixtureIdentity := do
+  let secret ← checkResult "fixture key" (readKey (← recv))
+  let bytes ← recv
+  let p ← checkResult "fixture payload" (decodePayload bytes)
+  let _ ← checkResult "fixture identity" (Libp2p.decodePublicKey p.publicKey)
+  let _ ← checkResult "fixture signature" (Libp2p.decodeSignature p.signature)
+  return ⟨EthLib.Cryptography.X25519.publicKey secret, p, bytes⟩
+
+private def identityChecks (own other : FixtureIdentity) : IO Unit := do
+  -- Keep the payload intact and ask the Lean authenticator about both public keys.
+  let _ ← checkResult "fixture authentication" (authenticatePayload own.key own.encoded)
+  unless (authenticatePayload other.key own.encoded matches .error .identity) do
+    throw (IO.userError "expected identity error for the other static key")
+  let verifies := fun identity key =>
+    if Libp2p.verify identity (signedStatic key) own.payload.signature then (1 : UInt8) else 0
+  send (Libp2p.peerId own.payload.publicKey)
+  send ⟨#[verifies own.payload.publicKey own.key, verifies own.payload.publicKey other.key,
+      verifies other.payload.publicKey own.key]⟩
+
+-- These checks exercise the reference locally. No oversized frame is sent to a peer.
+private def frameChecks : IO Unit := do
+  for n in [0, 1, 255, 256, 32767, 32768, 65535] do
+    let body := roundBytes n
+    let wire ← checkResult "frame" (frame body)
+    unless wire.size == n + 2 && wire[0]! == (n / 256).toUInt8 && wire[1]! == n.toUInt8 do
+      throw (IO.userError s!"incorrect length prefix for {n} bytes")
+    unless (← checkResult "unframe" (unframe wire)) == body do
+      throw (IO.userError s!"incorrect frame round trip for {n} bytes")
+  unless (frame (roundBytes 65536) matches .error .messageTooLong) do
+    throw (IO.userError "expected messageTooLong for a 65536-byte body")
+  let state := initializeKey (some (identity 1))
+  unless (encryptWithAd state .empty (roundBytes 65520) matches .error .messageTooLong) do
+    throw (IO.userError "expected messageTooLong for 65520 plaintext bytes")
 
 def main : List String → IO Unit
+  | ["frame-checks"] => frameChecks
   | ["vector"] => vector
+  | ["auth-vector"] => authenticatedVector
+  | ["identity-checks"] => do
+    let a ← fixtureIdentity
+    let b ← fixtureIdentity
+    identityChecks a b
+    identityChecks b a
   | ["ids"] => do send (← peer 1); send (← peer 2)
+  | ["alternate-id"] => do send (← peer 3)
+  | role :: "--transport" :: first :: rest => do
+    unless role == "initiator" || role == "responder" do throw (IO.userError "invalid role")
+    let (limit, args) ← if first == "--frame-limit" then do
+        let value :: head :: tail := rest | throw (IO.userError "expected frame limit and sizes")
+        let some limit := value.toNat? | throw (IO.userError "invalid frame limit")
+        unless 1 ≤ limit && limit ≤ 65519 do throw (IO.userError "invalid frame limit")
+        pure (limit, head :: tail)
+      else pure (65519, first :: rest)
+    let sizes ← args.mapM fun arg => do
+      let some n := arg.toNat? | throw (IO.userError "invalid size")
+      unless 1 ≤ n && n ≤ 131039 do throw (IO.userError "transport size outside test range")
+      return n
+    exchange (role == "initiator") false sizes limit
   | ["initiator"] => exchange true
   | ["responder"] => exchange false
-  | _ => throw (IO.userError "usage: oracle vector|ids|initiator|responder")
+  | ["initiator", "--fixture-payload"] => exchange true true
+  | ["responder", "--fixture-payload"] => exchange false true
+  | _ => throw (IO.userError "usage: oracle vector|auth-vector|identity-checks|frame-checks|ids|alternate-id|initiator|responder [--fixture-payload | --transport [--frame-limit N] SIZE ...]")

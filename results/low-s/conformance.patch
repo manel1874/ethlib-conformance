@@ -3,7 +3,7 @@ index 719a383..ea0a71c 100644
 --- a/direct/observe.patch
 +++ b/direct/observe.patch
 @@ -11,20 +11,18 @@
-      Console.Error.WriteLine("usage: dotnet-peer <initiator|responder> <expected-remote-peer-id> [--control]");
+  {
  --- a/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
  +++ b/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
 -@@ -283,7 +283,12 @@
@@ -31,7 +31,7 @@ index 719a383..ea0a71c 100644
 -                 return MLDsaKeys.Sign(PrivateKey.Data.Span, message);
  --- a/zig/peer.zig
  +++ b/zig/peer.zig
- @@ -36,13 +36,13 @@
+ @@ -64,13 +64,13 @@
 @@ -45,12 +43,13 @@
       bytes[31] = if (control) 1 else 2;
  --- a/zig/upstream/src/security/noise/identity.zig

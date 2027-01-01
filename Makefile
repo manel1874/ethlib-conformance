@@ -2,18 +2,26 @@ PYTHON ?= python3
 GRADLE ?= gradle
 REPEAT ?= 1
 PEERS ?= go rust
+REPORT ?= report.json
 
 SCRIPT_PEERS := python zig dotnet cpp elixir needlefish leanp2p kotlin asm-libp2p sidewinder libp2p-rs blood
 SCRIPT_BUILDS := $(addprefix build-,$(SCRIPT_PEERS))
 
 .PHONY: $(SCRIPT_BUILDS)
-.PHONY: test build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js build-swift build-swift-legacy
+.PHONY: test transport build check-proof oracle build-go build-rust build-c build-nim build-jvm build-js build-swift build-swift-legacy
 
 test: build check-proof
 	$(PYTHON) -m unittest -v
 	$(PYTHON) run.py --peers $(PEERS) --repeat $(REPEAT)
 
+transport: build check-proof
+	$(PYTHON) transport.py --peers $(PEERS) --repeat $(REPEAT) --report $(REPORT)
+
 build: oracle $(addprefix build-,$(PEERS))
+
+.PHONY: build-all
+build-all:
+	$(MAKE) build PEERS="$$($(PYTHON) -c 'import run; print(*run.ALL_PEERS)')"
 
 oracle:
 	$(PYTHON) prepare.py
@@ -23,10 +31,10 @@ check-proof: oracle
 	lake env lean Check.lean
 
 build-go:
-	cd go && go build -mod=readonly -o go-peer .
+	$(PYTHON) go/build.py
 
 build-rust:
-	cargo build --locked --manifest-path rust/Cargo.toml
+	$(PYTHON) rust/build.py
 
 build-c:
 	./c/build.sh

@@ -1,3 +1,21 @@
+// Both observation points follow the last successful call of a read and
+// precede the first load for the reply. The connection is callee-saved.
+.macro PEER_READ_HASH
+#ifdef __aarch64__
+#ifdef __APPLE__
+    bl _peer_capture
+#else
+    bl peer_capture
+#endif
+#else
+#ifdef __APPLE__
+    call _peer_capture
+#else
+    call peer_capture
+#endif
+#endif
+.endm
+
 // Put the adapter in the same object so it can call the local Noise functions.
 .include "libp2p.s"
 

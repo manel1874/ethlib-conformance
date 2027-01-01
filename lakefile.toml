@@ -5,6 +5,12 @@ defaultTargets = ["oracle"]
 name = "EthLib"
 srcDir = ".ethlib"
 
+[[lean_lib]]
+name = "Authentication"
+
+[[lean_lib]]
+name = "Transport"
+
 [[lean_exe]]
 name = "oracle"
 root = "Oracle"

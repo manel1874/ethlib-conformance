@@ -11,6 +11,14 @@ The upstream security interface performs the inbound or outbound handshake.
 The runner first checks C against itself with two distinct test identities, then connects C to EthLib in both roles.
 The C control must authenticate both peer IDs and complete all three encrypted round trips.
 
+With `--transport SIZE ...`, the adapter reads and checks each complete payload before echoing it.
+The [Noise connection](https://github.com/Pier-Two/c-libp2p/blob/c1584dce7807ab04ac796d2146e3c431b38c59da/src/protocol/noise/protocol_noise_conn.c#L248-L268) accepts one record per write.
+The adapter splits the echo into writes of at most 65,519 plaintext bytes.
+
+CMake redirects the libp2p handshake reads and writes to wrappers in [peer.c](peer.c).
+Each wrapper calls the original noise-c operation and copies `state->symmetric->h` on success.
+The C control checks all three hashes. A session rejected during authentication has no completed transcript comparison.
+
 ## Why the pinned sender fails against EthLib
 
 The [libp2p signing rules](https://github.com/libp2p/specs/blob/c750236de43cd8b246a824b377dfdb26bae686db/peer-ids/peer-ids.md#secp256k1) select DER encoding for secp256k1.

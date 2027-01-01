@@ -79,7 +79,7 @@ async def session(phase, source, role, other, iteration):
         binary = run.ROOT / ".cache/direct" / f"{source}-peer"
     opposite = "responder" if role == "initiator" else "initiator"
     try:
-        left, right, _, _ = await run.exchange(
+        left, right, sent, received = await run.exchange(
             [binary, role, TWO, "--control"], [run.PEERS[other], opposite, ONE]
         )
         source_code, source_log = left
@@ -97,13 +97,16 @@ async def session(phase, source, role, other, iteration):
                     file=sys.stderr,
                 )
             return row
+        messages = run.handshake_records(opposite, sent, received)
         run.match(
-            "source IDs",
+            "source IDs and hashes",
             json.loads(source_log),
-            {"local_peer": ONE, "remote_peer": TWO},
+            run.expected_peer(ONE, TWO, messages),
         )
         run.match(
-            "other IDs", json.loads(other_log), {"local_peer": TWO, "remote_peer": ONE}
+            "other IDs and hashes",
+            json.loads(other_log),
+            run.expected_peer(TWO, ONE, messages),
         )
         row.update(status="pass", completed_all_echoes="yes")
     except run.CASE_ERRORS as exc:

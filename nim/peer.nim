@@ -27,9 +27,32 @@ method write(
       raise newException(LPStreamError, "stdout write failed")
     written += n
 
+iterator messages(sizes: seq[int]): seq[byte] =
+  if sizes.len == 0:
+    yield toBytes("ethlib")
+    var octets = newSeq[byte](256)
+    for i in 0 ..< octets.len:
+      octets[i] = byte(i)
+    yield octets
+    yield toBytes(repeat("noise-xx", 512))
+  else:
+    for n in sizes:
+      var plain = newSeq[byte](n)
+      for i in 0 ..< n:
+        plain[i] = byte((i + n) mod 251)
+      yield plain
+
 proc main() {.async.} =
-  if paramCount() != 2 or paramStr(1) notin ["initiator", "responder"]:
-    raise newException(ValueError, "usage: nim-peer <initiator|responder> <remote-peer-id>")
+  if (paramCount() != 2 and (paramCount() < 4 or paramStr(3) != "--transport")) or
+      paramStr(1) notin ["initiator", "responder"]:
+    raise newException(ValueError, "usage: nim-peer <initiator|responder> <remote-peer-id> [--transport SIZE ...]")
+  var sizes: seq[int]
+  for i in 4 .. paramCount():
+    let arg = paramStr(i)
+    let n = parseInt(arg)
+    if not arg.allCharsInSet(Digits) or n notin 1 .. 131039:
+      raise newException(ValueError, "expected a size from 1 to 131039")
+    sizes.add(n)
   let
     initiator = paramStr(1) == "initiator"
     expected = PeerId.init(paramStr(2)).get()
@@ -50,16 +73,16 @@ proc main() {.async.} =
   try:
     if conn.peerId != expected:
       raise newException(ValueError, "unexpected authenticated peer")
-    var octets = newSeq[byte](256)
-    for i in 0 ..< octets.len:
-      octets[i] = byte(i)
-    for plain in [toBytes("ethlib"), octets, toBytes(repeat("noise-xx", 512))]:
+    for plain in messages(sizes):
       var received = newSeq[byte](plain.len)
       await conn.readExactly(addr received[0], received.len)
       if received != plain:
         raise newException(ValueError, "echo payload differs for " & $plain.len & " bytes")
       await conn.write(received)
-    stderr.writeLine $(%*{"local_peer": $local, "remote_peer": $conn.peerId})
+    if noiseHashes.len != 3:
+      raise newException(ValueError, "expected three Noise handshake hashes")
+    stderr.writeLine $(%*{"local_peer": $local, "remote_peer": $conn.peerId,
+        "handshake_hash": noiseHashes[^1], "handshake_hashes": noiseHashes})
   finally:
     await conn.close()
 

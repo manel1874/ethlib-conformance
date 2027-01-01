@@ -12,3 +12,11 @@ It uses [nim-libp2p 2.5.4](https://github.com/iftech/nim-libp2p/blob/e2789e93005
 The runner starts `nim/nim-peer` as an initiator or responder.
 The adapter wraps standard input and output in a libp2p connection.
 It calls `Noise.secure` with the expected peer ID and echoes each test payload after checking its plaintext.
+
+With `--transport SIZE ...`, the peer uses `readExactly` and one `write` per application payload.
+[nim-libp2p](https://github.com/iftech/nim-libp2p/blob/e2789e930055897d5e891d5e9ee8bc09c7ee9c65/libp2p/protocols/secure/noise.nim#L34-L36) limits each outgoing record to 65,487 plaintext bytes.
+In both roles, a 65,487-byte echo took one record and a 65,488-byte echo took two.
+
+The [build script](build.py) compiles a temporary copy of nim-libp2p and leaves the checkout in `.deps/` unchanged.
+In [both XX roles](https://github.com/iftech/nim-libp2p/blob/e2789e930055897d5e891d5e9ee8bc09c7ee9c65/libp2p/protocols/secure/noise.nim#L412-L496), the copy records `hs.ss.h.data` after each handshake payload, including the empty first payload.
+Each adapter process handles one session and reports all three hashes.

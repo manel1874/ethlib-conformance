@@ -107,13 +107,25 @@ class Observations(unittest.IsolatedAsyncioTestCase):
                 direct.read_observation(log)
 
     async def test_authenticated_high_s_session_can_pass(self):
+        frames = [bytes(n) for n in (32, 207, 176)]
+        hashes = [h.hex() for h in run.transcript_hashes(frames)]
         source = json.dumps(
-            {"local_peer": direct.ONE, "remote_peer": direct.TWO}
+            {
+                "local_peer": direct.ONE,
+                "remote_peer": direct.TWO,
+                "handshake_hashes": hashes,
+                "handshake_hash": hashes[-1],
+            }
         ).encode()
         other = json.dumps(
-            {"local_peer": direct.TWO, "remote_peer": direct.ONE}
+            {
+                "local_peer": direct.TWO,
+                "remote_peer": direct.ONE,
+                "handshake_hashes": hashes,
+                "handshake_hash": hashes[-1],
+            }
         ).encode()
-        reply = (0, b"LOW_S=false\n" + source), (0, other), [], []
+        reply = (0, b"LOW_S=false\n" + source), (0, other), frames[1::2], frames[::2]
         with patch.object(run, "exchange", return_value=reply) as exchange:
             row = await direct.session("observed", "zig", "responder", "go", 1)
         self.assertEqual(row["status"], "pass")

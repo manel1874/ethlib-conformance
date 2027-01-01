@@ -10,7 +10,7 @@ if ! git -C upstream cat-file -e "$rev^{commit}" 2>/dev/null; then
 fi
 git -C upstream checkout --detach "$rev"
 
-# Expose Snow's final handshake hash only in the build copy.
+# Expose Snow's running and final handshake hashes only in the build copy.
 mkdir -p .build
 git -C upstream archive "$rev" core multiaddr protocols/noise | tar -xf - -C .build
 patch -d .build -p1 < handshake-hash.patch

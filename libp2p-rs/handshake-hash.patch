@@ -1,16 +1,19 @@
 --- a/protocols/noise/src/io.rs
 +++ b/protocols/noise/src/io.rs
-@@ -40,6 +40,7 @@
- /// `T` is the type of the underlying I/O resource.
+@@ -41,4 +41,5 @@
  pub struct NoiseOutput<T> {
      io: NoiseFramed<T, snow::TransportState>,
 +    handshake_hash: Vec<u8>,
      recv_buffer: Bytes,
      recv_offset: usize,
-     send_buffer: Vec<u8>,
-@@ -55,7 +56,13 @@
+@@ -54,7 +55,17 @@
+
  impl<T> NoiseOutput<T> {
 -    fn new(io: NoiseFramed<T, snow::TransportState>) -> Self {
++    pub fn handshake_hashes(&self) -> &[Vec<u8>] {
++        &self.io.handshake_hashes
++    }
++
 +    /// The final handshake hash reported by Snow before transport mode.
 +    pub fn handshake_hash(&self) -> &[u8] {
 +        &self.handshake_hash
@@ -22,23 +25,63 @@
 +            handshake_hash,
              recv_buffer: Bytes::new(),
              recv_offset: 0,
-             send_buffer: Vec::new(),
 --- a/protocols/noise/src/io/framed.rs
 +++ b/protocols/noise/src/io/framed.rs
-@@ -101,6 +101,7 @@
-                 Ok(dh_pk) => Some(dh_pk),
+@@ -53,4 +53,5 @@
+     io: T,
+     session: S,
++    pub(super) handshake_hashes: Vec<Vec<u8>>,
+     read_state: ReadState,
+     write_state: WriteState,
+@@ -75,4 +76,5 @@
+             io,
+             session: state,
++            handshake_hashes: Vec::new(),
+             read_state: ReadState::Ready,
+             write_state: WriteState::Ready,
+@@ -102,4 +104,5 @@
              },
          };
 +        let handshake_hash = self.session.get_handshake_hash().to_vec();
          match self.session.into_transport_mode() {
              Err(e) => Err(e.into()),
-             Ok(s) => {
-@@ -113,7 +114,7 @@
-                     write_buffer: self.write_buffer,
+@@ -107,4 +110,5 @@
+                 let io = NoiseFramed {
+                     session: s,
++                    handshake_hashes: self.handshake_hashes,
+                     io: self.io,
+                     read_state: ReadState::Ready,
+@@ -114,5 +118,5 @@
                      decrypt_buffer: self.decrypt_buffer,
                  };
 -                Ok((dh_remote_pubkey, NoiseOutput::new(io)))
 +                Ok((dh_remote_pubkey, NoiseOutput::new(io, handshake_hash)))
              }
          }
-     }
+@@ -221,4 +225,5 @@
+                         this.decrypt_buffer.resize(len, 0);
+                         if let Ok(n) = this.session.read_message(&this.read_buffer, &mut this.decrypt_buffer) {
++                            this.session.record_hash(&mut this.handshake_hashes);
+                             this.decrypt_buffer.truncate(n);
+                             trace!("read: payload len = {} bytes", n);
+@@ -321,4 +326,5 @@
+             Ok(n) => {
+                 trace!("write: cipher text len = {} bytes", n);
++                this.session.record_hash(&mut this.handshake_hashes);
+                 this.write_buffer.truncate(n);
+                 this.write_state = WriteState::WriteLen {
+@@ -350,4 +356,5 @@
+ /// A stateful context in which Noise protocol messages can be read and written.
+ pub trait SessionState {
++    fn record_hash(&self, _hashes: &mut Vec<Vec<u8>>) {}
+     fn read_message(&mut self, msg: &[u8], buf: &mut [u8]) -> Result<usize, snow::Error>;
+     fn write_message(&mut self, msg: &[u8], buf: &mut [u8]) -> Result<usize, snow::Error>;
+@@ -355,4 +362,8 @@
+
+ impl SessionState for snow::HandshakeState {
++    fn record_hash(&self, hashes: &mut Vec<Vec<u8>>) {
++        hashes.push(self.get_handshake_hash().to_vec());
++    }
++
+     fn read_message(&mut self, msg: &[u8], buf: &mut [u8]) -> Result<usize, snow::Error> {
+         self.read_message(msg, buf)

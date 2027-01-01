@@ -1,4 +1,6 @@
-//! Raw Noise XX with the published noise-c test keys. No live stream uses this mode.
+//! Deterministic Noise XX vectors. No live stream uses these fixture keys.
+pub mod auth;
+
 use snow::{
     Builder, HandshakeState,
     params::{CipherChoice, DHChoice, HashChoice},
@@ -90,18 +92,23 @@ fn emit(bytes: &[u8]) -> Result<()> {
     Ok(())
 }
 
-fn start(initiator: bool) -> Result<HandshakeState> {
-    let secret = read_record()?;
-    let ephemeral = read_record()?;
-    let prologue = read_record()?;
-    if secret.len() != 32 || ephemeral.len() != 32 {
-        return Err("expected 32-byte vector keys".into());
-    }
+fn read_key() -> Result<[u8; 32]> {
+    read_record()?
+        .try_into()
+        .map_err(|_| "expected a 32-byte vector key".into())
+}
+
+fn start(
+    initiator: bool,
+    secret: &[u8; 32],
+    ephemeral: &[u8; 32],
+    prologue: &[u8],
+) -> Result<HandshakeState> {
     let suite = "Noise_XX_25519_ChaChaPoly_SHA256".parse()?;
     let builder = Builder::with_resolver(suite, Box::new(VectorResolver))
-        .local_private_key(&secret)?
-        .fixed_ephemeral_key_for_testing_only(&ephemeral)
-        .prologue(&prologue)?;
+        .local_private_key(secret)?
+        .fixed_ephemeral_key_for_testing_only(ephemeral)
+        .prologue(prologue)?;
     Ok(if initiator {
         builder.build_initiator()?
     } else {
@@ -111,26 +118,29 @@ fn start(initiator: bool) -> Result<HandshakeState> {
 
 fn exchange(
     index: usize,
+    plaintext: &[u8],
     write: impl FnOnce(&[u8], &mut [u8]) -> std::result::Result<usize, snow::Error>,
     read: impl FnOnce(&[u8], &mut [u8]) -> std::result::Result<usize, snow::Error>,
-) -> Result<()> {
-    let plaintext = read_record()?;
+) -> Result<Vec<u8>> {
     let mut wire = vec![0; u16::MAX as usize];
-    let len = write(&plaintext, &mut wire)?;
+    let len = write(plaintext, &mut wire)?;
     let mut recovered = vec![0; len];
     let n = read(&wire[..len], &mut recovered)?;
-    if recovered[..n] != plaintext {
+    if &recovered[..n] != plaintext {
         return Err(format!("vector payload {index} differs").into());
     }
-    emit(&wire[..len])
+    emit(&wire[..len])?;
+    recovered.truncate(n);
+    Ok(recovered)
 }
 
 pub fn run() -> Result<()> {
-    let mut tx = start(true)?;
-    let mut rx = start(false)?;
+    let mut tx = start(true, &read_key()?, &read_key()?, &read_record()?)?;
+    let mut rx = start(false, &read_key()?, &read_key()?, &read_record()?)?;
     for index in 1..=3 {
         exchange(
             index,
+            &read_record()?,
             |p, c| tx.write_message(p, c),
             |c, p| rx.read_message(c, p),
         )?;
@@ -140,11 +150,16 @@ pub fn run() -> Result<()> {
     // The responder sends the first transport record.
     emit(tx.get_handshake_hash())?;
     emit(rx.get_handshake_hash())?;
+    transport(tx, rx)
+}
+
+fn transport(tx: HandshakeState, rx: HandshakeState) -> Result<()> {
     let mut tx = tx.into_transport_mode()?;
     let mut rx = rx.into_transport_mode()?;
     for index in 4..=6 {
         exchange(
             index,
+            &read_record()?,
             |p, c| tx.write_message(p, c),
             |c, p| rx.read_message(c, p),
         )?;

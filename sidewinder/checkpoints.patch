@@ -1,0 +1,18 @@
+--- a/clauses/noise/lib.rs
++++ b/clauses/noise/lib.rs
+@@ -182,2 +182,3 @@
+     symmetric: Symmetric,
++    pub before_reply: [u8; 32],
+     stage: Stage,
+@@ -204,2 +205,3 @@
+             symmetric: Symmetric::new(),
++            before_reply: [0; 32],
+             stage: if initiator { Stage::InitiatorIdle } else { Stage::ResponderAwaitingFirst },
+@@ -296,2 +298,3 @@
+         self.symmetric.decrypt_and_hash(&message[2 * KEY_BYTES + TAG_BYTES..], &mut self.remote_payload)?;
++        self.before_reply = self.handshake_hash();
+         let mut reply = Vec::new();
+@@ -312,2 +315,3 @@
+         self.symmetric.decrypt_and_hash(&message[KEY_BYTES..], &mut early)?;
++        self.before_reply = self.handshake_hash();
+         let mut reply = Vec::new();

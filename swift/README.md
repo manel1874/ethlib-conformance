@@ -33,11 +33,16 @@ The newer build is a controlled dependency override.
 [prepare.py](prepare.py) exports the pinned sources and adjusts the local SwiftPM manifests to select the signing library and compatible macOS deployment targets.
 The two lockfiles differ only in the crypto package and its secp256k1 dependency.
 The app's disk key store uses APIs that changed in 0.3.0, so both builds omit the application layer.
-They compile the original handshake, encryption, decryption, protobuf and error sources unchanged.
+Both compile the original encryption, decryption, protobuf and error sources.
+In the build copy of the handshake handler, [prepare.py](prepare.py) adds an observation after each successful Noise read or write.
+Swift's `Mirror` reads `symmetricState.h` for the first two messages. The completed handshake supplies the third hash through `channelBinding()`.
 
 [main.swift](main.swift) runs the handler on a SwiftNIO embedded channel, as in the [upstream tests](https://github.com/swift-libp2p/swift-libp2p-noise/blob/0d14e9605ae4a22abb1391b86c4e49489f9cce5e/Tests/LibP2PNoiseTests/HandshakeHandlerTests.swift#L330-L375).
 It supplies the `/noise` registration name, two public fixture identities for the controls and a pipe connection.
 The handler generates fresh Noise keys and performs framing, authentication and encrypted transport.
+
+With `--transport SIZE ...`, the adapter collects the inbound buffers for each payload and checks its contents.
+It echoes the entire payload in a single SwiftNIO write. The Noise encryption handler splits large writes into records.
 
 ## Run locally
 

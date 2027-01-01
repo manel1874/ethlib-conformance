@@ -1,0 +1,24 @@
+--- a/pkg/libp2p/noise.blood
++++ b/pkg/libp2p/noise.blood
+@@ -254,2 +254,3 @@
+     priv expected: Option<PeerId>
++    priv hashes: Vec<[u8; 32]>
+ }
+@@ -267,2 +268,3 @@
+     if !o.handshake.write(payload, mut out) { return false }
++    o.hashes.push(o.handshake.hash)
+     out.put_u16_be(from, (out.len() - from - 2).to_u16())
+@@ -274,3 +276,3 @@
+ pub fn Opening.dial(keys: NoiseKeys, ephemeral: [u8; 32], expected: Option<PeerId>, mut out: std.bytes.Bytes) -> Opening {
+-    let o = Opening { handshake: Handshake.new(true, [], keys.secret, keys.public, ephemeral), expected }
++    let o = Opening { handshake: Handshake.new(true, [], keys.secret, keys.public, ephemeral), expected, hashes: [] }
+     let _ = o.write([], mut out)
+@@ -280,3 +282,3 @@
+ pub fn Opening.listen(keys: NoiseKeys, ephemeral: [u8; 32]) -> Opening {
+-    Opening { handshake: Handshake.new(false, [], keys.secret, keys.public, ephemeral), expected: .None }
++    Opening { handshake: Handshake.new(false, [], keys.secret, keys.public, ephemeral), expected: .None, hashes: [] }
+ }
+@@ -292,2 +294,3 @@
+         let .Some(payload) = o.handshake.read(input[at + 2..end]) else { fail .Message }
++        o.hashes.push(o.handshake.hash)
+         at = end

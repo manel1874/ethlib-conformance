@@ -3,6 +3,33 @@ const PeerId = @import("peer_id").PeerId;
 const keypair = @import("upstream/src/keypair.zig");
 const noise = @import("upstream/src/security/noise/libp2p_noise.zig");
 
+const max_record = 65535 - 16;
+const max_payload = 2 * max_record + 1;
+
+fn transport(
+    channel: *noise.SecureChannel,
+    reader: *std.Io.Reader,
+    writer: *std.Io.Writer,
+    sizes: []const usize,
+) !void {
+    var ciphertext: [65535]u8 = undefined;
+    var payload: [max_payload]u8 = undefined;
+    for (sizes) |size| {
+        var offset: usize = 0;
+        while (offset < size) {
+            const part = try channel.readTransport(reader, &ciphertext, payload[offset..size]);
+            if (part.len == 0) return error.EmptyRecord;
+            offset += part.len;
+        }
+        for (payload[0..size], 0..) |byte, i| {
+            if (byte != (i + size) % 251) return error.PlaintextMismatch;
+        }
+        // SecureChannel writes exactly one Noise record per call.
+        var records = std.mem.window(u8, payload[0..size], max_record, max_record);
+        while (records.next()) |record| try channel.writeTransport(writer, record, &ciphertext);
+    }
+}
+
 fn exchange(
     channel: *noise.SecureChannel,
     reader: *std.Io.Reader,
@@ -33,7 +60,8 @@ fn run(init: std.process.Init) !void {
     const allocator = init.arena.allocator();
     const args = try init.minimal.args.toSlice(allocator);
     const control = args.len == 4 and std.mem.eql(u8, args[3], "--control");
-    if (args.len != 3 and !control) return error.ExpectedRoleAndPeerId;
+    const custom = args.len > 4 and std.mem.eql(u8, args[3], "--transport");
+    if (args.len != 3 and !control and !custom) return error.ExpectedRoleAndPeerId;
     const handshake: *const @TypeOf(noise.handshakeInitiator) = if (std.mem.eql(u8, args[1], "initiator"))
         noise.handshakeInitiator
     else if (!control and std.mem.eql(u8, args[1], "responder"))
@@ -50,6 +78,14 @@ fn run(init: std.process.Init) !void {
     const host = keypair.KeyPair{ .secp256k1 = try Secp.KeyPair.fromSecretKey(secret) };
     const local = try keypair.peerIdFromKeyPair(allocator, host);
     const static = std.crypto.dh.X25519.KeyPair.generate(init.io);
+
+    const sizes = try allocator.alloc(usize, if (custom) args.len - 4 else 0);
+    for (sizes, 0..) |*size, i| {
+        const arg = args[4 + i];
+        for (arg) |c| if (!std.ascii.isDigit(c)) return error.InvalidSize;
+        size.* = try std.fmt.parseUnsigned(usize, arg, 10);
+        if (size.* == 0 or size.* > max_payload) return error.InvalidSize;
+    }
 
     var input_buf: [8192]u8 = undefined;
     var output_buf: [8192]u8 = undefined;
@@ -72,13 +108,22 @@ fn run(init: std.process.Init) !void {
         &payload,
         &muxers,
     );
-    if (!connection.remote_peer_id.eql(&expected)) return error.PeerIdMismatch;
-    try exchange(&connection.channel, &input.interface, &output.interface, control);
+    if (!connection.remote_peer_id.eql(&expected)) return error.AdapterPeerIdMismatch;
+    if (custom)
+        try transport(&connection.channel, &input.interface, &output.interface, sizes)
+    else
+        try exchange(&connection.channel, &input.interface, &output.interface, control);
 
     var local_buf: [128]u8 = undefined;
     var remote_buf: [128]u8 = undefined;
-    std.debug.print("{{\"local_peer\":\"{s}\",\"remote_peer\":\"{s}\"}}\n", .{
+    const hashes = connection.hashes;
+    std.debug.print("{{\"local_peer\":\"{s}\",\"remote_peer\":\"{s}\"," ++
+        "\"handshake_hash\":\"{x}\",\"handshake_hashes\":[\"{x}\",\"{x}\",\"{x}\"]}}\n", .{
         try local.toBase58(&local_buf),
         try connection.remote_peer_id.toBase58(&remote_buf),
+        hashes[2],
+        hashes[0],
+        hashes[1],
+        hashes[2],
     });
 }

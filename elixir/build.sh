@@ -13,4 +13,8 @@ fi
 git -C upstream checkout --detach "$rev"
 
 # This release has no runtime dependencies outside Elixir and OTP.
-elixirc -o _build upstream/lib peer.ex
+# The two replies each process two handshake messages in one call.
+mkdir -p _build/source
+git -C upstream archive "$rev" lib | tar -xf - -C _build/source
+patch -d _build/source -p1 < checkpoints.patch
+elixirc -o _build _build/source/lib peer.ex

@@ -11,10 +11,16 @@ It selects [`X25519Spec` for `/noise`](https://github.com/web3infra-foundation/l
 The library [signs and verifies the static key](https://github.com/web3infra-foundation/libp2p-rs/blob/95263110f15cca1cd42c88a599b05f4eaf00c515/protocols/noise/src/protocol/x25519_spec.rs#L129-L136) and handles the encrypted transport.
 
 The library does not expose the final handshake hash through its transport API.
-A [build-only patch](handshake-hash.patch) copies Snow's hash just before transport mode and exposes a read-only accessor on `NoiseOutput`.
+A [build-only patch](handshake-hash.patch) copies Snow's hash after each handshake read and write, and again just before transport mode.
+It exposes the snapshots through read-only accessors on `NoiseOutput`.
 The patch applies to an archive in `.build` and leaves the upstream checkout unchanged.
-The adapter reports the hash in lowercase hexadecimal alongside the local and authenticated remote peer IDs on stderr.
+The adapter reports the hashes in lowercase hexadecimal alongside the local and authenticated remote peer IDs on stderr.
 
 Each process generates fresh Noise keys.
 Against EthLib, either role uses secp256k1 fixture identity 2, checks the expected peer ID and echoes each of the three test messages after checking its plaintext.
 For the same-library control, the initiator runs with `--control`, uses fixture identity 1, sends the messages and checks the echoes.
+
+With `--transport SIZE...`, the adapter checks one application payload per size on the same connection.
+The adapter reads each payload with `read_exact`, checks it and echoes it with `write_all` and `flush`.
+The native stream [limits outgoing frames](https://github.com/web3infra-foundation/libp2p-rs/blob/95263110f15cca1cd42c88a599b05f4eaf00c515/protocols/noise/src/io/framed.rs#L37-L41) to 64,511 plaintext bytes.
+For example, the library can read 65,519 bytes in one frame and echo them in frames of 64,511 and 1,008 bytes.

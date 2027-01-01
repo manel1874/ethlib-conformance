@@ -69,20 +69,41 @@ class LiveHashTests(unittest.IsolatedAsyncioTestCase):
         v = json.loads((run.VENDOR / run.FIXTURE).read_text())["vector"]
         self.frames = [bytes.fromhex(m["ciphertext"]) for m in v["messages"][:3]]
         self.digest = run.transcript(self.frames)
+        self.hashes = run.transcript_hashes(self.frames)
         self.ids = ["one", run.base58(b"two")]
         self.peer = {"local_peer": self.ids[1], "remote_peer": self.ids[0]}
         self.ethlib = {
+            "authentication": dict.fromkeys(run.COMPLETION_CHECKS, True),
             "remote_peer": list(b"two"),
             "handshake_hash": list(self.digest),
+            "handshake_hashes": [list(h) for h in self.hashes],
             "signature_bytes": 70,
             "extension_bytes": None,
         }
+
+    async def test_completion_checks_are_required_and_boolean(self):
+        first, second, third = self.frames
+        reply = self.ethlib, self.peer, [second], [first, third]
+        for field in run.COMPLETION_CHECKS:
+            for value in (False, None, 1):
+                observation = dict.fromkeys(run.COMPLETION_CHECKS, True)
+                if value is None:
+                    del observation[field]
+                else:
+                    observation[field] = value
+                self.ethlib["authentication"] = observation
+                with (
+                    patch.object(run, "pair", return_value=reply),
+                    self.assertRaisesRegex(ValueError, field),
+                ):
+                    await run.session("go", "initiator", self.ids)
 
     async def test_native_hash_required_even_when_ethlib_matches_wire(self):
         first, second, third = self.frames
         reply = self.ethlib, self.peer, [second], [first, third]
         with patch.object(run, "pair", return_value=reply):
-            for name in run.HASH_PEERS:
+            for name in run.PEERS:
+                self.peer["handshake_hashes"] = [h.hex() for h in self.hashes]
                 for digest in (None, "00" * 32):
                     self.peer["handshake_hash"] = digest
                     with (
@@ -93,18 +114,64 @@ class LiveHashTests(unittest.IsolatedAsyncioTestCase):
                     ):
                         await run.session(name, "initiator", self.ids)
 
-    async def test_legacy_adapter_does_not_inherit_the_wire_hash(self):
+    async def test_signed_payload_uses_identity_one_and_preserves_wire_order(self):
         first, second, third = self.frames
-        reply = self.ethlib, self.peer, [first, third], [second]
+        self.peer.update(
+            handshake_hash=self.digest.hex(),
+            handshake_hashes=[h.hex() for h in self.hashes],
+        )
+        case = json.loads(run.AUTH_VECTORS.read_text())["cases"][-1]
+        fixture = case["initiator"]
+        self.ids[0] = self.peer["remote_peer"] = fixture["peer_id"]
+        setup = run.framed([bytes.fromhex(fixture[k]) for k in ("static", "payload")])
+        for role, other, sent, received in (
+            ("initiator", "responder", [second], [first, third]),
+            ("responder", "initiator", [first, third], [second]),
+        ):
+            reply = self.ethlib, self.peer, sent, received
+            with patch.object(run, "pair", return_value=reply) as exchange:
+                row = await run.session("jvm", role, self.ids, case)
+            exchange.assert_awaited_once_with(
+                [run.ORACLE, other, "--fixture-payload"],
+                [run.PEERS["jvm"], role, self.ids[0]],
+                "EthLib",
+                "jvm",
+                setup,
+            )
+            self.assertEqual(
+                row["adapter_handshake_hashes"], [h.hex() for h in self.hashes]
+            )
+            self.assertEqual(row["ethlib_and_wire_hash"], self.digest.hex())
+
+    async def test_missing_and_divergent_checkpoints_fail_with_matching_final(self):
+        first, second, third = self.frames
+        reply = self.ethlib, self.peer, [second], [first, third]
+        self.peer["handshake_hash"] = self.digest.hex()
         with patch.object(run, "pair", return_value=reply):
-            row = await run.session("go", "responder", self.ids)
-        self.assertIsNone(row["adapter_handshake_hash"])
-        self.assertEqual(row["ethlib_and_wire_hash"], self.digest.hex())
+            for name in run.PEERS:
+                for hashes, problem in (
+                    (None, "missing handshake checkpoints"),
+                    ([], "checkpoint count"),
+                    ([self.hashes[0].hex(), "00" * 32, self.digest.hex()], "message 2"),
+                ):
+                    self.peer["handshake_hashes"] = hashes
+                    with (
+                        self.subTest(peer=name, issue=problem),
+                        self.assertRaisesRegex((TypeError, ValueError), problem),
+                    ):
+                        await run.session(name, "initiator", self.ids)
+            self.peer["handshake_hashes"] = [h.hex() for h in self.hashes]
+            self.ethlib["handshake_hashes"][0] = [0] * 32
+            with self.assertRaisesRegex(ValueError, "message 1 EthLib"):
+                await run.session("jvm", "initiator", self.ids)
 
     async def test_control_checks_both_peers_against_wire(self):
         first, second, third = self.frames
         client = {"local_peer": self.ids[0], "remote_peer": self.ids[1]}
         reply = client, self.peer, [first, third], [second]
+        client["handshake_hashes"] = self.peer["handshake_hashes"] = [
+            h.hex() for h in self.hashes
+        ]
         client["handshake_hash"] = self.peer["handshake_hash"] = "00" * 32
         with patch.object(run, "pair", return_value=reply):
             with self.assertRaisesRegex(ValueError, "control initiator"):
@@ -142,7 +209,7 @@ class TranscriptReportTests(unittest.TestCase):
             [(p, role, i) for p in peers for role in run.ROLES for i in range(1, 101)],
         )
         for name in peers:
-            self.assertIn(name, run.HASH_PEERS)
+            self.assertIn(name, run.PEERS)
             control = report[f"{name}_control"]
             self.assertEqual(control["status"], "pass")
             self.assertRegex(control["initiator"]["handshake_hash"], r"^[0-9a-f]{64}$")
@@ -162,6 +229,42 @@ class TranscriptReportTests(unittest.TestCase):
 
 
 class ReportingTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.enterContext(patch.object(run, "check_authenticated", return_value={}))
+
+    async def test_signed_payload_failure_preserves_fresh_results_and_case_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            report = Path(d) / "result.json"
+            cases = json.loads(run.AUTH_VECTORS.read_text())["cases"]
+            with (
+                patch.object(run, "vector", return_value={}),
+                patch.object(run, "records", return_value=[b"one", b"two"]),
+                patch.object(
+                    run,
+                    "session",
+                    side_effect=[
+                        {},
+                        {},
+                        ValueError("fixture"),
+                        *({} for _ in range(17)),
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(
+                    await run.run(1, report, ["go"], jobs=3, fixture_payloads=True), 1
+                )
+            result = json.loads(report.read_text())
+            self.assertEqual(result["sessions_passed"], 2)
+            self.assertEqual(result["payload_sessions_passed"], 17)
+            self.assertEqual(result["payload_sessions_expected"], 18)
+            rows = result["payload_sessions"]
+            self.assertEqual(rows[0]["status"], "failed")
+            self.assertEqual(
+                [(r["fixture"], r["role"]) for r in rows],
+                [(case["name"], role) for case in cases for role in run.ROLES],
+            )
+
     async def test_failure_does_not_skip_other_sessions(self):
         with tempfile.TemporaryDirectory() as d:
             report = Path(d) / "result.json"

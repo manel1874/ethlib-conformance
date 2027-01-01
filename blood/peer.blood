@@ -12,9 +12,23 @@ priv fn random_key() -> [u8; 32] needs { std.sys.Random } fails { std.os.Errno }
     key
 }
 
-priv fn message(round: u64) -> Vec<u8> {
+priv fn transport_size(arg: str) -> Option<u64> {
+    let digits: [u8] = arg
+    let size: u64 = 0
+    for c in digits {
+        if c < '0' || c > '9' { return .None }
+        size = size * 10 + (c - '0').to_u64()
+        if size > 131039 { return .None }
+    }
+    if size == 0 { .None } else { .Some(size) }
+}
+
+priv fn message(round: u64, sizes: [u64]) -> Vec<u8> {
     let text: Vec<u8> = []
-    if round == 0 {
+    if sizes.len() != 0 {
+        let size = sizes[round]
+        for i in 0..size { text.push(((i + size) % 251).to_u8()) }
+    } else if round == 0 {
         text.push_bytes(b"ethlib")
     } else if round == 1 {
         for i in 0..256 { text.push(i.to_u8()) }
@@ -33,10 +47,11 @@ priv fn send(mut session: libp2p.Session, text: [u8]) -> bool needs { std.sys.St
 
 /// Keep the same input buffer and cursor in case a read also fetched the next frame.
 priv fn exchange(
-    mut session: libp2p.Session, mut input: std.bytes.Bytes, mut at: u64, control: bool,
+    mut session: libp2p.Session, mut input: std.bytes.Bytes, mut at: u64, control: bool, sizes: [u64],
 ) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
-    for round in 0..3 {
-        let expected = message(round)
+    let count = if sizes.len() == 0 { 3 } else { sizes.len() }
+    for round in 0..count {
+        let expected = message(round, sizes)
         if control && !send(mut session, expected)? { return problem("could not encrypt request") }
         let text = std.bytes.Bytes.new()
         while text.len() < expected.len() {
@@ -61,7 +76,15 @@ pub fn main() -> u8 fails { std.sys.IoError, std.os.Errno, libp2p.NoiseError } {
         let dial = args[0] == "initiator"
         if !dial && args[0] != "responder" { return problem("expected initiator or responder") }
         let control = dial && args.len() == 3 && args[2] == "--control"
-        if args.len() != 2 && !control { return problem("only the control initiator takes --control") }
+        let sizes: Vec<u64> = []
+        if args.len() >= 4 && args[2] == "--transport" {
+            for i in 3..args.len() {
+                let .Some(size) = transport_size(args[i]) else { return problem("invalid transport size") }
+                sizes.push(size)
+            }
+        } else if args.len() != 2 && !control {
+            return problem("expected --control on the initiator or --transport SIZE...")
+        }
         let .Some(expected) = libp2p.PeerId.parse(args[1]) else { return problem("invalid peer ID") }
 
         // Only the two public secp256k1 fixture identities are fixed.
@@ -90,17 +113,31 @@ pub fn main() -> u8 fails { std.sys.IoError, std.os.Errno, libp2p.NoiseError } {
             }
             if secured.is_some() { break }
             if std.sys.Stdio.read_in(mut input)? == 0 { return problem("EOF in handshake") }
-            secured = opening.receive(keys, input, mut at, mut output)?
+            match try opening.receive(keys, input, mut at, mut output) {
+                .Ok(value) => { secured = value }
+                .Err(e) => {
+                    if e == libp2p.NoiseError.Stranger {
+                        std.sys.Stdio.eprintln("EXPECTED_PEER_MISMATCH")
+                    }
+                    fail e
+                }
+            }
         }
         let .Some(channel) = secured else { return problem("incomplete handshake") }
         defer channel.session.wipe()
         let remote = channel.peer.peer_id()
         if remote != expected { return problem("unexpected authenticated peer") }
         let hash = std.enc.hex_str(opening.conformance_hash())
-        let status = exchange(mut channel.session, mut input, mut at, control)?
+        let hashes = opening.conformance_hashes()
+        if hashes.len() != 3 { return problem("expected three Noise XX transcript hashes") }
+        let first = std.enc.hex_str(hashes[0])
+        let second = std.enc.hex_str(hashes[1])
+        let third = std.enc.hex_str(hashes[2])
+        let checkpoints = "[\"$first\",\"$second\",\"$third\"]"
+        let status = exchange(mut channel.session, mut input, mut at, control, sizes)?
         if status != 0 { return status }
         let local = keys.peer.peer_id().text()
-        std.sys.Stdio.eprintln("{\"local_peer\":\"$local\",\"remote_peer\":\"${remote.text()}\",\"handshake_hash\":\"$hash\"}")
+        std.sys.Stdio.eprintln("{\"local_peer\":\"$local\",\"remote_peer\":\"${remote.text()}\",\"handshake_hash\":\"$hash\",\"handshake_hashes\":$checkpoints}")
         0
     }
 }

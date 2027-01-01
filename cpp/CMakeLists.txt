@@ -46,22 +46,39 @@ foreach(proto crypto/protobuf/keys security/noise/protobuf/noise)
     list(APPEND messages "${gen}/${proto}.pb.cc")
 endforeach()
 
-# HandshakeState::channelBinding() exposes the final hash. The connection
-# keeps the state private, so forward the getter in a build-only header.
+# The connection keeps HandshakeState private. Snapshot its channel binding
+# in the build copy after each successful Noise message operation.
 set(header libp2p/security/noise/handshake.hpp)
 file(READ "upstream/include/${header}" original)
 string(REPLACE "void connect();"
-    "void connect();\n    auto channelBinding() const { return handshake_state_->channelBinding(); }"
+    "void connect();\n    auto channelBinding() const { return handshake_state_->channelBinding(); }\n    std::vector<Bytes> checkpoints;"
     instrumented "${original}")
 file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${header}"
     CONTENT "${instrumented}" @ONLY)
 
 set(noise "${src}/security/noise")
+file(READ "${noise}/handshake.cpp" source_code)
+string(REPLACE "write_result, handshake_state_->writeMessage({}, payload), cb);"
+    "write_result, handshake_state_->writeMessage({}, payload), cb);\n    checkpoints.push_back(channelBinding().value());"
+    source_code "${source_code}")
+string(REPLACE "self->handshake_state_->readMessage({}, *buffer), cb);"
+    "self->handshake_state_->readMessage({}, *buffer), cb);\n      self->checkpoints.push_back(self->channelBinding().value());"
+    source_code "${source_code}")
+# The callback's bad_address alone does not identify this comparison.
+set(peer_check "if (initiator_ and remote_peer_id_ != remote_id) {")
+string(FIND "${source_code}" "${peer_check}" peer_check_position)
+if(peer_check_position LESS 0)
+    message(FATAL_ERROR "Missing expected peer ID comparison in Noise handshake")
+endif()
+string(REPLACE "${peer_check}"
+    "${peer_check}\n      std::cerr << \"EXPECTED_PEER_MISMATCH\" << std::endl;"
+    source_code "${source_code}")
+file(CONFIGURE OUTPUT "${gen}/handshake.cpp" CONTENT "#include <iostream>\n${source_code}" @ONLY)
 set(logsrc "${soralog_SOURCE_DIR}/src")
 set(keys "${src}/crypto")
 file(GLOB primitives "${noise}/crypto/*.cpp")
 add_executable(cpp-peer peer.cpp ${messages} ${primitives}
-    ${noise}/handshake.cpp
+    ${gen}/handshake.cpp
     ${noise}/handshake_message_marshaller_impl.cpp
     ${noise}/insecure_rw.cpp
     ${noise}/noise_connection.cpp

@@ -6,9 +6,9 @@
 
 -bool control = args is ["initiator", _, "--control"];
 +bool control = args is ["initiator" or "responder", _, "--control"];
- if (!control && args is not ["initiator" or "responder", _])
+ bool transport = args is ["initiator" or "responder", _, "--transport", _, ..];
+ if (!control && !transport && args is not ["initiator" or "responder", _])
  {
-     Console.Error.WriteLine("usage: dotnet-peer <initiator|responder> <expected-remote-peer-id> [--control]");
 --- a/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
 +++ b/dotnet/upstream/libp2p/Libp2p.Core/Identity.cs
 @@ -283,7 +283,12 @@
@@ -27,8 +27,8 @@
                  return MLDsaKeys.Sign(PrivateKey.Data.Span, message);
 --- a/zig/peer.zig
 +++ b/zig/peer.zig
-@@ -36,13 +36,13 @@
-     if (args.len != 3 and !control) return error.ExpectedRoleAndPeerId;
+@@ -64,13 +64,13 @@
+     if (args.len != 3 and !control and !custom) return error.ExpectedRoleAndPeerId;
      const handshake: *const @TypeOf(noise.handshakeInitiator) = if (std.mem.eql(u8, args[1], "initiator"))
          noise.handshakeInitiator
 -    else if (!control and std.mem.eql(u8, args[1], "responder"))

@@ -22,8 +22,13 @@ extern void peer_begin(byte *, const byte *, size_t, byte *, byte *, byte *);
 extern byte *peer_seal(byte *, const byte *, size_t, byte *, byte *, byte *);
 
 static byte *state, *conn;
+static byte inbound[32], hashes[3][32];
+
+// Called from the build copy before an inbound message triggers a reply.
+void peer_capture(void) { memcpy(inbound, conn + peer_layout.hash, sizeof(inbound)); }
 static _Alignas(16) byte scratch[LIBP2P_SCRATCH_SIZE];
-static _Alignas(16) byte frame[65536];
+enum { MAX_PLAIN = UINT16_MAX - 16, MAX_PAYLOAD = 131039 };
+static _Alignas(16) byte frame[2 + UINT16_MAX];
 
 static void check(bool ok, const char *what) {
     if (!ok) {
@@ -133,39 +138,53 @@ static void handshake(bool initiator) {
             size_t len = read_frame();
             check(!peer_message(conn, frame, len, NULL, state, scratch), "libp2p_noise_message");
         }
+        bool read_and_replied = step < 3 && initiator == (step == 2);
+        memcpy(hashes[step - 1], read_and_replied ? inbound : conn + peer_layout.hash, 32);
     }
     check(word(conn + peer_layout.flags) & peer_layout.transport, "missing transport");
 }
 
 static void send_message(const byte *msg, size_t len) {
-    byte *end = peer_seal(conn, msg, len, frame, state, scratch);
-    check(end == frame + len + 18, "libp2p_noise_seal");
-    write_frame(frame, len + 18);
+    while (len) {
+        size_t chunk = len < MAX_PLAIN ? len : MAX_PLAIN;
+        byte *end = peer_seal(conn, msg, chunk, frame, state, scratch);
+        check(end == frame + chunk + 18, "libp2p_noise_seal");
+        write_frame(frame, chunk + 18);
+        msg += chunk;
+        len -= chunk;
+    }
 }
 
 static void exchange(bool control, const byte *expected, size_t len) {
+    static byte received[MAX_PAYLOAD];
+    check(len <= sizeof(received), "payload size");
     if (control)
         send_message(expected, len);
-    size_t size = read_frame();
-    check(!peer_open(conn, frame, size, NULL, state, scratch), "libp2p_noise_open");
-    byte *plain = scratch + peer_layout.plain;
-    check(word(scratch + peer_layout.plain_len) == len && !memcmp(plain, expected, len),
-          "plaintext");
+    for (size_t at = 0; at < len;) {
+        size_t size = read_frame();
+        check(!peer_open(conn, frame, size, NULL, state, scratch), "libp2p_noise_open");
+        size_t n = word(scratch + peer_layout.plain_len);
+        check(n && n <= MAX_PLAIN && n <= len - at, "plaintext length");
+        memcpy(received + at, scratch + peer_layout.plain, n);
+        at += n;
+    }
+    check(!memcmp(received, expected, len), "plaintext");
     if (!control)
-        send_message(plain, len);
+        send_message(received, len);
 }
 
-int main(int argc, char **argv) {
-    bool control = argc == 4 && !strcmp(argv[3], "--control");
-    check(argc == 3 || control, "expected role, peer ID and optional --control");
-    bool initiator = !strcmp(argv[1], "initiator");
-    check(initiator || (!control && !strcmp(argv[1], "responder")), "role");
-    init(initiator, control);
-    handshake(initiator);
-    char local[2 * LIBP2P_MAX_PEER_ID + 1], remote[sizeof(local)];
-    base58(local, state + peer_layout.local, word(state + peer_layout.local_len));
-    base58(remote, conn + peer_layout.remote, word(conn + peer_layout.remote_len));
-    check(!strcmp(remote, argv[2]), "unexpected peer ID");
+static size_t transport_size(const char *arg) {
+    size_t size = 0;
+    for (; *arg; ++arg) {
+        check(*arg >= '0' && *arg <= '9', "invalid transport size");
+        size = size * 10 + (*arg - '0');
+        check(size <= MAX_PAYLOAD, "invalid transport size");
+    }
+    check(size > 0, "invalid transport size");
+    return size;
+}
+
+static void default_exchange(bool control) {
     byte octets[256], large[4096];
     for (size_t i = 0; i < sizeof(octets); ++i)
         octets[i] = (byte)i;
@@ -174,11 +193,52 @@ int main(int argc, char **argv) {
     exchange(control, (const byte *)"ethlib", 6);
     exchange(control, octets, sizeof(octets));
     exchange(control, large, sizeof(large));
+}
+
+int main(int argc, char **argv) {
+    bool control = argc == 4 && !strcmp(argv[3], "--control");
+    bool transport = argc >= 5 && !strcmp(argv[3], "--transport");
+    check(argc == 3 || control || transport,
+          "expected role, peer ID and optional --control or --transport SIZE...");
+    bool initiator = !strcmp(argv[1], "initiator");
+    check(initiator || (!control && !strcmp(argv[1], "responder")), "role");
+    size_t *sizes = NULL;
+    if (transport) {
+        sizes = calloc(argc - 4, sizeof(*sizes));
+        check(sizes != NULL, "sizes allocation");
+        for (int i = 4; i < argc; ++i)
+            sizes[i - 4] = transport_size(argv[i]);
+    }
+    init(initiator, control);
+    handshake(initiator);
+    char local[2 * LIBP2P_MAX_PEER_ID + 1], remote[sizeof(local)];
+    base58(local, state + peer_layout.local, word(state + peer_layout.local_len));
+    base58(remote, conn + peer_layout.remote, word(conn + peer_layout.remote_len));
+    check(!strcmp(remote, argv[2]), "unexpected peer ID");
+    if (transport) {
+        static byte expected[MAX_PAYLOAD];
+        for (int i = 0; i < argc - 4; ++i) {
+            size_t len = sizes[i];
+            for (size_t j = 0; j < len; ++j)
+                expected[j] = (byte)((j + len) % 251);
+            exchange(false, expected, len);
+        }
+        free(sizes);
+    } else {
+        default_exchange(control);
+    }
     fprintf(stderr, "{\"local_peer\":\"%s\",\"remote_peer\":\"%s\",\"handshake_hash\":\"", local,
             remote);
     for (size_t i = 0; i < 32; ++i)
         fprintf(stderr, "%02x", conn[peer_layout.hash + i]);
-    fprintf(stderr, "\"}\n");
+    fprintf(stderr, "\",\"handshake_hashes\":[");
+    for (size_t j = 0; j < 3; ++j) {
+        fprintf(stderr, "%s\"", j ? "," : "");
+        for (size_t i = 0; i < 32; ++i)
+            fprintf(stderr, "%02x", hashes[j][i]);
+        fprintf(stderr, "\"");
+    }
+    fprintf(stderr, "]}\n");
     free(state);
     return 0;
 }

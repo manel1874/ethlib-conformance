@@ -32,7 +32,11 @@ fn send(frame: &[u8]) -> io::Result<()> {
     output.flush()
 }
 
-fn handshake(initiator: bool, identity: &[u8; 32]) -> io::Result<(Handshake, PeerId)> {
+fn hex(hash: [u8; 32]) -> String {
+    hash.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn handshake(initiator: bool, identity: &[u8; 32]) -> io::Result<(Handshake, PeerId, Vec<String>)> {
     let mut rng = File::open("/dev/urandom")?;
     let mut static_key = [0; 32];
     let mut ephemeral = [0; 32];
@@ -53,8 +57,10 @@ fn handshake(initiator: bool, identity: &[u8; 32]) -> io::Result<(Handshake, Pee
     }
     .map_err(noise_error)?;
     let mut output = Vec::new();
+    let mut hashes = Vec::new();
     if initiator {
         state.start(&mut output).map_err(noise_error)?;
+        hashes.push(hex(state.handshake_hash()));
         send(&output)?;
     }
     while !state.is_complete() {
@@ -64,9 +70,13 @@ fn handshake(initiator: bool, identity: &[u8; 32]) -> io::Result<(Handshake, Pee
         if step.consumed != frame.len() {
             return Err(io::Error::other("incomplete handshake frame"));
         }
+        if !output.is_empty() {
+            hashes.push(hex(state.before_reply));
+        }
+        hashes.push(hex(state.handshake_hash()));
         send(&output)?;
     }
-    Ok((state, local))
+    Ok((state, local, hashes))
 }
 
 fn seal_and_send(transport: &mut Transport, data: &[u8]) -> io::Result<()> {
@@ -75,22 +85,28 @@ fn seal_and_send(transport: &mut Transport, data: &[u8]) -> io::Result<()> {
     send(&frame)
 }
 
-fn exchange(mut transport: Transport, control: bool) -> io::Result<()> {
-    for expected in [
-        b"ethlib".to_vec(),
-        (0..=255).collect(),
-        b"noise-xx".repeat(512),
-    ] {
+fn exchange(
+    mut transport: Transport,
+    control: bool,
+    rounds: impl Iterator<Item = Vec<u8>>,
+) -> io::Result<()> {
+    for expected in rounds {
         if control {
             seal_and_send(&mut transport, &expected)?;
         }
-        let frame = read_frame()?;
         let mut plaintext = Vec::new();
-        let consumed = transport
-            .open(&frame, &mut plaintext)
-            .map_err(noise_error)?;
-        if consumed != frame.len() || plaintext != expected {
-            return Err(io::Error::other("unexpected transport frame or plaintext"));
+        while plaintext.len() < expected.len() {
+            let frame = read_frame()?;
+            let before = plaintext.len();
+            let consumed = transport
+                .open(&frame, &mut plaintext)
+                .map_err(noise_error)?;
+            if consumed != frame.len() || plaintext.len() == before {
+                return Err(io::Error::other("unexpected transport frame"));
+            }
+        }
+        if plaintext != expected {
+            return Err(io::Error::other("unexpected plaintext"));
         }
         if !control {
             seal_and_send(&mut transport, &plaintext)?;
@@ -99,23 +115,57 @@ fn exchange(mut transport: Transport, control: bool) -> io::Result<()> {
     Ok(())
 }
 
+fn messages(args: &[String]) -> io::Result<impl Iterator<Item = Vec<u8>>> {
+    let mut defaults = Vec::new();
+    if args.is_empty() {
+        defaults = vec![
+            b"ethlib".to_vec(),
+            (0..=255).collect(),
+            b"noise-xx".repeat(512),
+        ];
+    }
+    let mut sizes = Vec::new();
+    for arg in args {
+        let n: usize = arg.parse().map_err(io::Error::other)?;
+        if !arg.bytes().all(|c| c.is_ascii_digit()) || !(1..=131039).contains(&n) {
+            return Err(io::Error::other("invalid transport size"));
+        }
+        sizes.push(n);
+    }
+    Ok(defaults.into_iter().chain(
+        sizes
+            .into_iter()
+            .map(|n| (0..n).map(|i| ((i + n) % 251) as u8).collect()),
+    ))
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let (initiator, expected, control) = match args.as_slice() {
-        [role, id] if role == "initiator" => (true, id, false),
-        [role, id] if role == "responder" => (false, id, false),
-        [role, id, flag] if role == "initiator" && flag == "--control" => (true, id, true),
+    let [role, id, options @ ..] = args.as_slice() else {
+        return Err(io::Error::other("expected role and peer ID"));
+    };
+    let initiator = match role.as_str() {
+        "initiator" => true,
+        "responder" => false,
+        _ => return Err(io::Error::other("invalid role")),
+    };
+    let control = initiator && options == ["--control"];
+    let sizes = match options {
+        [] => &[][..],
+        [_] if control => &[],
+        [flag, sizes @ ..] if flag == "--transport" && !sizes.is_empty() => sizes,
         _ => {
             return Err(io::Error::other(
-                "expected role, peer ID and optional --control",
+                "expected --control or --transport SIZE...",
             ));
         }
     };
-    let expected = PeerId::from_base58(expected.as_bytes())
+    let rounds = messages(sizes)?;
+    let expected = PeerId::from_base58(id.as_bytes())
         .map_err(|_| io::Error::other("invalid expected peer ID"))?;
     let mut identity = [0; 32];
     identity[31] = if control { 1 } else { 2 };
-    let (state, local) = handshake(initiator, &identity)?;
+    let (state, local, hashes) = handshake(initiator, &identity)?;
     let remote_static = state
         .remote_static()
         .ok_or_else(|| io::Error::other("missing remote static"))?;
@@ -124,14 +174,14 @@ fn main() -> io::Result<()> {
     if remote != expected {
         return Err(io::Error::other("peer ID mismatch"));
     }
-    let hash: String = state
-        .handshake_hash()
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect();
-    exchange(state.into_transport().map_err(noise_error)?, control)?;
+    let hash = hex(state.handshake_hash());
+    exchange(
+        state.into_transport().map_err(noise_error)?,
+        control,
+        rounds,
+    )?;
     eprintln!(
-        r#"{{"local_peer":"{}","remote_peer":"{}","handshake_hash":"{hash}"}}"#,
+        r#"{{"local_peer":"{}","remote_peer":"{}","handshake_hash":"{hash}","handshake_hashes":{hashes:?}}}"#,
         base58(local)?,
         base58(remote)?
     );

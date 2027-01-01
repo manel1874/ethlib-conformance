@@ -46,6 +46,9 @@ add_executable(c-peer peer.c ${peer_sources}
 target_include_directories(c-peer PRIVATE upstream/include upstream/include/protocol/tcp
     ${ext}/sha3 ${ext}/wjcryptlib/lib)
 target_link_libraries(c-peer PRIVATE noiseprotocol libtomcrypt eddsa-static secp256k1 Threads::Threads)
+# Redirect only the libp2p caller. The wrappers in peer.c call the original noise-c functions.
+set_source_files_properties(upstream/src/protocol/noise/protocol_noise.c PROPERTIES
+    COMPILE_DEFINITIONS "noise_handshakestate_write_message=observe_write;noise_handshakestate_read_message=observe_read")
 # Namespace internal noise-c symbols that overlap with libeddsa and sha3.
 target_compile_definitions(noiseprotocol PRIVATE ed25519_sign=noisec_ed25519_sign
     shake128_absorb=noisec_shake128_absorb)

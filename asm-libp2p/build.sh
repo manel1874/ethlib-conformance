@@ -32,8 +32,19 @@ checkout "$crypto" asm-crypto "$(sed -n 's/^crypto=//p' upstream/platform/deps.s
 checkout "$quic" asm-quic "$(sed -n 's/^quic=//p' upstream/platform/deps.sh)"
 
 mkdir -p build
+# A single noise_message call can read one message and prepare the next.
+# Capture the inbound hash before loading the reply payload in either role.
+awk '
+    /ST_PAYLOAD_LEN/ {
+        if (sub(/^31:/,"   ")) print "31:"
+        print "    PEER_READ_HASH"
+        count++
+    }
+    {print}
+    END {if (count != 2) exit 1}
+' "upstream/asm/core/$isa/noise.s" > build/noise.s
 set -- build/bridge.o build/quic.o
-clang -Iupstream/include -I"$crypto/include" -I"$quic/include" \
+clang -Ibuild -Iupstream/include -I"$crypto/include" -I"$quic/include" \
     -I"upstream/platform/$os" -I"upstream/asm/core/$isa" -c bridge.S -o build/bridge.o
 clang -I"$quic/include" -I"$crypto/include" -I"$quic/platform/$os" \
     -I"$quic/asm/core/$isa" -c "$quic/asm/core/$isa/quic.s" -o build/quic.o

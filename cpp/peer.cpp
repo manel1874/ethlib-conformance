@@ -1,5 +1,6 @@
 #include <fmt/ranges.h>
 
+#include <charconv>
 #include <iostream>
 #include <libp2p/basic/read.hpp>
 #include <libp2p/basic/write.hpp>
@@ -17,6 +18,7 @@
 #include <numeric>
 #include <stdexcept>
 #include <string_view>
+#include <vector>
 
 namespace {
 using namespace libp2p;
@@ -69,7 +71,23 @@ class Pipe final : public connection::LayerConnection {
 };
 
 void checkEchoes(const std::shared_ptr<connection::SecureConnection> &stream,
-                 bool control) {
+                 bool control, const std::vector<size_t> &sizes) {
+  auto check = [](outcome::result<void> result) { result.value(); };
+  auto echo = [&](const Bytes &expected) {
+    if (control) libp2p::write(stream, expected, check);
+    Bytes received(expected.size());
+    libp2p::read(stream, received, check);
+    if (received != expected) throw std::runtime_error("plaintext mismatch");
+    if (!control) libp2p::write(stream, received, check);
+  };
+  if (!sizes.empty()) {
+    for (size_t n : sizes) {
+      Bytes payload(n);
+      for (size_t i = 0; i < n; ++i) payload[i] = (i + n) % 251;
+      echo(payload);
+    }
+    return;
+  }
   Bytes octets(256);
   std::iota(octets.begin(), octets.end(), 0);
   Bytes large;
@@ -77,18 +95,13 @@ void checkEchoes(const std::shared_ptr<connection::SecureConnection> &stream,
   for (int i = 0; i < 512; ++i)
     large.insert(large.end(), word.begin(), word.end());
 
-  auto check = [](outcome::result<void> result) { result.value(); };
-  for (const auto &expected :
-       {Bytes{'e', 't', 'h', 'l', 'i', 'b'}, octets, large}) {
-    if (control) libp2p::write(stream, expected, check);
-    Bytes received(expected.size());
-    libp2p::read(stream, received, check);
-    if (received != expected) throw std::runtime_error("plaintext mismatch");
-    if (!control) libp2p::write(stream, received, check);
-  }
+  echo(Bytes{'e', 't', 'h', 'l', 'i', 'b'});
+  echo(octets);
+  echo(large);
 }
 
-void run(bool initiator, const peer::PeerId &expected, bool control) {
+void run(bool initiator, const peer::PeerId &expected, bool control,
+         const std::vector<size_t> &sizes) {
   log::setLoggingSystem(std::make_shared<soralog::LoggingSystem>());
   auto rng = std::make_shared<crypto::random::BoostRandomGenerator>();
   auto provider = std::make_shared<crypto::CryptoProviderImpl>(
@@ -115,23 +128,39 @@ void run(bool initiator, const peer::PeerId &expected, bool control) {
   auto remote = stream->remotePeer().value();
   if (remote != expected) throw std::runtime_error("unexpected peer ID");
   auto digest = handshake->channelBinding().value();
-  checkEchoes(stream, control);
+  checkEchoes(stream, control, sizes);
   std::cerr << R"({"local_peer":")" << stream->localPeer().value().toBase58()
             << R"(","remote_peer":")" << remote.toBase58()
             << R"(","handshake_hash":")"
-            << fmt::format("{:02x}", fmt::join(digest, "")) << "\"}\n";
+            << fmt::format("{:02x}", fmt::join(digest, ""))
+            << R"(","handshake_hashes":[)";
+  for (size_t i = 0; i < handshake->checkpoints.size(); ++i) {
+    if (i) std::cerr << ',';
+    std::cerr << fmt::format("\"{:02x}\"", fmt::join(handshake->checkpoints[i], ""));
+  }
+  std::cerr << "]}\n";
 }
 }  // namespace
 
 int main(int argc, char **argv) try {
   bool control = argc == 4 && std::string_view(argv[3]) == "--control";
-  if (argc != 3 && !control)
-    throw std::runtime_error("expected role, peer ID and optional --control");
+  bool transport = argc > 4 && std::string_view(argv[3]) == "--transport";
+  if (argc != 3 && !control && !transport)
+    throw std::runtime_error("expected role, peer ID and optional --control or --transport SIZE ...");
+  std::vector<size_t> sizes;
+  for (int i = 4; i < argc; ++i) {
+    std::string_view arg(argv[i]);
+    size_t n;
+    auto [end, error] = std::from_chars(arg.begin(), arg.end(), n);
+    if (error != std::errc{} || end != arg.end() || n == 0 || n > 131039)
+      throw std::runtime_error("expected transport size in 1..131039");
+    sizes.push_back(n);
+  }
   const std::string_view role(argv[1]);
   if (role != "initiator" && (role != "responder" || control))
     throw std::runtime_error("invalid role");
   run(role == "initiator", libp2p::peer::PeerId::fromBase58(argv[2]).value(),
-      control);
+      control, sizes);
   return 0;
 } catch (const std::exception &error) {
   std::cerr << error.what() << '\n';

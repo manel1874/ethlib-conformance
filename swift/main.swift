@@ -13,7 +13,14 @@ enum NoiseUpgrader {
 }
 
 enum AdapterError: Error {
-    case usage, unexpectedEOF, identityMismatch, plaintextMismatch
+    case usage, unexpectedEOF, identityMismatch, plaintextMismatch, missingTranscript
+}
+
+struct Report: Encodable {
+    let local_peer: String
+    let remote_peer: String
+    let handshake_hash: String
+    let handshake_hashes: [String]
 }
 
 // The same two public test identities as Oracle.lean, encoded as libp2p PrivateKey.
@@ -26,8 +33,14 @@ func fixture(_ scalar: UInt8) throws -> PeerID {
 
 func exchange(_ args: [String]) throws {
     let control = args.count == 3 && args[2] == "--control" && args[0] == "initiator"
-    guard (args.count == 2 || control), ["initiator", "responder"].contains(args[0]) else {
+    let transport = args.count > 3 && args[2] == "--transport"
+    guard (args.count == 2 || control || transport), ["initiator", "responder"].contains(args[0]) else {
         throw AdapterError.usage
+    }
+    let sizes = try args.dropFirst(3).map { arg -> Int in
+        guard arg.utf8.allSatisfy({ (48...57).contains($0) }),
+              let n = Int(arg), (1...131039).contains(n) else { throw AdapterError.usage }
+        return n
     }
     let local = try fixture(control ? 1 : 2)
     let expected = try PeerID(cid: args[1])
@@ -68,9 +81,7 @@ func exchange(_ args: [String]) throws {
         throw AdapterError.identityMismatch
     }
 
-    let payloads = [Array("ethlib".utf8), Array(UInt8.min...UInt8.max),
-                    Array(String(repeating: "noise-xx", count: 512).utf8)]
-    for payload in payloads {
+    func echo(_ payload: [UInt8]) throws {
         if control {
             try channel.writeOutbound(ByteBuffer(bytes: payload))
             try flush()
@@ -89,7 +100,22 @@ func exchange(_ args: [String]) throws {
             try flush()
         }
     }
-    let report = ["local_peer": local.b58String, "remote_peer": remote.b58String]
+    if transport {
+        for n in sizes {
+            try echo((0..<n).map { UInt8(($0 + n) % 251) })
+        }
+    } else {
+        try echo(Array("ethlib".utf8))
+        try echo(Array(UInt8.min...UInt8.max))
+        try echo(Array(String(repeating: "noise-xx", count: 512).utf8))
+    }
+    let hashes = handler.checkpoints.withLockedValue { $0 }
+    guard hashes.count == 3, hashes.allSatisfy({ $0.count == 32 }) else {
+        throw AdapterError.missingTranscript
+    }
+    let hex = hashes.map { hash in hash.map { String(format: "%02x", $0) }.joined() }
+    let report = Report(local_peer: local.b58String, remote_peer: remote.b58String,
+                        handshake_hash: hex[2], handshake_hashes: hex)
     try FileHandle.standardError.write(contentsOf: JSONEncoder().encode(report))
 }
 

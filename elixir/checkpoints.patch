@@ -1,0 +1,14 @@
+--- a/lib/libp2p/noise.ex
++++ b/lib/libp2p/noise.ex
+@@ -234,4 +234,5 @@
+     st = mix_hash(st, <<>>)
+
++    st = Map.put(st, :before_reply, st.h)
+     # generate responder ephemeral
+     {e_pub, e_priv} = :crypto.generate_key(:ecdh, :x25519)
+@@ -286,4 +287,5 @@
+     st = verify_handshake_payload!(st, payload, rs_pub)
+
++    st = Map.put(st, :before_reply, st.h)
+     # encrypt our static noise pubkey
+     {enc_s, st} = encrypt_and_hash(st, st.s_pub)

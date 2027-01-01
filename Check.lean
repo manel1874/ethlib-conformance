@@ -1,3 +1,16 @@
-import EthLib.Networking.Proofs.Noise
+import Transport
 
 #print axioms EthLib.Networking.Noise.complete_authenticates
+#print axioms Conformance.complete_observed
+#print axioms Conformance.incomplete_wrong_phase
+#print axioms Conformance.signature_rejected
+#print axioms Conformance.incomplete_transport
+#print axioms Conformance.unexpected_peer
+#print axioms Conformance.expected_peer_starts_transport
+#print axioms Conformance.channel_result
+#print axioms Conformance.authenticated_transport_sound
+#print axioms Conformance.complementary_directions
+#print axioms Conformance.frame_size
+#print axioms Conformance.frame_roundtrip
+#print axioms Conformance.encrypt_keyed_step
+#print axioms Conformance.decrypt_keyed_step
