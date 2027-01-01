@@ -91,8 +91,9 @@ fn run(init: std.process.Init) !void {
     var output_buf: [8192]u8 = undefined;
     var input = std.Io.File.stdin().readerStreaming(init.io, &input_buf);
     var output = std.Io.File.stdout().writerStreaming(init.io, &output_buf);
-    var scratch: [8192]u8 = undefined;
-    var payload: [8192]u8 = undefined;
+    // The caller supplies both receive buffers for the handshake.
+    var scratch: [std.math.maxInt(u16)]u8 = undefined;
+    var payload: [std.math.maxInt(u16)]u8 = undefined;
     var muxers: std.ArrayList([]const u8) = .empty;
     var connection = try handshake(
         allocator,

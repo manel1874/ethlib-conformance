@@ -1,4 +1,4 @@
-"""Regression tests for the two 100-session schedules and their archived evidence."""
+"""Regression tests for the 100-session schedules and their archived evidence."""
 
 import itertools
 import json
@@ -6,7 +6,9 @@ import unittest
 from collections import Counter
 from unittest.mock import patch
 
+import authentication
 import delivery
+import payload_cases
 import run
 import studies
 import transport
@@ -43,6 +45,103 @@ class FieldOrders(unittest.TestCase):
         ]:
             with self.subTest(payload=payload), self.assertRaises(ValueError):
                 studies.fixture_fields(payload)
+
+
+class PayloadCases(unittest.TestCase):
+    def test_unknown_field_placements(self):
+        cases, plan, metadata = payload_cases.study_cases("forward")
+        expected = {
+            f"{kind}/{where}": 6
+            for kind in ("varint", "fixed64", "bytes", "fixed32")
+            for where in ("before-key", "before-signature", "before-extensions", "last")
+        }
+        self.assertEqual(Counter(plan), expected | {"control": 4})
+        for role in run.ROLES:
+            original = cases[role]["control"].payload
+            parts = list(studies.fixture_fields(original).values())
+            self.assertEqual(len(parts), 3)
+            for label in expected:
+                kind, where = label.split("/")
+                i = payload_cases.POSITIONS.index(where)
+                value = cases[role][label]
+                self.assertEqual(value.original, original)
+                self.assertEqual(
+                    value.payload,
+                    b"".join([*parts[:i], payload_cases.UNKNOWN[kind], *parts[i:]]),
+                )
+            self.assertEqual(
+                len({v["payload_sha256"] for v in metadata[role].values()}), 17
+            )
+
+    def test_size_targets_in_both_roles(self):
+        cases, plan, metadata = payload_cases.study_cases("sizes")
+        targets = (127, 128, 255, 256, 16383, 16384, 32767, 32768)
+        labels = {"control/omitted", "control/empty", "control/small"}
+        for layer in ("extension", "payload", "message"):
+            for n in targets[2:] if layer == "message" else targets:
+                labels.add(f"{layer}/{n}")
+        self.assertEqual(Counter(plan), {label: 4 for label in labels})
+        for role in run.ROLES:
+            base = cases[role]["control/omitted"].payload
+            self.assertEqual(len(base), 112)
+            for label in labels:
+                case = cases[role][label]
+                info = metadata[role][label]
+                self.assertEqual(case.original, case.payload)
+                self.assertTrue(case.payload.startswith(base))
+                layer, target = label.split("/")
+                if layer != "control":
+                    self.assertEqual(info[layer + "_bytes"], int(target))
+                self.assertEqual(
+                    info["message_bytes"],
+                    len(case.payload) + (96 if role == "initiator" else 64),
+                )
+                self.assertLessEqual(info["message_bytes"], 65535)
+                if case.extension_size is not None:
+                    ext = payload_cases.extension(case.extension_size)
+                    self.assertEqual(len(ext), case.extension_size)
+                    if ext:
+                        self.assertTrue(ext.startswith(bytes.fromhex("8a40")))
+                    self.assertEqual(
+                        case.payload[len(base) :],
+                        b"\x22" + payload_cases.varint(len(ext)) + ext,
+                    )
+
+    def test_length_prefixes(self):
+        for size, wire in (
+            (127, "7f"),
+            (128, "8001"),
+            (255, "ff01"),
+            (256, "8002"),
+            (16383, "ff7f"),
+            (16384, "808001"),
+            (32767, "ffff01"),
+            (32768, "808002"),
+        ):
+            self.assertEqual(payload_cases.varint(size), bytes.fromhex(wire))
+        with self.assertRaises(ValueError):
+            payload_cases.value_size(130, b"\x22")
+
+    @unittest.skipUnless(
+        run.ORACLE.is_file(), "build the Lean oracle with make check-proof"
+    )
+    def test_ethlib_authenticates_every_variant(self):
+        # The existing identity check pairs each signed payload with a second
+        # fixture so that the oracle also checks the two distinct peer IDs.
+        pair = run.signed_fixtures()[0]
+        for study in ("forward", "sizes"):
+            by_role, _, _ = payload_cases.study_cases(study)
+            for role, cases in by_role.items():
+                for label, case in cases.items():
+                    with self.subTest(study=study, role=role, label=label):
+                        first = dict(
+                            pair["initiator"],
+                            static=case.static.hex(),
+                            payload=case.payload.hex(),
+                        )
+                        authentication.identity_checks(
+                            run.ORACLE, dict(pair, initiator=first)
+                        )
 
 
 class StreamDelivery(unittest.TestCase):
@@ -103,11 +202,11 @@ class StreamDelivery(unittest.TestCase):
 
 
 class RecordedStudies(unittest.TestCase):
-    def read(self, name, plan, peers=run.ALL_PEERS, c_revision=FIXES["c"]):
+    def read(self, stem, plan, peers=run.ALL_PEERS, c_revision=FIXES["c"]):
         report = json.loads(
-            (run.ROOT / "results" / "studies" / f"{name}.json").read_text()
+            (run.ROOT / "results" / "studies" / f"{stem}.json").read_text()
         )
-        study = "delivery" if name == "delivery" else "order"
+        study = stem if stem in ("delivery", "forward", "sizes") else "order"
         self.assertEqual(report["study"], study)
         self.assertEqual(report["suite"], run.SUITE.decode())
         self.assertEqual(report["peers"], list(peers))
@@ -199,6 +298,59 @@ class RecordedStudies(unittest.TestCase):
             self.assertTrue(identity["expected_identity_key"])
             self.assertTrue(identity["compact_as_der_verified"])
 
+    def read_payload_study(self, study):
+        _, plan, metadata = payload_cases.study_cases(study)
+        report = self.read(study, plan, c_revision=C_BOTH)
+        self.assertEqual(report["cases"], metadata)
+        self.assertEqual(report["echo_bytes"], [6, 256, 4096])
+        for row in report["sessions"]:
+            info = metadata[row["role"]][row["case"]]
+            index = info["message"] - 1
+            self.assertEqual(row["handshake_bytes"][index], info["message_bytes"])
+            if row["status"] != "pass":
+                self.assertEqual(row["status"], "failed")
+                self.assertEqual(len(row["handshake_bytes"]), index + 1)
+        return report
+
+    def test_recorded_forward_compatibility(self):
+        report = self.read_payload_study("forward")
+        self.assertEqual(report["counts"], {"pass": 3608, "failed": 192})
+        self.assertEqual(report["checkpoints"], 10824)
+        for row in report["sessions"]:
+            kind, _, where = row["case"].partition("/")
+            name = row["adapter"]
+            if name == "c" and where in ("before-key", "before-signature"):
+                self.assertIn("C Noise handshake returned -2", row["error"])
+            elif name == "elixir" and kind in ("fixed32", "fixed64"):
+                wire = 5 if kind == "fixed32" else 1
+                self.assertIn(f"unsupported protobuf wire type {wire}", row["error"])
+            else:
+                self.assertEqual(row["status"], "pass")
+
+    def test_recorded_handshake_sizes(self):
+        report = self.read_payload_study("sizes")
+        self.assertEqual(report["counts"], {"pass": 3464, "failed": 336})
+        self.assertEqual(report["checkpoints"], 10392)
+        for row in report["sessions"]:
+            name = row["adapter"]
+            info = report["cases"][row["role"]][row["case"]]
+            message = info["message_bytes"]
+            payload = info["payload_bytes"]
+            if name == "needlefish" and message > 2048:
+                self.assertIn("InvalidMessage", row["error"])
+            elif name == "leanp2p" and payload > 8192:
+                self.assertIn(f"payloadTooLarge {payload}", row["error"])
+            elif name == "kotlin" and message >= 32768:
+                self.assertIn(
+                    f"NegativeArraySizeException: {message - 65536}", row["error"]
+                )
+            elif name == "kotlin" and payload > 8192:
+                self.assertIn("Could not read Noise message", row["error"])
+            elif name == "zig" and (info["extension_bytes"] or 0) > 16384:
+                self.assertIn("LengthDelimitedTooLong", row["error"])
+            else:
+                self.assertEqual(row["status"], "pass")
+
     def test_recorded_streams(self):
         report = self.read("delivery", delivery.plan())
         self.assertEqual(report["counts"], {"pass": 3800})
@@ -225,7 +377,9 @@ class RecordedStudies(unittest.TestCase):
             self.check_writes(
                 row["case"], trace["to_ethlib"], rx + trace["received"], False
             )
-        self.assertEqual((adapter_splits, ethlib_splits, batches), (78660, 10336, 12616))
+        self.assertEqual(
+            (adapter_splits, ethlib_splits, batches), (78660, 10336, 12616)
+        )
 
     def check_writes(self, mode, evidence, lengths, to_adapter):
         # A frame boundary missing from cumulative write lengths is a batch.

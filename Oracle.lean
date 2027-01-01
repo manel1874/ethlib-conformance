@@ -1,4 +1,4 @@
-import PayloadOrder
+import UnknownFields
 import Streaming
 import Lean.Data.Json
 
@@ -101,34 +101,34 @@ private def roundBytes (n : Nat) : ByteArray := Id.run do
   for i in [:n] do out := out.push (UInt8.ofNat ((n + i) % 251))
   return out
 
--- Send an alternative protobuf ordering only after checking its decoded fields
--- against the normal signed payload for this static key. Preserve the actual
--- encrypted write and the post-write completion check from writeLibp2p.
-private def writeOrdered (s : Libp2pState) (original ordered : ByteArray) :
-    IO (Libp2pState × ByteArray) := do
+-- Check the variant against the proved family and the signed fixture before
+-- sending those exact bytes. Keep the completion check from writeLibp2p.
+private def writeVariant (s : Libp2pState) (original variant : ByteArray)
+    (allowed : Payload → List ByteArray) : IO (Libp2pState × ByteArray) := do
   let staticPub := EthLib.Cryptography.X25519.publicKey s.handshake.staticKey
-  let decoded ← checkResult "ordered payload" (decodePayload ordered)
-  unless (Conformance.payloadOrders decoded).contains ordered do
-    throw (IO.userError "outside the proved field orders")
+  let decoded ← checkResult "variant payload" (decodePayload variant)
+  unless (allowed decoded).contains variant do
+    throw (IO.userError "outside the proved payload variants")
   let canonical ← checkResult "encode payload" (encodePayload decoded)
   let signed ← checkResult "make payload" (makePayload (identity 1) staticPub decoded.extensions)
   unless canonical == original && signed == original do
-    throw (IO.userError "ordered fields differ from the signed fixture")
-  let auth ← checkResult "authenticate ordered payload" (authenticatePayload staticPub ordered)
+    throw (IO.userError "known fields differ from the signed fixture")
+  let auth ← checkResult "authenticate payload variant" (authenticatePayload staticPub variant)
   unless (remoteInfo auth).2.1 == (← peer 1) do
-    throw (IO.userError "unexpected ordered fixture identity")
-  let (handshake, message) ← checkResult "write ordered payload" (writeMessage s.handshake ordered)
+    throw (IO.userError "unexpected fixture identity")
+  let (handshake, message) ← checkResult "write payload variant" (writeMessage s.handshake variant)
   let next := { s with handshake := handshake }
   if handshake.step == 3 then
-    let _ ← checkResult "ordered completion" (complete next)
+    let _ ← checkResult "variant completion" (complete next)
   return (next, message)
 
 private def exchange (initiator : Bool) (fixture : Bool := false)
-    (sizes : List Nat := []) (frameLimit : Nat := 65519) (ordered : Bool := false) : IO Unit := do
+    (sizes : List Nat := []) (frameLimit : Nat := 65519)
+    (allowed : Option (Payload → List ByteArray) := none) : IO Unit := do
   -- The runner supplies local fixture records before it relays any peer frames.
   let localKey ← if fixture then checkResult "fixture static" (readKey (← recv)) else fresh
   let expected ← if fixture then some <$> recv else pure none
-  let variant ← if ordered then some <$> recv else pure none
+  let variant ← if allowed.isSome then some <$> recv else pure none
   let mut s := initializeLibp2p initiator localKey (← fresh)
   let mut hashes := #[]
   for n in [1:4] do
@@ -137,9 +137,9 @@ private def exchange (initiator : Bool) (fixture : Bool := false)
       let ext ← match payload with
         | some bytes => do pure (← checkResult "fixture payload" (decodePayload bytes)).extensions
         | none => pure none
-      let (next, msg) ← match payload, variant with
-        | some bytes, some alternative => writeOrdered s bytes alternative
-        | _, _ => do
+      let (next, msg) ← match payload, variant, allowed with
+        | some bytes, some alternative, some family => writeVariant s bytes alternative family
+        | _, _, _ => do
           let result ← checkResult s!"write {n}" (writeLibp2p s (identity 1) ext)
           if let some bytes := payload then
             let (_, wanted) ← checkResult "fixture write" (writeMessage s.handshake bytes)
@@ -181,10 +181,10 @@ private def exchange (initiator : Bool) (fixture : Bool := false)
     unless echoed == plain do throw (IO.userError s!"echo differs for {plain.size} bytes")
     sent := sent.push tx.nonce.toNat
     received := received.push rx.nonce.toNat
-  let orderedDigest := variant.map fun bytes =>
+  let variantDigest := variant.map fun bytes =>
     (EthLib.Cryptography.Hash.Sha256.hash32 bytes).toArray.map UInt8.toNat
   let report := Lean.Json.mkObj [
-    ("ordered_payload_digest", Lean.toJson orderedDigest),
+    ("variant_payload_digest", Lean.toJson variantDigest),
     ("send_nonces", Lean.toJson sent),
     ("receive_nonces", Lean.toJson received),
     ("authentication", Lean.toJson observation),
@@ -366,6 +366,8 @@ def main : List String → IO Unit
   | ["responder"] => exchange false
   | ["initiator", "--fixture-payload"] => exchange true true
   | ["responder", "--fixture-payload"] => exchange false true
-  | ["initiator", "--ordered-payload"] => exchange true true (ordered := true)
-  | ["responder", "--ordered-payload"] => exchange false true (ordered := true)
-  | _ => throw (IO.userError "usage: oracle vector|auth-vector|identity-checks|frame-checks|stream-check|ids|alternate-id|initiator|responder [--fixture-payload | --ordered-payload | --transport [--frame-limit N] SIZE ...]")
+  | ["initiator", "--ordered-payload"] => exchange true true (allowed := some Conformance.payloadOrders)
+  | ["responder", "--ordered-payload"] => exchange false true (allowed := some Conformance.payloadOrders)
+  | ["initiator", "--unknown-payload"] => exchange true true (allowed := some Conformance.unknownPayloads)
+  | ["responder", "--unknown-payload"] => exchange false true (allowed := some Conformance.unknownPayloads)
+  | _ => throw (IO.userError "usage: oracle vector|auth-vector|identity-checks|frame-checks|stream-check|ids|alternate-id|initiator|responder [--fixture-payload | --ordered-payload | --unknown-payload | --transport [--frame-limit N] SIZE ...]")

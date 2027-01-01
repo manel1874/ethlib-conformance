@@ -4,6 +4,9 @@
 This repository tests **19 libp2p implementations** with secp256k1 identities.
 Each library initiates and responds to EthLib. Direct connections between libraries show which differences also prevent other peers from connecting.
 
+In the [unknown-field study](STUDIES.md#phase-8-unknown-protobuf-fields), C and Elixir rejected different sets of valid protobuf fields.
+The [handshake size study](STUDIES.md#phase-9-handshake-sizes) found size limits in four implementations. Kotlin also interpreted some handshake lengths as negative.
+
 In the [protobuf field-order study](#c-protobuf-field-order), C completed **68/200** sessions before [c-libp2p PR #36](https://github.com/Pier-Two/c-libp2p/pull/36) and **200/200** with the fix.
 The [rerun across all 19 implementations](results/studies/order-fixed.json) completed 3,800/3,800 sessions with **11,400 matching transcript hashes**.
 
@@ -103,7 +106,9 @@ It excludes the separate Kotlin baseline and the smaller-record control.
 | [Authenticated transport](TRANSPORT.md) | Check identity before transport, both cipher directions, record sizes, nonce counts and echoed bytes | All 19 implementations passed all 12 sizes with the four fixes |
 | [Protobuf field order](STUDIES.md#phase-6-field-order) | Authenticate equivalent signed payloads in both roles | [3,668/3,800 before](results/studies/order.json) and [3,800/3,800 after](results/studies/order-fixed.json) the C reader fix. |
 | [Stream delivery](STUDIES.md#phase-7-stream-delivery) | Split and combine valid frames and replay the chunks through Lean | [3,800/3,800 completed](results/studies/delivery.json). All 11,400 checkpoints matched. |
-| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py), [authentication](test_authentication.py), [transport](test_transport.py) and [field order and delivery](test_studies.py) | 61/61 passed |
+| [Unknown protobuf fields](STUDIES.md#phase-8-unknown-protobuf-fields) | Insert one new field at each boundary of the three known fields | [3,608/3,800 completed](results/studies/forward.json). All 10,824 transcript comparisons matched. |
+| [Handshake sizes](STUDIES.md#phase-9-handshake-sizes) | Check the extension, plaintext payload and encrypted message lengths separately | [3,464/3,800 completed](results/studies/sizes.json). All 10,392 transcript comparisons matched. |
+| Runner regression tests | [Comparisons](test_runner.py), [signed vectors](test_vectors.py), [direct peers](test_direct.py), [all-library results](test_all.py), [authentication](test_authentication.py), [transport](test_transport.py) and [payload and delivery studies](test_studies.py) | 67/67 passed with the Lean oracle |
 | [Noise reference vector](#noise-reference-vector) | Exact handshake bytes, transcript hash, ciphertexts and recovered plaintexts with fixed keys | All 3 backends matched |
 | [Authenticated XX vectors](#authenticated-xx-vectors) | Reproduce both endpoints' signed payloads, peer IDs, handshake bytes, hashes and transport ciphertexts | 27/27 replays passed across three backends |
 | [Per-message hashes](#per-message-hashes) | Compare native, Lean and wire hashes after each message | 13,071/13,071 matched across both transcript reports |
@@ -340,6 +345,8 @@ It also proves the phase error and the identity error under their stated conditi
 It proves that valid frame lengths round-trip and that each successful keyed operation advances its nonce once.
 [PayloadOrder.lean](PayloadOrder.lean) proves that permuting the distinct known fields preserves decoding and authentication.
 [Streaming.lean](Streaming.lean) proves that the incremental decoder recovers the same bodies from any partition of valid framed bytes.
+[UnknownFields.lean](UnknownFields.lean) proves when inserting an unknown protobuf field preserves decoding and authentication.
+[HandshakeSizes.lean](HandshakeSizes.lean) proves the payload round trip and the exact size of successful XX writes for messages 2 and 3 under the stated conditions.
 [Check.lean](Check.lean) reports the axioms during `make test`. For the pinned build, Lean reported `propext`, `Classical.choice` and `Quot.sound`.
 
 The proof concerns the Lean definition. These tests cover the selected library APIs over local pipes.
@@ -347,7 +354,7 @@ They do not prove equivalence of the external libraries or cover malformed input
 
 ## Run locally
 
-Check the archived results with Make and Python 3.11 or later. These commands need no compiled adapters.
+Check the archived results with Make and Python 3.11 or later. These commands need no compiled adapters. Run `make check-proof` first to include the offline Lean authentication test for phases 8 and 9.
 
 ```sh
 git clone https://github.com/manel1874/ethlib-conformance.git

@@ -1,4 +1,5 @@
-import PayloadOrder
+import UnknownFields
+import HandshakeSizes
 import Streaming
 
 #print axioms EthLib.Networking.Noise.complete_authenticates
@@ -22,3 +23,13 @@ import Streaming
 #print axioms Conformance.stream_partition
 #print axioms Conformance.feed_frame
 #print axioms Conformance.stream_roundtrip
+#print axioms Conformance.decode_inserted
+#print axioms Conformance.authenticate_inserted
+#print axioms Conformance.decode_unknown_payload
+#print axioms Conformance.authenticate_unknown_payload
+#print axioms Conformance.encoded_payload_roundtrip
+#print axioms Conformance.encoded_payload_remote_info
+#print axioms Conformance.payload_field_size
+#print axioms Conformance.encode_payload_with_extension
+#print axioms Conformance.xx_message_two_size
+#print axioms Conformance.xx_message_three_size

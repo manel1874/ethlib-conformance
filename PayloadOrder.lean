@@ -92,7 +92,7 @@ private theorem field_bytes (tag : UInt8) (v : ByteArray) (rest : List UInt8) :
       (Encoding.Varint.encode v.size.toUInt64 ++ (v.data.toList ++ rest)) := by
   simp [payloadField, List.append_assoc]
 
-private theorem read_key (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
+theorem read_key (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
     (fits : v.size ≤ 65535) :
     decodePayload.go (fuel + 1) ((payloadField 0x0a v).data.toList ++ rest) p =
       decodePayload.go fuel rest { p with publicKey := v } := by
@@ -102,7 +102,7 @@ private theorem read_key (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : P
   simp only [Bind.bind, Except.bind, read_value v rest fits]
   rfl
 
-private theorem read_signature (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
+theorem read_signature (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
     (fits : v.size ≤ 65535) :
     decodePayload.go (fuel + 1) ((payloadField 0x12 v).data.toList ++ rest) p =
       decodePayload.go fuel rest { p with signature := v } := by
@@ -112,7 +112,7 @@ private theorem read_signature (fuel : Nat) (v : ByteArray) (rest : List UInt8) 
   simp only [Bind.bind, Except.bind, read_value v rest fits]
   rfl
 
-private theorem read_extension (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
+theorem read_extension (fuel : Nat) (v : ByteArray) (rest : List UInt8) (p : Payload)
     (fits : v.size ≤ 65535) :
     decodePayload.go (fuel + 1) ((payloadField 0x22 v).data.toList ++ rest) p =
       decodePayload.go fuel rest { p with extensions := some (p.extensions.getD .empty ++ v) } := by
@@ -122,7 +122,7 @@ private theorem read_extension (fuel : Nat) (v : ByteArray) (rest : List UInt8) 
   simp only [Bind.bind, Except.bind, read_value v rest fits]
   rfl
 
-private theorem field_size (tag : UInt8) (v : ByteArray) :
+theorem field_size (tag : UInt8) (v : ByteArray) :
     1 + v.size ≤ (payloadField tag v).size := by
   unfold payloadField
   rw [ByteArray.size_append, ByteArray.size_append]

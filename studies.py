@@ -1,4 +1,4 @@
-"""Run the signed-field-order or stream delivery study on the selected builds."""
+"""Run a Noise XX conformance study on the selected builds."""
 
 import argparse
 import asyncio
@@ -9,26 +9,10 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+import payload_cases
 import run
 import transport
-
-
-def fixture_fields(payload):
-    """Split only the project fixtures. All their tags and field lengths fit one byte."""
-    fields = {}
-    while payload:
-        if len(payload) < 2:
-            raise ValueError("incomplete field header")
-        tag, size = payload[:2]
-        if tag not in (10, 18, 34) or size >= 128 or size + 2 > len(payload):
-            raise ValueError("unexpected fixture field or length")
-        number = tag >> 3
-        if number in fields:
-            raise ValueError("repeated fixture field")
-        fields[number], payload = payload[: size + 2], payload[size + 2 :]
-    if list(fields) not in ([1, 2], [1, 2, 4]):
-        raise ValueError("expected the original fixture field order")
-    return fields
+from payload_cases import fixture_fields
 
 
 def permutations():
@@ -71,7 +55,7 @@ async def ordered_session(name, role, ids, label, variants):
             setup,
         )
         run.match(
-            "outgoing payload", bytes(reference["ordered_payload_digest"]).hex(), digest
+            "outgoing payload", bytes(reference["variant_payload_digest"]).hex(), digest
         )
         row = run.validate_session(
             name, role, ids, reference, adapter, sent, received, [6, 256, 4096]
@@ -100,6 +84,9 @@ async def sweep(study, peers, jobs, only_cases=None):
         plan = order_plan()
         result["payload_sha256"] = {k: v[3] for k, v in variants.items()}
         result["echo_bytes"] = [6, 256, 4096]
+    elif study in ("forward", "sizes"):
+        cases, plan, result["cases"] = payload_cases.study_cases(study)
+        result["echo_bytes"] = [6, 256, 4096]
     else:
         import delivery
 
@@ -117,11 +104,15 @@ async def sweep(study, peers, jobs, only_cases=None):
             try:
                 if study == "order":
                     row = await ordered_session(name, role, ids, label, variants)
+                elif study in ("forward", "sizes"):
+                    row = await payload_cases.session(
+                        name, role, ids, cases[role][label]
+                    )
                 else:
                     row = await delivery.session(name, role, ids, label)
             except run.CASE_ERRORS as exc:
                 row = transport.failure(role, exc)
-                if study == "order" and isinstance(exc, run.ExchangeFailure):
+                if study != "delivery" and isinstance(exc, run.ExchangeFailure):
                     row.pop("partial_trace", None)
                     row["handshake_bytes"] = exc.lengths
             if i == 1 or i % 10 == 0 or row["status"] != "pass":
@@ -158,7 +149,7 @@ async def sweep(study, peers, jobs, only_cases=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("order", "delivery"))
+    parser.add_argument("study", choices=("order", "delivery", "forward", "sizes"))
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--all", action="store_true")
     selection.add_argument(

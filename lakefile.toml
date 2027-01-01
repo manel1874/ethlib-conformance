@@ -1,5 +1,5 @@
 name = "conformance"
-defaultTargets = ["oracle"]
+defaultTargets = ["oracle", "HandshakeSizes"]
 
 [[lean_lib]]
 name = "EthLib"
@@ -16,6 +16,12 @@ name = "PayloadOrder"
 
 [[lean_lib]]
 name = "Streaming"
+
+[[lean_lib]]
+name = "UnknownFields"
+
+[[lean_lib]]
+name = "HandshakeSizes"
 
 [[lean_exe]]
 name = "oracle"

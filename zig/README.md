@@ -12,6 +12,7 @@ The handshake result carries the three hashes in message order to the adapter.
 Each session uses fresh Noise keys, an empty prologue and no configured stream multiplexers.
 The upstream [identity code](https://github.com/blockblaz/zig-libp2p/blob/c19d0c5a2e4f6636e029fa988d46fb39da75d67d/src/security/noise/identity.zig#L65-L104) signs, encodes and verifies secp256k1 identities.
 The adapter passes the expected peer ID to the handshake and checks the authenticated ID it returns.
+The two receive buffers supplied to the handshake each hold 65,535 bytes. This lets the [size study](../STUDIES.md#phase-9-handshake-sizes) measure the library's own protobuf field limit.
 
 For the Zig-to-Zig control, the initiator runs with `--control` and uses test identity 1.
 It sends the three test messages and checks the echoes from the responder, which uses test identity 2.
